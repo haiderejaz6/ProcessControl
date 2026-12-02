@@ -752,3 +752,32 @@ main .wrap { padding-block: 40px 16px; }
 }
 .res-card .card-section { margin-top: 0; padding-top: 0; border-top: 0; }
 .section-intro { margin: 0 0 14px; color: var(--text-muted); max-width: 70ch; }
+
+/* ---------- project page: rubric tables, definition lists, steps ---------- */
+.prose { max-width: 75ch; margin: 0 0 14px; }
+.sub { font-size: 1.05rem; margin: 26px 0 8px; color: var(--text); }
+.defs { margin: 0 0 14px; max-width: 78ch; }
+.defs dt { font-weight: 650; margin-top: 12px; color: var(--brand); }
+.defs dd { margin: 2px 0 0; }
+.steps { padding-left: 1.2em; max-width: 78ch; }
+.steps li { margin-bottom: 12px; }
+.steps li::marker { color: var(--accent); font-weight: 700; }
+.rubric-wrap {
+  overflow-x: auto;
+  margin: 12px 0 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+.rubric-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rubric { border-collapse: collapse; width: 100%; min-width: 860px; font-size: .88rem; line-height: 1.45; }
+.rubric.dates { min-width: 560px; font-size: .93rem; }
+.rubric caption { text-align: left; font-weight: 650; padding: 12px 12px 6px; color: var(--text); }
+.rubric th, .rubric td { text-align: left; vertical-align: top; padding: 10px 12px; border-top: 1px solid var(--border); }
+.rubric thead th { background: var(--brand-soft); color: var(--brand); font-size: .82rem; border-top: 0; }
+.rubric tbody th { width: 15%; font-weight: 650; background: var(--surface-2); }
+.rubric td { width: 21%; }
+.rubric.dates td, .rubric.dates tbody th { width: auto; }
+.rub-max { display: block; font-weight: 500; color: var(--text-muted); font-size: .8rem; margin-top: 2px; }
+.rub-mark { display: block; font-weight: 700; color: var(--brand); font-variant-numeric: tabular-nums; margin-bottom: 3px; }
+.rubric .rub-total th, .rubric .rub-total td { font-weight: 700; background: var(--surface-2); }

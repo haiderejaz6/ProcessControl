@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b3d91">
+<meta name="description" content="PSE-823 course project: paper replication in Python, search guide, proposal and final rubrics, due dates.">
+<title>PSE-823: Course Project</title>
+<link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/favicon/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="PSE-823 home">
+      <img src="assets/favicon/icon-192.png" alt="" width="30" height="30">
+      <span>PSE-823</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Lectures</a>
+      <a href="derivations.html">Derivations</a>
+      <a href="chapters.html">Chapters</a>
+      <a href="assignments.html" aria-current="page">Assignments</a>
+      <a href="resources.html">Resources</a>
+      <a href="course-info.html">Course info</a>
+    </nav>
+  </div>
+</header>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Coursework</span>
+    <h1>Course Project: Replicate a Control Study</h1>
+    <p class="lede">Find a paper on a chemical process control loop, reproduce one of its results in Python, and extend it. Groups of two. 50 marks, 15% of the course.</p>
+    <div class="hero-actions">
+      <a class="btn btn-hero" href="#proposal">Proposal rubric</a>
+      <a class="btn btn-hero" href="#final">Final rubric</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <section class="section" aria-labelledby="overview">
+      <div class="section-head">
+        <h2 id="overview">Overview</h2>
+        <span class="rule"></span>
+      </div>
+      <p class="prose">Pick a published paper on a chemical process with a feedback control loop. Rebuild its model in Python, reproduce one of its closed-loop results, then add one change of your own and study what it does. The aim is to practise what the course teaches (modelling, controller design, tuning, stability) on a real system, so you do not need prior programming experience beyond the Python primer.</p>
+      <ul class="bullets">
+        <li><strong>Groups of two.</strong> The class has 12 students, so six groups. Give names and Reg # in the proposal. Both members present in the final video.</li>
+        <li><strong>Scope.</strong> A chemical-engineering unit with one or two control loops. The paper must give a complete model and at least one closed-loop result figure.</li>
+        <li><strong>Platform.</strong> Python, as in the lectures: <code>python-control</code>, SciPy (<code>solve_ivp</code>), NumPy and Matplotlib. Colab or Binder is fine. See the <a href="resources/PSE-823_Python-Libraries-Primer.ipynb">Python primer</a>.</li>
+        <li><strong>You choose the paper.</strong> The search guide below tells you where to look and how to check that a paper can be replicated before you commit to it.</li>
+      </ul>
+<div class="rubric-wrap"><table class="rubric dates">
+<thead><tr><th scope="col">What</th><th scope="col">When</th><th scope="col">Marks</th><th scope="col">Share of course</th></tr></thead>
+<tbody>
+<tr><th scope="row">Proposal (written, two pages)</th><td>Thursday 10 December 2026 (week 14)</td><td>17</td><td>5%</td></tr>
+<tr><th scope="row">Final: recorded presentation and notebook</th><td>Thursday 31 December 2026 (last week of the semester, before the final exams)</td><td>33</td><td>10%</td></tr>
+<tr class="rub-total"><th scope="row">Project total</th><td></td><td>50</td><td>15%</td></tr>
+</tbody></table></div>
+    </section>
+
+    <section class="section" aria-labelledby="search">
+      <div class="section-head">
+        <h2 id="search">Finding a paper</h2>
+        <span class="rule"></span>
+      </div>
+      <h3 class="sub">Where to look</h3>
+      <dl class="defs"><dt>Google Scholar</dt><dd>scholar.google.com. Fastest start. Use the Cited by link on a good paper to find follow-ups that reuse the same model.</dd><dt>ScienceDirect and journal sites</dt><dd>Journal of Process Control, Computers &amp; Chemical Engineering, Control Engineering Practice, Chemical Engineering Science, ISA Transactions, Chemical Engineering Research and Design.</dd><dt>ACS and AIChE</dt><dd>Industrial &amp; Engineering Chemistry Research and AIChE Journal. Many papers use well-documented benchmark reactors and columns.</dd><dt>Education journals</dt><dd>Chemical Engineering Education and Education for Chemical Engineers. Papers written to teach usually print the full model and every parameter.</dd><dt>Open access</dt><dd>MDPI <em>Processes</em>, Frontiers in Chemical Engineering, arXiv (eess.SY), and university repositories.</dd><dt>Library access</dt><dd>Use the NUST library and the HEC National Digital Library to reach papers behind a paywall. Do not use unofficial copies.</dd></dl>
+      <h3 class="sub">Search terms to start from</h3>
+      <p class="prose">Combine a process with a control term, and add <em>simulation</em> or <em>model</em>. Examples:</p>
+      <ul class="bullets"><li><code>CSTR temperature control PI simulation</code></li><li><code>jacketed reactor transfer function PID tuning</code></li><li><code>heat exchanger outlet temperature feedforward feedback</code></li><li><code>cascade control reactor jacket temperature</code></li><li><code>pH neutralisation process control model</code></li><li><code>liquid level interacting tanks control</code></li><li>distillation column composition control transfer function (Wood-Berry type models)</li><li><code>FOPDT model tuning rules comparison Ziegler-Nichols Cohen-Coon</code></li><li><code>Smith predictor dead time chemical process</code></li><li><code>IMC tuning chemical process simulation</code></li></ul>
+      <p class="prose">Tips: sort by relevance, then read abstracts for the words <em>simulation</em>, <em>transfer function</em> and <em>step response</em>. Older papers (1990s and 2000s) are often easier to replicate than recent ones because the models are smaller. Look in the reference list of a good paper for the original source of the model.</p>
+      <h3 class="sub">Can it be replicated? Check before you commit</h3>
+      <p class="prose">A paper is a good choice only if it passes all of these.</p>
+      <dl class="defs"><dt>Complete model</dt><dd>Transfer functions or ODEs are printed, and every parameter has a number and a unit. If a value is "taken from the plant" or "see ref. [12]", follow the reference now and see if the number is there.</dd><dt>Operating point</dt><dd>The steady state, initial conditions and the size of the set-point or disturbance step are stated.</dd><dt>Controller</dt><dd>Controller type and tuning values (Kc, tau_I, tau_D) are given, or the tuning rule is clear enough to apply.</dd><dt>A target figure</dt><dd>At least one closed-loop figure with a readable time axis and scale, such as a step response to a set-point or disturbance change.</dd><dt>Small enough</dt><dd>One or two loops and about four states or fewer. Solvable with python-control or SciPy in a few lines.</dd><dt>Open tools only</dt><dd>Results do not depend on Aspen, HYSYS, Simulink-only blocks or experimental data you do not have.</dd><dt>Within the course</dt><dd>The control strategy is P, PI, PID, cascade, feedforward, ratio, Smith predictor, IMC tuning or simple MPC (Lectures 1 to 12). Anything beyond that needs approval.</dd></dl>
+      <h3 class="sub">Red flags</h3>
+      <ul class="bullets"><li>Parameters given only in a normalised or dimensionless form with no scaling.</li><li>Results shown only for an experimental rig, or for a plant-wide simulation (many loops).</li><li>Partial differential equation models (distributed reactors, long pipes) or large first-principles column models.</li><li>Neural networks, reinforcement learning or fuzzy control as the main method.</li><li>A review or survey paper. It has no model of its own.</li></ul>
+      <div class="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+        <p>Not sure about a paper? Come and see me in person before you write the proposal. Do not spend time on a paper before it passes the checks above.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="replicate">
+      <div class="section-head">
+        <h2 id="replicate">What you do: replicate, then extend</h2>
+        <span class="rule"></span>
+      </div>
+      <ol class="steps">
+        <li><strong>Replicate.</strong> Choose one key closed-loop figure in the paper. Build the model and the controller with the paper's parameters and conditions, and reproduce that figure on the same axes. Report how close your numbers are.</li>
+        <li><strong>Extend.</strong> Make <em>one</em> change of your own and study it over a range of values, not a single run. Ideas:
+          <ul class="bullets"><li>Compare two tuning rules (for example Ziegler-Nichols against IMC) on the same loop.</li><li>Add a disturbance, measurement lag or dead time the paper did not include.</li><li>Test robustness: change the gain, time constant or dead time by plus and minus 20% and see where the loop loses stability.</li><li>Compare P, PI and PID, or add feedforward or cascade to the loop.</li><li>Add actuator limits and anti-windup.</li></ul>
+        </li>
+        <li><strong>Analyse.</strong> Explain the results with course concepts: stability, offset, damping, effect of dead time, sensitivity to parameter error. Say what you would recommend for this loop.</li>
+      </ol>
+    </section>
+
+    <section class="section" aria-labelledby="proposal">
+      <div class="section-head">
+        <h2 id="proposal">Proposal: due 10 December (17 marks, 5%)</h2>
+        <span class="rule"></span>
+      </div>
+      <p class="prose">Two A4 pages at most, as a PDF, with these headings in this order. Submit as announced in class. One submission per group. I use the proposals to make sure no two groups choose the same paper, so a paper is yours once your proposal is accepted. If you want to check a paper first, come and see me.</p>
+      <dl class="defs"><dt>1. Paper</dt><dd>Full citation and a link or DOI. Two or three sentences on why you chose it and what the control is for.</dd><dt>2. System and control objective</dt><dd>Process, controlled and manipulated variables, main disturbance, set-point change, and the performance targets.</dd><dt>3. Model</dt><dd>Equations and a table of parameters with values and units. Mark anything you had to assume.</dd><dt>4. Stability and sensitivity</dt><dd>Open-loop gain, time constants, dead time and poles. A first stability check of the closed loop. The two or three parameters you expect the result to be most sensitive to.</dd><dt>5. Replication plan</dt><dd>The target figure from the paper, how you will reproduce it in Python (libraries, steps, who does what), how you will judge a match, and a timeline to 31 December.</dd><dt>6. Extension</dt><dd>The one change you will add and what you will compare it against.</dd></dl>
+      <h3 class="sub">Proposal rubric (17 marks)</h3>
+      <div class="rubric-wrap" tabindex="0" role="region" aria-label="Proposal rubric"><table class="rubric">
+<caption>Proposal rubric: 17 marks</caption>
+<thead><tr><th scope="col">Criterion</th>
+<th scope="col">Excellent</th>
+<th scope="col">Good</th>
+<th scope="col">Fair</th>
+<th scope="col">Weak or missing</th>
+</tr></thead><tbody>
+<tr><th scope="row">Paper choice and chemical-engineering relevance<span class="rub-max">3 marks</span></th>
+<td><span class="rub-mark">3</span>Peer-reviewed paper on a recognisable chemical-engineering unit or process (reactor, heat exchanger, column, tank, pH or similar). Control is the main subject of the paper. Full citation, plus two or three sentences on why this paper suits the project.</td>
+<td><span class="rub-mark">2</span>Chemical-engineering process, but control is a side topic in the paper, the source is weaker (thesis, report, unrefereed), or the reason for choosing it is thin.</td>
+<td><span class="rub-mark">1</span>Only loosely chemical engineering (generic or non-process plant, toy example), or a review paper with no results of its own to replicate.</td>
+<td><span class="rub-mark">0</span>No paper identified, or the system has no chemical-engineering content.</td>
+</tr>
+<tr><th scope="row">Model completeness<span class="rub-max">3 marks</span></th>
+<td><span class="rub-mark">3</span>Model written out as transfer functions or ODEs, with a table giving every parameter, its value and its unit, and the operating point. The group has checked that nothing is missing. One or two loops only.</td>
+<td><span class="rub-mark">2</span>Model and most parameters given. One or two minor items are missing, and each is assumed, stated and justified (for example a physical property from a handbook).</td>
+<td><span class="rub-mark">1</span>Several parameters missing or unclear, or the model is described only in words, with no plan for filling the gaps.</td>
+<td><span class="rub-mark">0</span>No model, or the paper does not contain enough to reproduce it.</td>
+</tr>
+<tr><th scope="row">Control objective and why the loop matters<span class="rub-max">3 marks</span></th>
+<td><span class="rub-mark">3</span>Names the controlled variable, manipulated variable, main disturbance and set-point change. Explains why the loop matters (safety, quality, economics). Gives measurable targets such as overshoot, settling time or offset.</td>
+<td><span class="rub-mark">2</span>Variables are identified and the purpose is explained, but the targets are vague or the disturbance is not specified.</td>
+<td><span class="rub-mark">1</span>Loop is described, but the purpose or targets are missing or confused (for example the wrong manipulated variable).</td>
+<td><span class="rub-mark">0</span>No control objective stated.</td>
+</tr>
+<tr><th scope="row">First look at stability and sensitivity<span class="rub-max">3 marks</span></th>
+<td><span class="rub-mark">3</span>Gives the open-loop characteristics (gain, time constants, dead time, poles) and a first estimate of closed-loop stability with a course method (Routh, root locus, ultimate gain or similar). Names the parameters the result is most sensitive to and says how they will be tested.</td>
+<td><span class="rub-mark">2</span>Open-loop characteristics are correct. Stability is discussed qualitatively or with small errors. Sensitivity is mentioned but not specific.</td>
+<td><span class="rub-mark">1</span>Only a statement that the loop is stable or will be tuned. No analysis.</td>
+<td><span class="rub-mark">0</span>Nothing on stability or sensitivity.</td>
+</tr>
+<tr><th scope="row">Replication plan and proposed extension<span class="rub-max">3 marks</span></th>
+<td><span class="rub-mark">3</span>Identifies the target figure (number, what is plotted, conditions). Lists the steps and the Python tools, who does what, and a timeline to 31 December. States how success will be judged (for example peak and settling time within 5% of the paper). Proposes one specific extension and what it will be compared against.</td>
+<td><span class="rub-mark">2</span>Target figure and platform are clear. The plan, success criteria or extension is only partly defined.</td>
+<td><span class="rub-mark">1</span>Vague plan (&quot;we will simulate it in Python&quot;). No target figure, or no extension.</td>
+<td><span class="rub-mark">0</span>No plan.</td>
+</tr>
+<tr><th scope="row">Clarity and format<span class="rub-max">2 marks</span></th>
+<td><span class="rub-mark">2</span>Within two A4 pages. Follows the section order of the template. Equations, tables and figures are legible, references are complete, both members and Reg # are named.</td>
+<td><span class="rub-mark">1.5</span>Clear overall, with one small lapse (a missing reference, an unlabelled figure, slightly over length).</td>
+<td><span class="rub-mark">1</span>Understandable but disorganised, over length, or several lapses in citations and labelling.</td>
+<td><span class="rub-mark">0 to 0.5</span>Hard to follow, or most of the required elements are missing.</td>
+</tr>
+<tr class="rub-total"><th scope="row">Total</th><td colspan="4">17 marks</td></tr>
+</tbody></table></div>
+    </section>
+
+    <section class="section" aria-labelledby="final">
+      <div class="section-head">
+        <h2 id="final">Final submission: due 31 December (33 marks, 10%)</h2>
+        <span class="rule"></span>
+      </div>
+      <p class="prose">Submit three things, as announced in class:</p>
+      <ul class="bullets">
+        <li><strong>Recorded presentation</strong> (MP4), 8 to 10 minutes, both members presenting with cameras on. Cover the paper and why it matters, the model, how you replicated it, the extension, the results and your conclusion. Record with Teams, Zoom, PowerPoint or OBS. Check the audio before you submit.</li>
+        <li><strong>Python notebook</strong> (<code>.ipynb</code>) that regenerates every figure in the video. Run <em>Restart and run all</em> before saving. Use markdown cells to label sections, state the model and give the units.</li>
+        <li><strong>The paper</strong> (PDF or full citation with DOI) and a short note saying who did which part.</li>
+      </ul>
+      <h3 class="sub">Final rubric (33 marks)</h3>
+      <div class="rubric-wrap" tabindex="0" role="region" aria-label="Final rubric"><table class="rubric">
+<caption>Final rubric: 33 marks</caption>
+<thead><tr><th scope="col">Criterion</th>
+<th scope="col">Excellent</th>
+<th scope="col">Good</th>
+<th scope="col">Fair</th>
+<th scope="col">Weak or missing</th>
+</tr></thead><tbody>
+<tr><th scope="row">Replication accuracy against the paper<span class="rub-max">8 marks</span></th>
+<td><span class="rub-mark">7 to 8</span>Target figure(s) reproduced on the same axes, units and conditions as the paper. Key numbers (peak, settling time, final value) agree within about 5%. Any difference is identified and explained.</td>
+<td><span class="rub-mark">5 to 6</span>Target figure reproduced with a visible but minor mismatch (about 5 to 15%) that is explained, or one parameter was assumed and flagged.</td>
+<td><span class="rub-mark">3 to 4</span>Qualitatively similar to the paper but not matched numerically, the mismatch is not explained, or part of the target figure is missing.</td>
+<td><span class="rub-mark">0 to 2</span>Does not reproduce the paper, or the results cannot be traced to the paper&#x27;s model and conditions.</td>
+</tr>
+<tr><th scope="row">Extension and parameter study<span class="rub-max">7 marks</span></th>
+<td><span class="rub-mark">6 to 7</span>One clear, well-motivated extension beyond the paper. At least three values or conditions tested and compared on common metrics. Includes sensitivity to model-parameter error or to tuning. Plots are consistent and comparable.</td>
+<td><span class="rub-mark">4 to 5</span>Extension carried out correctly, but the motivation is thin or the range tested is narrow (one or two cases).</td>
+<td><span class="rub-mark">2 to 3</span>Extension is trivial (changing one number and re-running) or poorly executed.</td>
+<td><span class="rub-mark">0 to 1</span>No extension.</td>
+</tr>
+<tr><th scope="row">Analysis and interpretation of results<span class="rub-max">7 marks</span></th>
+<td><span class="rub-mark">6 to 7</span>Interprets results with course concepts (stability, offset, damping, gain and phase margin, effect of dead time). Explains why results differ between cases and from the paper. States assumptions and limits. Ends with a justified conclusion about the control design. Quantitative.</td>
+<td><span class="rub-mark">4 to 5</span>Correct, but mostly descriptive. Some explanation of why, limited use of course concepts.</td>
+<td><span class="rub-mark">2 to 3</span>Restates what the plots show without explaining it, or contains conceptual errors.</td>
+<td><span class="rub-mark">0 to 1</span>No analysis.</td>
+</tr>
+<tr><th scope="row">Recorded presentation<span class="rub-max">6 marks</span></th>
+<td><span class="rub-mark">5 to 6</span>Runs 8 to 10 minutes. Both members present, on camera. Clear storyline (problem, model, method, results, conclusion). Legible slides, labelled figures, audible and confident delivery.</td>
+<td><span class="rub-mark">4</span>Minor problems: slightly off time, uneven sharing between members, a crowded slide or an unlabelled figure.</td>
+<td><span class="rub-mark">2 to 3</span>Hard to follow in places, much reading from slides, major timing problem (under 6 or over 12 minutes), or one member absent.</td>
+<td><span class="rub-mark">0 to 1</span>Not submitted, or too poor in audio, video or content to assess.</td>
+</tr>
+<tr><th scope="row">Code clarity and reproducibility<span class="rub-max">3 marks</span></th>
+<td><span class="rub-mark">3</span>Notebook runs top to bottom after Restart and run all. Organised in labelled sections. Comments explain the model, parameters and units. No unexplained constants. Running it regenerates every figure shown in the video.</td>
+<td><span class="rub-mark">2</span>Runs. Some clutter, thin comments, or a few hard-coded numbers.</td>
+<td><span class="rub-mark">1</span>Runs only in part, or is hard to read and barely commented.</td>
+<td><span class="rub-mark">0</span>Does not run, or not submitted.</td>
+</tr>
+<tr><th scope="row">Structure of the study and clarity<span class="rub-max">2 marks</span></th>
+<td><span class="rub-mark">2</span>Study has a logical structure (aim, model, replication, extension, conclusions) visible in both notebook and video. Consistent notation. Sources cited.</td>
+<td><span class="rub-mark">1.5</span>Well organised, with one lapse.</td>
+<td><span class="rub-mark">1</span>Order of material is hard to follow, or notation and citations are inconsistent.</td>
+<td><span class="rub-mark">0 to 0.5</span>No visible structure.</td>
+</tr>
+<tr class="rub-total"><th scope="row">Total</th><td colspan="4">33 marks</td></tr>
+</tbody></table></div>
+    </section>
+
+    <section class="section" aria-labelledby="rules">
+      <div class="section-head">
+        <h2 id="rules">Ground rules</h2>
+        <span class="rule"></span>
+      </div>
+      <ul class="bullets">
+        <li>Each group works on a different paper. If two groups want the same paper, the earlier proposal keeps it.</li>
+        <li>Cite the paper and any other source you use. Use the paper's results to check your work. Do not copy its figures into your results, and do not copy code you cannot explain.</li>
+        <li>Discuss across groups freely, but your model, code, plots and write-up must be your own.</li>
+      </ul>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>PSE-823 &middot; School of Chemical and Materials Engineering, NUST</span>
+    <span>Source: <a href="https://github.com/haiderejaz6/ProcessControl">github.com/haiderejaz6/ProcessControl</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
