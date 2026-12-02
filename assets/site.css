@@ -719,3 +719,36 @@ main .wrap { padding-block: 40px 16px; }
 @media (max-width: 560px) {
   .chapter-table .ch-lect { display: none; }
 }
+
+/* ---------- lecture card: Python lecture and resources sections ---------- */
+.card-section {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.card-section-label {
+  margin: 0;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.card-section .card-actions { margin-top: 12px; }
+.card-note { margin-top: 12px; }
+.res-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  font-size: .94rem;
+}
+.res-list a { font-weight: 600; }
+.res-kind {
+  margin-left: 6px;
+  font-size: .78rem;
+  color: var(--text-muted);
+}
+.res-card .card-section { margin-top: 0; padding-top: 0; border-top: 0; }
+.section-intro { margin: 0 0 14px; color: var(--text-muted); max-width: 70ch; }
