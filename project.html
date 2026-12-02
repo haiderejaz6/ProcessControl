@@ -64,7 +64,7 @@
 <thead><tr><th scope="col">What</th><th scope="col">When</th><th scope="col">Marks</th><th scope="col">Share of course</th></tr></thead>
 <tbody>
 <tr><th scope="row">Proposal (written, two pages)</th><td>Thursday 10 December 2026 (week 14)</td><td>17</td><td>5%</td></tr>
-<tr><th scope="row">Final: recorded presentation, notebook, viva</th><td>Thursday 31 December 2026 (last week of the semester, before the final exams)</td><td>33</td><td>10%</td></tr>
+<tr><th scope="row">Final: recorded presentation and notebook</th><td>Thursday 31 December 2026 (last week of the semester, before the final exams)</td><td>33</td><td>10%</td></tr>
 <tr class="rub-total"><th scope="row">Project total</th><td></td><td>50</td><td>15%</td></tr>
 </tbody></table></div>
     </section>
@@ -87,7 +87,7 @@
       <ul class="bullets"><li>Parameters given only in a normalised or dimensionless form with no scaling.</li><li>Results shown only for an experimental rig, or for a plant-wide simulation (many loops).</li><li>Partial differential equation models (distributed reactors, long pipes) or large first-principles column models.</li><li>Neural networks, reinforcement learning or fuzzy control as the main method.</li><li>A review or survey paper. It has no model of its own.</li></ul>
       <div class="note">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
-        <p>Not sure about a paper? Send the link on the Teams class before you write the proposal and I will say go or no-go. Do not spend time on a paper before it passes the checks above.</p>
+        <p>Not sure about a paper? Come and see me in person before you write the proposal. Do not spend time on a paper before it passes the checks above.</p>
       </div>
     </section>
 
@@ -110,7 +110,7 @@
         <h2 id="proposal">Proposal: due 10 December (17 marks, 5%)</h2>
         <span class="rule"></span>
       </div>
-      <p class="prose">Two A4 pages at most, as a PDF, with these headings in this order. Submit on the Assignments tab of the Teams class. One submission per group. Each proposal will be marked <em>Approved</em>, <em>Approved with changes</em> or <em>Revise</em>, and you cannot start the final until it is approved.</p>
+      <p class="prose">Two A4 pages at most, as a PDF, with these headings in this order. Submit as announced in class. One submission per group. I use the proposals to make sure no two groups choose the same paper, so a paper is yours once your proposal is accepted. If you want to check a paper first, come and see me.</p>
       <dl class="defs"><dt>1. Paper</dt><dd>Full citation and a link or DOI. Two or three sentences on why you chose it and what the control is for.</dd><dt>2. System and control objective</dt><dd>Process, controlled and manipulated variables, main disturbance, set-point change, and the performance targets.</dd><dt>3. Model</dt><dd>Equations and a table of parameters with values and units. Mark anything you had to assume.</dd><dt>4. Stability and sensitivity</dt><dd>Open-loop gain, time constants, dead time and poles. A first stability check of the closed loop. The two or three parameters you expect the result to be most sensitive to.</dd><dt>5. Replication plan</dt><dd>The target figure from the paper, how you will reproduce it in Python (libraries, steps, who does what), how you will judge a match, and a timeline to 31 December.</dd><dt>6. Extension</dt><dd>The one change you will add and what you will compare it against.</dd></dl>
       <h3 class="sub">Proposal rubric (17 marks)</h3>
       <div class="rubric-wrap" tabindex="0" role="region" aria-label="Proposal rubric"><table class="rubric">
@@ -166,14 +166,12 @@
         <h2 id="final">Final submission: due 31 December (33 marks, 10%)</h2>
         <span class="rule"></span>
       </div>
-      <p class="prose">Submit three things on the Assignments tab of the Teams class:</p>
+      <p class="prose">Submit three things, as announced in class:</p>
       <ul class="bullets">
         <li><strong>Recorded presentation</strong> (MP4), 8 to 10 minutes, both members presenting with cameras on. Cover the paper and why it matters, the model, how you replicated it, the extension, the results and your conclusion. Record with Teams, Zoom, PowerPoint or OBS. Check the audio before you submit.</li>
         <li><strong>Python notebook</strong> (<code>.ipynb</code>) that regenerates every figure in the video. Run <em>Restart and run all</em> before saving. Use markdown cells to label sections, state the model and give the units.</li>
         <li><strong>The paper</strong> (PDF or full citation with DOI) and a short note saying who did which part.</li>
       </ul>
-      <h3 class="sub">Viva</h3>
-      <p class="prose">After submission each group has a short viva of about 10 minutes: three to five questions to each member on the model, the tuning, the code and the results. It has no marks of its own. It checks that both members understand and contributed, and the instructor may adjust an individual's marks if a member cannot explain the work. Be ready to explain every line of your code. The date will be posted on Teams.</p>
       <h3 class="sub">Final rubric (33 marks)</h3>
       <div class="rubric-wrap" tabindex="0" role="region" aria-label="Final rubric"><table class="rubric">
 <caption>Final rubric: 33 marks</caption>
@@ -229,7 +227,7 @@
         <span class="rule"></span>
       </div>
       <ul class="bullets">
-        <li>Each group works on a different paper. First proposal approved on the Teams class keeps the paper.</li>
+        <li>Each group works on a different paper. If two groups want the same paper, the earlier proposal keeps it.</li>
         <li>Cite the paper and any other source you use. Use the paper's results to check your work. Do not copy its figures into your results, and do not copy code you cannot explain.</li>
         <li>Discuss across groups freely, but your model, code, plots and write-up must be your own.</li>
       </ul>
