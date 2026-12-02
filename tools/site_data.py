@@ -1,13 +1,22 @@
 """
 Single source of truth for the site's lecture cards and chapter list.
 
-tools/build_site.py renders index.html, derivations.html and chapters.html
-from this file. A lecture with `status="slot"` gets an empty placeholder
-card: those are the lectures whose textbook chapter files are not yet
-available (REVISION_PLAN.md, Section 9).
+tools/build_site.py renders index.html, derivations.html, resources.html
+and chapters.html from this file.
+
+Two lists drive the site:
+
+  * COURSE  - the lectures as taught: the PDF notes Lec 1-10, then the
+              Python lectures Lec 11-12. These are the Lectures tab.
+  * NOTEBOOKS - the earlier notebook series (NB 1-15). Each one is linked
+              as a resource under the PDF lecture on the same topic, and
+              all of them are listed on the Resources tab.
+
+A notebook with `status="slot"` was never built: those are the ones whose
+textbook chapter files were not available (REVISION_PLAN.md, Section 9).
 """
 
-LECTURES = [
+NOTEBOOKS = [
     dict(n=1, folder="01-intro-fundamentals",
          base="PSE-823_Lecture-01_Intro-Fundamentals",
          title="Introduction: Control Fundamentals and the DCS Layer",
@@ -157,5 +166,114 @@ def chapters():
     return out
 
 
+# ---------------------------------------------------------------------------
+# The course as taught (the Lectures tab)
+# ---------------------------------------------------------------------------
+# A resource is ("nb", n) for notebook n of NOTEBOOKS, or ("file", name,
+# label) for a file in resources/. `python` lists the new Python lectures
+# (folder, base, label) that go with a PDF lecture, with `deriv` naming the
+# companion notebook in lectures/derivations/.
+
+PRIMER = dict(
+    base="PSE-823_Python-Libraries-Primer",
+    title="Python Primer: The Libraries We Will Use",
+    meta="NumPy &middot; Matplotlib &middot; SymPy &middot; SciPy &middot; "
+         "python-control, built up one small snippet at a time. "
+         "Warm-up before Lecture 3.",
+    before=3)
+
+LEC_0809 = dict(folder="L08-closed-loop-p-control",
+                base="PSE-823_Lec-08-09_Closed-Loop-and-P-Control",
+                deriv="PSE-823_Lec-08-09_Derivations",
+                label="Closed-loop transfer functions and P control",
+                desc="Block equations solved with SymPy; Kc sweep and offset")
+LEC_09 = dict(folder="L09-pi-control-measurement-lag",
+              base="PSE-823_Lec-09_PI-Control-and-Measurement-Lag",
+              deriv="PSE-823_Lec-09_Derivations",
+              label="PI control and measurement lag",
+              desc="Load and set-point sweeps of Kc and tau_I; tau_m sweep")
+LEC_10 = dict(folder="L10-stability-routh",
+              base="PSE-823_Lec-10_Stability-and-Routh",
+              deriv="PSE-823_Lec-10_Derivations",
+              label="Stability and the Routh test",
+              desc="Pole maps across Kc; Routh array in code; ultimate gain")
+LEC_11 = dict(folder="L11-advanced-strategies",
+              base="PSE-823_Lec-11_Advanced-Control-Strategies",
+              deriv="PSE-823_Lec-11_Derivations",
+              label="Advanced control strategies",
+              desc="Cascade, feedforward and ratio control by parameter sweep")
+LEC_12 = dict(folder="L12-model-predictive-control",
+              base="PSE-823_Lec-12_Model-Predictive-Control",
+              deriv="PSE-823_Lec-12_Derivations",
+              label="Model predictive control",
+              desc="QDMC in NumPy: move suppression, horizon, limits, mismatch")
+
+COURSE = [
+    dict(n=1, title="Introductory Concepts",
+         pdf="Lec 1 - Introductory Concepts.pdf", size="3.0 MB",
+         meta="Coughanowr &amp; LeBlanc, Ch. 1",
+         chapters=["coughanowr-ch01"], res=[("nb", 1)]),
+    dict(n=2, title="Modeling Tools for Process Dynamics",
+         pdf="Lec 2 Modeling Tools for Process Dynamics.pdf", size="6.2 MB",
+         meta="Coughanowr &amp; LeBlanc, Ch. 2&ndash;3",
+         chapters=["coughanowr-ch02", "coughanowr-ch03"], res=[("nb", 2)]),
+    dict(n=3, title="Linear Open-Loop Systems",
+         pdf="Lec 3 Linear Open-Loop Systems.pdf", size="8.5 MB",
+         meta="Coughanowr &amp; LeBlanc, Ch. 4",
+         chapters=["coughanowr-ch04"], res=[("nb", 3)]),
+    dict(n=4, title="Physical Examples of First-Order Systems",
+         pdf="Lec 4 Physical Examples of First order systems.pdf",
+         size="6.6 MB", meta="Coughanowr &amp; LeBlanc, Ch. 5",
+         chapters=["coughanowr-ch05"], res=[("nb", 3)]),
+    dict(n=5, title="Response of First-Order Systems in Series",
+         pdf="Lec 5 Response of First-Order Systems in Series.pdf",
+         size="4.3 MB", meta="Coughanowr &amp; LeBlanc, Ch. 6",
+         chapters=["coughanowr-ch06"], res=[("nb", 3)]),
+    dict(n=6, title="Second-Order Systems",
+         pdf="Lec 6 Second Order Systems.pdf", size="7.5 MB",
+         meta="Coughanowr &amp; LeBlanc, Ch. 7",
+         chapters=["coughanowr-ch07"], res=[("nb", 4)]),
+    dict(n=7, title="The Control System",
+         pdf="Lec 7 - The Control System.pdf", size="5.6 MB",
+         meta="Coughanowr &amp; LeBlanc, Ch. 8",
+         chapters=["coughanowr-ch08"], res=[("nb", 4)]),
+    dict(n=8, title="Controllers and Final Control Elements",
+         pdf="Lec 8 - Controllers and Final Control Elements.pdf",
+         size="8.2 MB", meta="Coughanowr &amp; LeBlanc, Ch. 9&ndash;11",
+         chapters=["coughanowr-ch09", "coughanowr-ch10", "coughanowr-ch11"],
+         python=[LEC_0809],
+         res=[("file", "Lec13-Control Valves.pptx", "Control Valves (PowerPoint)")]),
+    dict(n=9, title="Transient Response of Simple Control Systems",
+         pdf="Lec 9 - Transient Response of Simple Control Systems.pdf",
+         size="5.3 MB", meta="Coughanowr &amp; LeBlanc, Ch. 12",
+         chapters=["coughanowr-ch12"], python=[LEC_0809, LEC_09],
+         res=[("nb", 6)]),
+    dict(n=10, title="Stability",
+         pdf="Lec 10 - Stability.pdf", size="5.2 MB",
+         meta="Coughanowr &amp; LeBlanc, Ch. 13",
+         chapters=["coughanowr-ch13"], python=[LEC_10], res=[("nb", 6)]),
+    dict(n=11, title="Advanced Control Strategies, Shown in Code",
+         meta="Coughanowr &amp; LeBlanc, Ch. 17 &middot; Cecil Smith, Ch. 2 and 6",
+         chapters=["coughanowr-ch17", "cecil-ch02", "cecil-ch06"],
+         python=[LEC_11],
+         res=[("file", "Lec11 - Advanced Control Stragegies.pptx",
+               "Advanced Control Strategies (PowerPoint)")]),
+    dict(n=12, title="Model Predictive Control, Shown in Code",
+         meta="Cecil Smith, Sec. 8.3",
+         chapters=["cecil-ch08"], python=[LEC_12],
+         res=[("nb", 13), ("nb", 15)]),
+]
+
+# Notebooks that have no PDF lecture of their own: the Resources tab lists
+# them first, as further reading, with this PowerPoint deck.
+FURTHER_READING = [("nb", 7), ("nb", 8), ("nb", 10), ("nb", 11),
+                   ("file", "Lec12 - Controller Tuning and Process Identification.pptx",
+                    "Controller Tuning and Process Identification (PowerPoint)")]
+
+
+def notebook(n):
+    return next(L for L in NOTEBOOKS if L["n"] == n)
+
+
 def lectures_using(slug):
-    return [L["n"] for L in LECTURES if slug in L.get("chapters", [])]
+    return [L["n"] for L in COURSE if slug in L.get("chapters", [])]

@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0b3d91">
-<meta name="description" content="PSE-823: reference lecture notes from the Instrumentation and Process Control course, available as PDF and PowerPoint downloads.">
-<title>PSE-823: Reference Lecture Notes</title>
+<meta name="description" content="PSE-823: further reading, the full Python notebook library, and every lecture file as a download.">
+<title>PSE-823: Resources</title>
 <link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="assets/favicon/favicon-32.png" type="image/png" sizes="32x32">
@@ -36,56 +36,391 @@
 <header class="hero">
   <div class="wrap">
     <span class="eyebrow">Reference material</span>
-    <h1>Reference Lecture Notes</h1>
-    <p class="lede">A Python warm-up notebook, plus lecture notes from the earlier Instrumentation and Process Control course. The notes cover the foundations this course builds on &mdash; keep them handy for revision.</p>
+    <h1>Resources</h1>
+    <p class="lede">Further reading that has no lecture of its own, the full library of Python notebooks, and every lecture file as a download. Each lecture card on the Lectures page already links the notebooks on its topic.</p>
   </div>
 </header>
 
 <main id="main">
   <div class="wrap">
 
-    <section class="section" aria-labelledby="primer-heading">
+    <section class="section" aria-labelledby="further-heading">
       <div class="section-head">
-        <h2 id="primer-heading">Python primer</h2>
+        <h2 id="further-heading">Further reading</h2>
+        <span class="rule"></span>
+      </div>
+      <p class="section-intro">Topics beyond the lectures: frequency response, tuning and process identification, and complex processes. Worked solutions to every notebook are on the <a href="derivations.html">Derivations</a> page.</p>
+      <div class="lecture-card res-card">
+<!-- FURTHER:BEGIN -->
+            <div class="card-section">
+              <p class="card-section-label">Notebooks and slides</p>
+              <ul class="res-list">
+                <li><a href="lectures/07-frequency-response/PSE-823_Lecture-07_Frequency-Response_slides.slides.html">Notebook 7: Frequency Response and Bode Diagrams</a> <span class="res-kind">Slides</span></li>
+                <li><a href="lectures/08-frequency-design/PSE-823_Lecture-08_Frequency-Design_slides.slides.html">Notebook 8: Control System Design by Frequency Response</a> <span class="res-kind">Slides</span></li>
+                <li><a href="lectures/10-tuning-identification/PSE-823_Lecture-10_Tuning-Identification_slides.slides.html">Notebook 10: Controller Tuning and Process Identification</a> <span class="res-kind">Slides</span></li>
+                <li><a href="lectures/11-complex-processes/PSE-823_Lecture-11_Complex-Processes_slides.slides.html">Notebook 11: Theoretical Analysis of Complex Processes</a> <span class="res-kind">Slides</span></li>
+                <li><a href="resources/Lec12%20-%20Controller%20Tuning%20and%20Process%20Identification.pptx" download>Controller Tuning and Process Identification (PowerPoint)</a> <span class="res-kind">Download</span></li>
+              </ul>
+            </div>
+<!-- FURTHER:END -->
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="library-heading">
+      <div class="section-head">
+        <h2 id="library-heading">Python notebook library</h2>
         <span class="rule"></span>
       </div>
       <ul class="lecture-list">
-        <li class="lecture-card">
-          <div class="card-index" aria-hidden="true">Py</div>
+<!-- RESOURCES:BEGIN -->
+        <li class="lecture-card" id="nb-1">
+          <div class="card-index" aria-hidden="true">01</div>
           <div class="card-body">
-            <h3 class="card-title">The Python Libraries We Will Use &mdash; A Gentle Introduction</h3>
-            <p class="card-meta">NumPy &middot; Matplotlib &middot; SymPy &middot; SciPy &middot; python-control &middot; built up one small snippet at a time, warm-up before Lecture 3</p>
+            <h3 class="card-title">
+              <span class="sr-only">Notebook 1: </span>Introduction: Control Fundamentals and the DCS Layer
+            </h3>
+            <p class="card-meta">Coughanowr &amp; LeBlanc, Ch. 1 &middot; Cecil Smith, Ch. 1 (Sec. 1.1&ndash;1.2)</p>
             <div class="card-actions">
-              <a class="btn btn-primary" href="resources/PSE-823_Python-Libraries-Primer_slides.slides.html">
+              <a class="btn btn-primary" href="lectures/01-intro-fundamentals/PSE-823_Lecture-01_Intro-Fundamentals_slides.slides.html">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
                 View slides
               </a>
-              <a class="btn btn-outline" href="https://colab.research.google.com/github/haiderejaz6/ProcessControl/blob/main/resources/PSE-823_Python-Libraries-Primer_colab.ipynb">
+              <a class="btn btn-outline" href="lectures/01-intro-fundamentals/PSE-823_Lecture-01_Intro-Fundamentals_read.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>
+                Read
+              </a>
+              <a class="btn btn-outline" href="https://colab.research.google.com/github/haiderejaz6/ProcessControl/blob/main/lectures/01-intro-fundamentals/PSE-823_Lecture-01_Intro-Fundamentals_colab.ipynb">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="12" r="3.2"/><circle cx="17" cy="12" r="3.2"/><path d="M9.4 9.6A4.8 4.8 0 0 1 17 7M14.6 14.4A4.8 4.8 0 0 1 7 17"/></svg>
                 Open in Colab
               </a>
-              <a class="btn btn-outline" href="https://mybinder.org/v2/gh/haiderejaz6/ProcessControl/main?urlpath=notebooks%2Fresources%2FPSE-823_Python-Libraries-Primer.ipynb">
+              <a class="btn btn-outline" href="https://mybinder.org/v2/gh/haiderejaz6/ProcessControl/main?urlpath=notebooks%2Flectures%2F01-intro-fundamentals%2FPSE-823_Lecture-01_Intro-Fundamentals.ipynb">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.3 8.3l5 3.7-5 3.7z" fill="currentColor" stroke="none"/></svg>
                 Open in Binder
               </a>
-              <a class="btn btn-quiet" href="resources/PSE-823_Python-Libraries-Primer.ipynb" download>
+              <a class="btn btn-quiet" href="lectures/01-intro-fundamentals/PSE-823_Lecture-01_Intro-Fundamentals.ipynb">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
                 Notebook (.ipynb)
               </a>
             </div>
           </div>
         </li>
+        <li class="lecture-card" id="nb-2">
+          <div class="card-index" aria-hidden="true">02</div>
+          <div class="card-body">
+            <h3 class="card-title">
+              <span class="sr-only">Notebook 2: </span>Modeling and Laplace Transforms, Derived then Coded
+            </h3>
+            <p class="card-meta">Coughanowr &amp; LeBlanc, Ch. 2&ndash;3</p>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="lectures/02-modeling-laplace/PSE-823_Lecture-02_Modeling-Laplace_slides.slides.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+                View slides
+              </a>
+              <a class="btn btn-outline" href="lectures/02-modeling-laplace/PSE-823_Lecture-02_Modeling-Laplace_read.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>
+                Read
+              </a>
+              <a class="btn btn-outline" href="https://colab.research.google.com/github/haiderejaz6/ProcessControl/blob/main/lectures/02-modeling-laplace/PSE-823_Lecture-02_Modeling-Laplace_colab.ipynb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="12" r="3.2"/><circle cx="17" cy="12" r="3.2"/><path d="M9.4 9.6A4.8 4.8 0 0 1 17 7M14.6 14.4A4.8 4.8 0 0 1 7 17"/></svg>
+                Open in Colab
+              </a>
+              <a class="btn btn-outline" href="https://mybinder.org/v2/gh/haiderejaz6/ProcessControl/main?urlpath=notebooks%2Flectures%2F02-modeling-laplace%2FPSE-823_Lecture-02_Modeling-Laplace.ipynb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.3 8.3l5 3.7-5 3.7z" fill="currentColor" stroke="none"/></svg>
+                Open in Binder
+              </a>
+              <a class="btn btn-quiet" href="lectures/02-modeling-laplace/PSE-823_Lecture-02_Modeling-Laplace.ipynb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                Notebook (.ipynb)
+              </a>
+            </div>
+          </div>
+        </li>
+        <li class="lecture-card" id="nb-3">
+          <div class="card-index" aria-hidden="true">03</div>
+          <div class="card-body">
+            <h3 class="card-title">
+              <span class="sr-only">Notebook 3: </span>First-Order Systems: Derive, then Code
+            </h3>
+            <p class="card-meta">Coughanowr &amp; LeBlanc, Ch. 4&ndash;6</p>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="lectures/03-first-order-systems/PSE-823_Lecture-03_First-Order-Systems_slides.slides.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+                View slides
+              </a>
+              <a class="btn btn-outline" href="lectures/03-first-order-systems/PSE-823_Lecture-03_First-Order-Systems_read.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>
+                Read
+              </a>
+              <a class="btn btn-outline" href="https://colab.research.google.com/github/haiderejaz6/ProcessControl/blob/main/lectures/03-first-order-systems/PSE-823_Lecture-03_First-Order-Systems_colab.ipynb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="12" r="3.2"/><circle cx="17" cy="12" r="3.2"/><path d="M9.4 9.6A4.8 4.8 0 0 1 17 7M14.6 14.4A4.8 4.8 0 0 1 7 17"/></svg>
+                Open in Colab
+              </a>
+              <a class="btn btn-outline" href="https://mybinder.org/v2/gh/haiderejaz6/ProcessControl/main?urlpath=notebooks%2Flectures%2F03-first-order-systems%2FPSE-823_Lecture-03_First-Order-Systems.ipynb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.3 8.3l5 3.7-5 3.7z" fill="currentColor" stroke="none"/></svg>
+                Open in Binder
+              </a>
+              <a class="btn btn-quiet" href="lectures/03-first-order-systems/PSE-823_Lecture-03_First-Order-Systems.ipynb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                Notebook (.ipynb)
+              </a>
+            </div>
+          </div>
+        </li>
+        <li class="lecture-card" id="nb-4">
+          <div class="card-index" aria-hidden="true">04</div>
+          <div class="card-body">
+            <h3 class="card-title">
+              <span class="sr-only">Notebook 4: </span>Second-Order Systems, Transportation Lag and the Control System
+            </h3>
+            <p class="card-meta">Coughanowr &amp; LeBlanc, Ch. 7&ndash;8</p>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="lectures/04-second-order-control-system/PSE-823_Lecture-04_Second-Order-Control-System_slides.slides.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+                View slides
+              </a>
+              <a class="btn btn-outline" href="lectures/04-second-order-control-system/PSE-823_Lecture-04_Second-Order-Control-System_read.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>
+                Read
+              </a>
+              <a class="btn btn-outline" href="https://colab.research.google.com/github/haiderejaz6/ProcessControl/blob/main/lectures/04-second-order-control-system/PSE-823_Lecture-04_Second-Order-Control-System_colab.ipynb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="12" r="3.2"/><circle cx="17" cy="12" r="3.2"/><path d="M9.4 9.6A4.8 4.8 0 0 1 17 7M14.6 14.4A4.8 4.8 0 0 1 7 17"/></svg>
+                Open in Colab
+              </a>
+              <a class="btn btn-outline" href="https://mybinder.org/v2/gh/haiderejaz6/ProcessControl/main?urlpath=notebooks%2Flectures%2F04-second-order-control-system%2FPSE-823_Lecture-04_Second-Order-Control-System.ipynb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.3 8.3l5 3.7-5 3.7z" fill="currentColor" stroke="none"/></svg>
+                Open in Binder
+              </a>
+              <a class="btn btn-quiet" href="lectures/04-second-order-control-system/PSE-823_Lecture-04_Second-Order-Control-System.ipynb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                Notebook (.ipynb)
+              </a>
+            </div>
+          </div>
+        </li>
+        <li class="lecture-card" id="nb-6">
+          <div class="card-index" aria-hidden="true">06</div>
+          <div class="card-body">
+            <h3 class="card-title">
+              <span class="sr-only">Notebook 6: </span>Closed-Loop Response, Stability and Root Locus
+            </h3>
+            <p class="card-meta">Coughanowr &amp; LeBlanc, Ch. 12&ndash;14</p>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="lectures/06-closed-loop-stability/PSE-823_Lecture-06_Closed-Loop-Stability_slides.slides.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+                View slides
+              </a>
+              <a class="btn btn-outline" href="lectures/06-closed-loop-stability/PSE-823_Lecture-06_Closed-Loop-Stability_read.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>
+                Read
+              </a>
+              <a class="btn btn-outline" href="https://colab.research.google.com/github/haiderejaz6/ProcessControl/blob/main/lectures/06-closed-loop-stability/PSE-823_Lecture-06_Closed-Loop-Stability_colab.ipynb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="12" r="3.2"/><circle cx="17" cy="12" r="3.2"/><path d="M9.4 9.6A4.8 4.8 0 0 1 17 7M14.6 14.4A4.8 4.8 0 0 1 7 17"/></svg>
+                Open in Colab
+              </a>
+              <a class="btn btn-outline" href="https://mybinder.org/v2/gh/haiderejaz6/ProcessControl/main?urlpath=notebooks%2Flectures%2F06-closed-loop-stability%2FPSE-823_Lecture-06_Closed-Loop-Stability.ipynb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.3 8.3l5 3.7-5 3.7z" fill="currentColor" stroke="none"/></svg>
+                Open in Binder
+              </a>
+              <a class="btn btn-quiet" href="lectures/06-closed-loop-stability/PSE-823_Lecture-06_Closed-Loop-Stability.ipynb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                Notebook (.ipynb)
+              </a>
+            </div>
+          </div>
+        </li>
+        <li class="lecture-card" id="nb-7">
+          <div class="card-index" aria-hidden="true">07</div>
+          <div class="card-body">
+            <h3 class="card-title">
+              <span class="sr-only">Notebook 7: </span>Frequency Response and Bode Diagrams
+            </h3>
+            <p class="card-meta">Coughanowr &amp; LeBlanc, Ch. 15</p>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="lectures/07-frequency-response/PSE-823_Lecture-07_Frequency-Response_slides.slides.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+                View slides
+              </a>
+              <a class="btn btn-outline" href="lectures/07-frequency-response/PSE-823_Lecture-07_Frequency-Response_read.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>
+                Read
+              </a>
+              <a class="btn btn-outline" href="https://colab.research.google.com/github/haiderejaz6/ProcessControl/blob/main/lectures/07-frequency-response/PSE-823_Lecture-07_Frequency-Response_colab.ipynb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="12" r="3.2"/><circle cx="17" cy="12" r="3.2"/><path d="M9.4 9.6A4.8 4.8 0 0 1 17 7M14.6 14.4A4.8 4.8 0 0 1 7 17"/></svg>
+                Open in Colab
+              </a>
+              <a class="btn btn-outline" href="https://mybinder.org/v2/gh/haiderejaz6/ProcessControl/main?urlpath=notebooks%2Flectures%2F07-frequency-response%2FPSE-823_Lecture-07_Frequency-Response.ipynb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.3 8.3l5 3.7-5 3.7z" fill="currentColor" stroke="none"/></svg>
+                Open in Binder
+              </a>
+              <a class="btn btn-quiet" href="lectures/07-frequency-response/PSE-823_Lecture-07_Frequency-Response.ipynb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                Notebook (.ipynb)
+              </a>
+            </div>
+          </div>
+        </li>
+        <li class="lecture-card" id="nb-8">
+          <div class="card-index" aria-hidden="true">08</div>
+          <div class="card-body">
+            <h3 class="card-title">
+              <span class="sr-only">Notebook 8: </span>Control System Design by Frequency Response
+            </h3>
+            <p class="card-meta">Coughanowr &amp; LeBlanc, Ch. 16</p>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="lectures/08-frequency-design/PSE-823_Lecture-08_Frequency-Design_slides.slides.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+                View slides
+              </a>
+              <a class="btn btn-outline" href="lectures/08-frequency-design/PSE-823_Lecture-08_Frequency-Design_read.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>
+                Read
+              </a>
+              <a class="btn btn-outline" href="https://colab.research.google.com/github/haiderejaz6/ProcessControl/blob/main/lectures/08-frequency-design/PSE-823_Lecture-08_Frequency-Design_colab.ipynb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="12" r="3.2"/><circle cx="17" cy="12" r="3.2"/><path d="M9.4 9.6A4.8 4.8 0 0 1 17 7M14.6 14.4A4.8 4.8 0 0 1 7 17"/></svg>
+                Open in Colab
+              </a>
+              <a class="btn btn-outline" href="https://mybinder.org/v2/gh/haiderejaz6/ProcessControl/main?urlpath=notebooks%2Flectures%2F08-frequency-design%2FPSE-823_Lecture-08_Frequency-Design.ipynb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.3 8.3l5 3.7-5 3.7z" fill="currentColor" stroke="none"/></svg>
+                Open in Binder
+              </a>
+              <a class="btn btn-quiet" href="lectures/08-frequency-design/PSE-823_Lecture-08_Frequency-Design.ipynb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                Notebook (.ipynb)
+              </a>
+            </div>
+          </div>
+        </li>
+        <li class="lecture-card" id="nb-10">
+          <div class="card-index" aria-hidden="true">10</div>
+          <div class="card-body">
+            <h3 class="card-title">
+              <span class="sr-only">Notebook 10: </span>Controller Tuning and Process Identification
+            </h3>
+            <p class="card-meta">Coughanowr &amp; LeBlanc, Ch. 18</p>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="lectures/10-tuning-identification/PSE-823_Lecture-10_Tuning-Identification_slides.slides.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+                View slides
+              </a>
+              <a class="btn btn-outline" href="lectures/10-tuning-identification/PSE-823_Lecture-10_Tuning-Identification_read.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>
+                Read
+              </a>
+              <a class="btn btn-outline" href="https://colab.research.google.com/github/haiderejaz6/ProcessControl/blob/main/lectures/10-tuning-identification/PSE-823_Lecture-10_Tuning-Identification_colab.ipynb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="12" r="3.2"/><circle cx="17" cy="12" r="3.2"/><path d="M9.4 9.6A4.8 4.8 0 0 1 17 7M14.6 14.4A4.8 4.8 0 0 1 7 17"/></svg>
+                Open in Colab
+              </a>
+              <a class="btn btn-outline" href="https://mybinder.org/v2/gh/haiderejaz6/ProcessControl/main?urlpath=notebooks%2Flectures%2F10-tuning-identification%2FPSE-823_Lecture-10_Tuning-Identification.ipynb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.3 8.3l5 3.7-5 3.7z" fill="currentColor" stroke="none"/></svg>
+                Open in Binder
+              </a>
+              <a class="btn btn-quiet" href="lectures/10-tuning-identification/PSE-823_Lecture-10_Tuning-Identification.ipynb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                Notebook (.ipynb)
+              </a>
+            </div>
+          </div>
+        </li>
+        <li class="lecture-card" id="nb-11">
+          <div class="card-index" aria-hidden="true">11</div>
+          <div class="card-body">
+            <h3 class="card-title">
+              <span class="sr-only">Notebook 11: </span>Theoretical Analysis of Complex Processes
+            </h3>
+            <p class="card-meta">Coughanowr &amp; LeBlanc, Ch. 20</p>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="lectures/11-complex-processes/PSE-823_Lecture-11_Complex-Processes_slides.slides.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+                View slides
+              </a>
+              <a class="btn btn-outline" href="lectures/11-complex-processes/PSE-823_Lecture-11_Complex-Processes_read.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>
+                Read
+              </a>
+              <a class="btn btn-outline" href="https://colab.research.google.com/github/haiderejaz6/ProcessControl/blob/main/lectures/11-complex-processes/PSE-823_Lecture-11_Complex-Processes_colab.ipynb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="12" r="3.2"/><circle cx="17" cy="12" r="3.2"/><path d="M9.4 9.6A4.8 4.8 0 0 1 17 7M14.6 14.4A4.8 4.8 0 0 1 7 17"/></svg>
+                Open in Colab
+              </a>
+              <a class="btn btn-outline" href="https://mybinder.org/v2/gh/haiderejaz6/ProcessControl/main?urlpath=notebooks%2Flectures%2F11-complex-processes%2FPSE-823_Lecture-11_Complex-Processes.ipynb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.3 8.3l5 3.7-5 3.7z" fill="currentColor" stroke="none"/></svg>
+                Open in Binder
+              </a>
+              <a class="btn btn-quiet" href="lectures/11-complex-processes/PSE-823_Lecture-11_Complex-Processes.ipynb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                Notebook (.ipynb)
+              </a>
+            </div>
+          </div>
+        </li>
+        <li class="lecture-card" id="nb-13">
+          <div class="card-index" aria-hidden="true">13</div>
+          <div class="card-body">
+            <h3 class="card-title">
+              <span class="sr-only">Notebook 13: </span>Multivariable Control: Interaction, RGA and Decoupling
+            </h3>
+            <p class="card-meta">Coughanowr &amp; LeBlanc, Ch. 23 &middot; Cecil Smith, Ch. 7, Sec. 8.1</p>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="lectures/13-multivariable-control/PSE-823_Lecture-13_Multivariable-Control_slides.slides.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+                View slides
+              </a>
+              <a class="btn btn-outline" href="lectures/13-multivariable-control/PSE-823_Lecture-13_Multivariable-Control_read.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>
+                Read
+              </a>
+              <a class="btn btn-outline" href="https://colab.research.google.com/github/haiderejaz6/ProcessControl/blob/main/lectures/13-multivariable-control/PSE-823_Lecture-13_Multivariable-Control_colab.ipynb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="12" r="3.2"/><circle cx="17" cy="12" r="3.2"/><path d="M9.4 9.6A4.8 4.8 0 0 1 17 7M14.6 14.4A4.8 4.8 0 0 1 7 17"/></svg>
+                Open in Colab
+              </a>
+              <a class="btn btn-outline" href="https://mybinder.org/v2/gh/haiderejaz6/ProcessControl/main?urlpath=notebooks%2Flectures%2F13-multivariable-control%2FPSE-823_Lecture-13_Multivariable-Control.ipynb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.3 8.3l5 3.7-5 3.7z" fill="currentColor" stroke="none"/></svg>
+                Open in Binder
+              </a>
+              <a class="btn btn-quiet" href="lectures/13-multivariable-control/PSE-823_Lecture-13_Multivariable-Control.ipynb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                Notebook (.ipynb)
+              </a>
+            </div>
+          </div>
+        </li>
+        <li class="lecture-card" id="nb-15">
+          <div class="card-index" aria-hidden="true">15</div>
+          <div class="card-body">
+            <h3 class="card-title">
+              <span class="sr-only">Notebook 15: </span>Dead-Time Compensation and Model Predictive Control
+            </h3>
+            <p class="card-meta">Cecil Smith, Sec. 8.2&ndash;8.3</p>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="lectures/15-dead-time-mpc/PSE-823_Lecture-15_Dead-Time-MPC_slides.slides.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+                View slides
+              </a>
+              <a class="btn btn-outline" href="lectures/15-dead-time-mpc/PSE-823_Lecture-15_Dead-Time-MPC_read.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>
+                Read
+              </a>
+              <a class="btn btn-outline" href="https://colab.research.google.com/github/haiderejaz6/ProcessControl/blob/main/lectures/15-dead-time-mpc/PSE-823_Lecture-15_Dead-Time-MPC_colab.ipynb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="12" r="3.2"/><circle cx="17" cy="12" r="3.2"/><path d="M9.4 9.6A4.8 4.8 0 0 1 17 7M14.6 14.4A4.8 4.8 0 0 1 7 17"/></svg>
+                Open in Colab
+              </a>
+              <a class="btn btn-outline" href="https://mybinder.org/v2/gh/haiderejaz6/ProcessControl/main?urlpath=notebooks%2Flectures%2F15-dead-time-mpc%2FPSE-823_Lecture-15_Dead-Time-MPC.ipynb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.3 8.3l5 3.7-5 3.7z" fill="currentColor" stroke="none"/></svg>
+                Open in Binder
+              </a>
+              <a class="btn btn-quiet" href="lectures/15-dead-time-mpc/PSE-823_Lecture-15_Dead-Time-MPC.ipynb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                Notebook (.ipynb)
+              </a>
+            </div>
+          </div>
+        </li>
+<!-- RESOURCES:END -->
       </ul>
     </section>
 
-    <div class="note">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
-      <p>The notes below are from a <strong>previous course</strong>, not the PSE-823 lectures. For this course's own slides and notebooks, see the <a href="index.html">Lectures</a> page.</p>
-    </div>
-
     <section class="section" aria-labelledby="pdf-heading">
       <div class="section-head">
-        <h2 id="pdf-heading">Lecture notes (PDF)</h2>
+        <h2 id="pdf-heading">All lecture notes (PDF)</h2>
         <span class="rule"></span>
         <span class="count">Lec 1&ndash;10</span>
       </div>
