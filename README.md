@@ -13,6 +13,7 @@ Engineering, NUST), taught by Haider Ejaz.
 ├── derivations.html            # companion derivation notebooks (generated between markers)
 ├── chapters.html               # textbook chapter list + private reader links (generated)
 ├── assignments.html            # assignments and projects: sheets, starter notebooks, how to submit
+├── project.html                # course project: search guide, proposal and final rubrics
 ├── resources.html              # reference notes from the Instrumentation & Process Control course
 ├── course-info.html            # syllabus, objectives, reading list
 ├── REVISION_PLAN.md            # the derive-then-code revision plan and its status
