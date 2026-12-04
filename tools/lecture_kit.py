@@ -128,13 +128,14 @@ class Deck:
         self.answer(answer)
 
     # -- output ----------------------------------------------------------
-    def write(self, path):
+    def write(self, path, student_prompts=True):
         nb = nbf.v4.new_notebook()
         nb.metadata.update({
             "kernelspec": {"name": "python3", "language": "python",
                            "display_name": "Python 3"},
             "language_info": {"name": "python"},
             "rise": RISE,
+            "pse823": {"student_prompts": student_prompts},
         })
         nb.cells = self.cells
         nbf.validate(nb)

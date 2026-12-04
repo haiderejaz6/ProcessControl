@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
 """Build Lec 11: Advanced Control Strategies, taught through code.
 
-Session 4 of the final five. Follows the CHE-323 Lec11 slides: cascade,
-feedforward and ratio control (Coughanowr Ch. 17, Ex. 17.1-17.2 and
-Fig. 17-12). Each strategy is compared against ordinary single-loop
+Cascade, feedforward and ratio control (Coughanowr Ch. 17, Ex. 17.1-17.2
+and Fig. 17-12). Each strategy is compared against ordinary single-loop
 feedback on the same plant, and one parameter is swept at a time.
+
+Code style: every cell is written in the same three labelled steps,
+DEFINE (build the blocks), SIMULATE (one call), PLOT (one call), so the
+class meets one pattern repeated, not a new idiom per example. Questions
+for students live on the weekly worksheet, not in the deck.
 """
 import os
 import sys
@@ -30,18 +34,20 @@ disturbance early (Ex. 17.1-17.2)
 **Part C** -- Ratio control: one flow follows another (Fig. 17-24)
 
 Each Part: the single loop first, then the strategy, then a sweep.
+Every code cell uses the same three steps: **DEFINE, SIMULATE, PLOT**.
 """)
 d.notes("""
 Rule for the whole session: always show the plain feedback loop first on
 the same plant, then add the strategy. The class should leave with "what
 problem does this solve" for each of the three, not with formulas.
+Point at the DEFINE / SIMULATE / PLOT comments in every code cell: the
+pattern never changes, only what is defined.
 Coughanowr Ch. 17 also covers the Smith predictor and IMC; they are not
-in the CHE-323 slides and are left out here (the Smith predictor appears
-in Cecil Sec. 8.2, linked as a resource for Lecture 12).
+in this session (the Smith predictor appears in Cecil Sec. 8.2).
 """)
 
 d.sub("""
-### Beyond the single loop (Lec11 slide 2)
+### Beyond the single loop
 
 - So far: **one** controller, **one** measurement, one loop
 - A single loop only reacts **after** the controlled variable has moved
@@ -60,11 +66,33 @@ s = ct.tf("s")                              # Laplace variable
 t = np.linspace(0, 25, 2501)                # time grid
 """)
 
-d.code("The Scope helper -- `plot_sweep`", [
-    "Same helper as in Lec 9: draws several labelled curves on one plot",
+d.sub("""
+### The pattern used in every cell
+
+- **DEFINE**: build the transfer-function blocks
+- **SIMULATE**: `simulate(system, size)` returns the step response
+- **PLOT**: `plot_sweep(curves, ylabel, ref)` draws labelled curves
+- A sweep is the same three steps inside a `for` loop
+""")
+
+d.code("Code 0a -- the SIMULATE helper", [
+    "One step of the given size through a transfer function",
+    "Used in every Part, so every cell reads the same way",
+], """
+def simulate(system, size=1.0):
+    # step of the given size; returns the output on the time grid t
+    return size * ct.step_response(system, t).outputs
+""", """
+`ct.step_response(system, t)` simulates a unit step on the grid t. The
+size multiplies the result because the system is linear. This one line
+replaces a repeated call in every later cell.
+""")
+
+d.code("Code 0b -- the PLOT helper, `plot_sweep`", [
+    "Draws several labelled curves on one plot",
 ], """
 def plot_sweep(curves, ylabel, ref=None):
-    fig, ax = plt.subplots(figsize=(7, 5.25))
+    fig, ax = plt.subplots(figsize=(7, 4.4))
     for label, y in curves:
         ax.plot(t, y, label=label)          # one line per case
     if ref is not None:
@@ -82,7 +110,7 @@ d.part("A", "Cascade Control",
        "coughanowr-ch17")
 
 d.sub("""
-### The jacketed kettle (Lec11 slides 3-6)
+### The jacketed kettle
 
 - Water in the kettle heated by hot oil in the jacket
 - Single loop: water temperature sets the oil valve
@@ -106,13 +134,13 @@ d.sub("""
 
 d.code("Code A1 -- the blocks and the two controllers", [
     "`g` is one first-order lag; the plant is `g` three times",
-    "`PI` builds a controller block, as in Lec 9",
+    "`PI` builds a PI controller block from $K_c$ and $\\tau_I$",
 ], """
-g = 1 / (s + 1)                        # one lag, used three times
-
 def PI(Kc, tauI):
     return Kc * (1 + 1 / (tauI * s))   # PI controller block
 
+# DEFINE
+g = 1 / (s + 1)                        # one lag, used three times
 Gc = PI(2.84, 5.0)                     # single-loop controller
 Gc1 = PI(1.0, 0.63)                    # cascade: master (outer)
 Kc2 = 10                               # cascade: slave (inner), P
@@ -128,12 +156,11 @@ d.code("Code A2 -- single loop, load response", [
     "`g*g`",
     "The loop is controller times all three lags",
 ], """
-# C/U = g g / (1 + Gc g g g)   (pi_forward / (1 + pi_loop), Lec 8)
-single_load = ct.feedback(g * g, Gc * g)
-y_single = 4 * ct.step_response(single_load, t).outputs   # U = 4
-y_none = 4 * ct.step_response(g * g, t).outputs           # no control
+single_load = ct.feedback(g * g, Gc * g)    # DEFINE C/U
+y_none = simulate(g * g, 4)                # SIMULATE, U = 4
+y_single = simulate(single_load, 4)
 plot_sweep([("no control", y_none), ("single loop PI", y_single)],
-           "C", ref=0)
+           "C", ref=0)                     # PLOT
 print("peak deviation, single loop:", round(float(y_single.max()), 2))
 """, """
 `ct.feedback(g*g, Gc*g)` is g g/(1 + g g Gc g): forward path from U, loop
@@ -143,7 +170,7 @@ disturbance has crossed two lags.
 """)
 
 d.sub("""
-### Reduce the inner loop to one block (Ex. 11.2 callback)
+### Reduce the inner loop to one block
 
 - Inner loop, set point to jacket temperature:
   $\\dfrac{K_{c2}g^2}{1 + K_{c2}g^2}$
@@ -151,20 +178,20 @@ d.sub("""
   $\\dfrac{g}{1 + K_{c2}g\\cdot g}$
 - Outer loop: $\\dfrac{C}{U} = \\dfrac{g \\cdot (U\\text{-to-jacket})}
   {1 + G_{c1}\\cdot(\\text{inner})\\cdot g}$
-- Exactly the reduction from session 1, Code A6
+- Block-diagram reduction: replace the inner loop by one transfer function
 """)
 
 d.code("Code A3 -- cascade, load response", [
     "Two `ct.feedback` calls for the inner loop, one formula for the outer",
     "`ct.minreal` cancels repeated factors so the result is clean",
 ], """
-inner = ct.feedback(Kc2 * g * g, 1)       # slave set point -> jacket
+inner = ct.feedback(Kc2 * g * g, 1)       # DEFINE: slave loop
 U_to_jacket = ct.feedback(g, Kc2 * g)     # load -> jacket, inner only
 cascade_load = ct.minreal(g * U_to_jacket
                           / (1 + Gc1 * inner * g), verbose=False)
-y_casc = 4 * ct.step_response(cascade_load, t).outputs
+y_casc = simulate(cascade_load, 4)        # SIMULATE
 plot_sweep([("single loop PI", y_single), ("cascade", y_casc)],
-           "C", ref=0)
+           "C", ref=0)                    # PLOT
 print("peak deviation, cascade:", round(float(y_casc.max()), 2))
 """, """
 The inner loop sees the jacket temperature drop one lag after the
@@ -176,12 +203,14 @@ as fast, which is the book's Fig. 17-7.
 d.code("Code A4 -- set-point responses: was the comparison fair?", [
     "Both designs were tuned for set point first; check that",
 ], """
+# DEFINE
 single_sp = ct.feedback(Gc * g**3, 1)                 # C/R single
 cascade_sp = ct.feedback(Gc1 * inner * g, 1)          # C/R cascade
-plot_sweep([("single loop PI",
-             ct.step_response(single_sp, t).outputs),
-            ("cascade", ct.step_response(cascade_sp, t).outputs)],
-           "C", ref=1)
+# SIMULATE
+y1 = simulate(single_sp)
+y2 = simulate(cascade_sp)
+# PLOT
+plot_sweep([("single loop PI", y1), ("cascade", y2)], "C", ref=1)
 """, """
 Both have a similar overshoot (1.28 and 1.15) and settle at 1, so the
 set-point quality is comparable. The difference in Code A3 is therefore
@@ -190,17 +219,16 @@ due to the cascade structure, not to tuning one loop harder.
 
 d.code("Code A5 -- sweep the inner gain Kc2", [
     "Keep the master controller fixed; vary the slave gain",
-    "Why does the book say 'set the inner gain high'?",
+    "The book says to set the inner gain high",
 ], """
 curves = []
-for Kc2_try in [1, 3, 10, 30]:
+for Kc2_try in [1, 3, 10, 30]:             # SWEEP, DEFINE:
     inner = ct.feedback(Kc2_try * g * g, 1)
     U_to_jacket = ct.feedback(g, Kc2_try * g)
     load = ct.minreal(g * U_to_jacket / (1 + Gc1 * inner * g),
                       verbose=False)
-    curves.append((f"Kc2 = {Kc2_try}",
-                   4 * ct.step_response(load, t).outputs))
-plot_sweep(curves, "C", ref=0)
+    curves.append((f"Kc2 = {Kc2_try}", simulate(load, 4)))  # SIMULATE
+plot_sweep(curves, "C", ref=0)             # PLOT
 """, """
 Peaks: 1.57, 0.91, 0.42, 0.18 for Kc2 = 1, 3, 10, 30. Higher Kc2: smaller
 peak, because the inner loop cancels more of the disturbance before it
@@ -208,36 +236,14 @@ leaves the jacket. Kc2 = 1 is little better than the single loop (1.77). The inn
 integral action of the master.
 """)
 
-d.your_turn(4, """
-Ex. 17.2: the inner P loop with $K_{c2} = 10$ around $\\dfrac{1}{(s+1)^2}$.
 
-1. Show the inner closed loop is
-   $\\dfrac{10/11}{\\tfrac{1}{11}s^2 + \\tfrac{2}{11}s + 1}$.
-2. Find its $\\tau$ and $\\zeta$, and compare with the open lags
-   ($\\tau = 1$, $\\zeta = 1$).
-""", """
-1. 10/((s+1)^2 + 10) = 10/(s^2 + 2s + 11); divide by 11.
-2. tau^2 = 1/11, tau = 0.30; 2 zeta tau = 2/11, zeta = 0.30. The inner
-   loop replaced two sluggish lags (tau = 1, critically damped) by a fast,
-   underdamped second-order element: the outer loop sees much less lag.
-""")
-
-d.check("cold-call", """
-The disturbance enters **after** the jacket, directly in the kettle.
-Does cascade control still help?
-""", """
-Hardly. The inner loop only corrects disturbances it encloses. A load
-that enters outside the inner loop is seen first by the master, exactly
-as in a single loop. Cascade pays off when the disturbance enters inside
-the inner loop and the inner loop is fast.
-""")
 
 # ===================================================================== B
 d.part("B", "Feedforward Control",
        "Coughanowr & LeBlanc, Ch. 17, Sec. 17.2", "coughanowr-ch17")
 
 d.sub("""
-### Composition control (Lec11 slides 9-12)
+### Composition control
 
 - Reagent is added to tank 1 of three tanks in series: $G_p = \\dfrac{1}{(s+1)^3}$
 - Inlet concentration $C_i$ passes a preconditioning tank first:
@@ -254,13 +260,14 @@ d.sub("""
   $$G_1 + G_f = 0 \\quad\\Rightarrow\\quad G_f = -G_1 = -\\dfrac{1}{5s+1}$$
 - It cancels the disturbance path with the manipulated path
 - Needs a **model** of how the disturbance reaches the output
-- Slide 12 compared $G_f = -1/(5s+1)$, $-1$ and $-0.5$
+- Compare $G_f = -1/(5s+1)$, $-1$ and $-0.5$
 """)
 
 d.code("Code B1 -- the blocks and the closed loop with feedforward", [
     "One function returns $C/C_i$ for any feedforward block $G_f$",
     "$G_f = 0$ is plain feedback",
 ], """
+# DEFINE
 Gp = 1 / (s + 1)**3                    # three tanks
 G1 = 1 / (5*s + 1)                     # preconditioning tank
 Gc = PI(2.84, 5.0)                     # feedback controller
@@ -268,12 +275,10 @@ Gc = PI(2.84, 5.0)                     # feedback controller
 def load_response(Gf):
     # C/Ci = (G1 + Gf) Gp / (1 + Gc Gp)
     return ct.minreal((G1 + Gf) * Gp / (1 + Gc * Gp), verbose=False)
-
-print(load_response(-G1))              # perfect feedforward
 """, """
 The function is the book's Eq. 17.3 with R = 0, solved for C/Ci. With
-Gf = -G1 the numerator is zero, so python-control prints 0: the
-disturbance never reaches the output.
+Gf = -G1 the numerator is zero: the disturbance never reaches the
+output. Gf = 0 gives plain feedback. The next cell sweeps four choices.
 """)
 
 d.code("Code B2 -- sweep the feedforward controller", [
@@ -284,28 +289,29 @@ cases = [("feedback only", 0 * s),
          ("Gf = -1, gain only", -1 + 0 * s),
          ("Gf = -0.5", -0.5 + 0 * s)]
 curves = []
-for label, Gf in cases:
-    y = 10 * ct.step_response(load_response(Gf), t).outputs
-    curves.append((label, y))
-plot_sweep(curves, "C", ref=0)
+for label, Gf in cases:                              # SWEEP
+    system = load_response(Gf)                       # DEFINE
+    curves.append((label, simulate(system, 10)))     # SIMULATE
+plot_sweep(curves, "C", ref=0)                       # PLOT
 """, """
 `0 * s` and `-1 + 0 * s` turn plain numbers into transfer functions so
-they add to G1. Curves match slide 12 (Fig. 17-11): feedback only peaks at
+they add to G1. Curves match Fig. 17-11: feedback only peaks at
 1.33; perfect feedforward stays at 0; Gf = -1 acts too early and dips to
 -2.7; Gf = -0.5 dips to -1.1. The steady-state gain was right in both
 cases; the dynamics were not.
 """)
 
 d.code("Code B3 -- feedforward alone, no feedback", [
-    "What if the model is wrong and there is no feedback to fix it?",
+    "No feedback to fix a wrong model",
     "Sweep a gain error in $G_f$: 80, 100 and 120 percent",
 ], """
 curves = []
-for frac in [0.8, 1.0, 1.2]:                  # model gain error
-    Gf = -frac * G1                           # imperfect feedforward
-    y = 10 * ct.step_response((G1 + Gf) * Gp, t).outputs   # no Gc
-    curves.append((f"Gf = {frac} x ideal", y))
-plot_sweep(curves, "C", ref=0)
+for frac in [0.8, 1.0, 1.2]:                         # SWEEP
+    Gf = -frac * G1                                  # DEFINE
+    system = (G1 + Gf) * Gp                          # no Gc
+    curves.append((f"Gf = {frac} x ideal",
+                   simulate(system, 10)))            # SIMULATE
+plot_sweep(curves, "C", ref=0)                       # PLOT
 """, """
 Without feedback the loop is (G1 + Gf)Gp: with a 20 percent error, 20
 percent of the disturbance (2 units of 10) remains at steady state, with
@@ -314,33 +320,14 @@ good as its model, so in practice it is always combined with feedback,
 which removes the remainder.
 """)
 
-d.your_turn(3, """
-The disturbance path is $G_1 = \\dfrac{2}{5s+1}$ (twice the gain) and
-the manipulated path is still $G_p$.
 
-1. What is the ideal $G_f$?
-2. In Code B2, what single change shows it?
-""", """
-1. Gf = -G1 = -2/(5s + 1).
-2. Redefine G1 = 2 / (5*s + 1) in Code B1; the perfect case `-G1`
-   follows automatically. (Also scale the curve labels.)
-""")
-
-d.check("poll", """
-Feedforward needs a measurement of (a) the controlled variable,
-(b) the disturbance, (c) both?
-""", """
-(b) for the feedforward part. A feedforward-feedback system, the
-industrial standard, uses both: (b) for the fast correction, (a) for the
-feedback trim that removes model error.
-""")
 
 # ===================================================================== C
 d.part("C", "Ratio Control",
        "Coughanowr & LeBlanc, Ch. 17, Sec. 17.3", "coughanowr-ch17")
 
 d.sub("""
-### Blending two streams (Lec11 slides 13-14)
+### Blending two streams
 
 - Stream A is wild (not controlled), only measured: $Q_A$
 - Stream B is controlled to $K_r Q_A$, the desired ratio
@@ -355,6 +342,7 @@ d.code("Code C1 -- the ratio loop", [
     "Flowmeter on A has a small lag; valve and flowmeter on B are fast",
     "`Kr = 2`: two units of B per unit of A",
 ], """
+# DEFINE
 Kr = 2.0                              # desired ratio B/A
 Gm1 = 1 / (0.2*s + 1)                 # flowmeter on A, lag 0.2
 Gv, Gm2 = 1, 1                        # valve and meter on B: fast
@@ -363,7 +351,8 @@ def ratio_loop(Gc_B):
     # Q_B / Q_A for a given flow controller on stream B
     return ct.feedback(Gc_B * Gv, Gm2) * Kr * Gm1
 
-QB = ct.step_response(ratio_loop(PI(0.5, 0.2)), t).outputs  # Q_A +1
+# SIMULATE  (Q_A steps by +1)
+QB = simulate(ratio_loop(PI(0.5, 0.2)))
 print("final Q_B for a unit step in Q_A:", round(float(QB[-1]), 3))
 """, """
 `ct.feedback(Gc*Gv, Gm2)` is the B flow loop; multiplying by Kr Gm1 puts
@@ -377,11 +366,12 @@ d.code("Code C2 -- P versus PI in the flow loop", [
     "$Q_A$ steps by 1, so the $Q_B$ curve **is** the ratio $Q_B/Q_A$",
 ], """
 curves = []
-for label, Gc_B in [("P only, Kc = 0.5", 0.5 + 0*s),
-                    ("PI, Kc = 0.5, tauI = 0.2", PI(0.5, 0.2))]:
-    QB = ct.step_response(ratio_loop(Gc_B), t).outputs  # Q_A = 1
-    curves.append((label, QB))
-plot_sweep(curves, "Q_B / Q_A", ref=Kr)              # target: Kr
+cases = [("P only, Kc = 0.5", 0.5 + 0*s),
+         ("PI, Kc = 0.5, tauI = 0.2", PI(0.5, 0.2))]
+for label, Gc_B in cases:                            # SWEEP
+    system = ratio_loop(Gc_B)                        # DEFINE
+    curves.append((label, simulate(system)))         # SIMULATE
+plot_sweep(curves, "Q_B / Q_A", ref=Kr)              # PLOT
 """, """
 P only: the ratio settles at Kr Kc/(1 + Kc) = 2 x 0.33 = 0.67, far from
 the desired 2. PI: within 5 percent of 2 after about two time units.
@@ -393,39 +383,17 @@ d.code("Code C3 -- sweep the flow-controller gain", [
     "PI with $\\tau_I = 0.2$; how fast does B follow A?",
 ], """
 curves = []
-for Kc in [0.2, 0.5, 2.0]:
-    QB = ct.step_response(ratio_loop(PI(Kc, 0.2)), t).outputs
-    curves.append((f"Kc = {Kc}", QB))
-plot_sweep(curves, "Q_B for unit step in Q_A", ref=Kr)
+for Kc in [0.2, 0.5, 2.0]:                           # SWEEP
+    system = ratio_loop(PI(Kc, 0.2))                 # DEFINE
+    curves.append((f"Kc = {Kc}", simulate(system)))  # SIMULATE
+plot_sweep(curves, "Q_B for unit step in Q_A", ref=Kr)   # PLOT
 """, """
 All three settle at 2 (integral action). Higher Kc follows faster; the
 remaining delay at high gain is the 0.2 lag of A's flowmeter, which the B
 loop cannot remove because it is in front of the loop.
 """)
 
-d.your_turn(3, """
-Using the first term of the $Q_B$ equation with $G_c = K_c$ (P only),
-$G_v = G_{m1} = G_{m2} = 1$:
 
-1. Find the steady-state ratio $Q_B/Q_A$.
-2. How large must $K_c$ be for the ratio to be within 5 percent of
-   $K_r$?
-""", """
-1. Kr Kc/(1 + Kc).
-2. Kc/(1 + Kc) >= 0.95 gives Kc >= 19. With PI any Kc gives the exact
-   ratio, so nobody does this in practice.
-""")
-
-d.check("think-pair-share", """
-A furnace burns fuel with combustion air in ratio control. Which stream
-should be the wild stream A and which the controlled stream B, if the
-air supply might fail?
-""", """
-Air as the measured (wild) stream and fuel as the controlled one: if the
-air flow drops, the fuel set point drops with it, so the furnace never
-runs fuel-rich (explosive). This is the safety point the book quotes from
-Cooper's furnace example.
-""")
 
 d.slide("""
 ## Wrap-up
@@ -441,4 +409,5 @@ All three are **added** to feedback, never a replacement for it.
 **Next:** Model Predictive Control (Cecil Sec. 8.3)
 """)
 
-d.write(os.path.join(os.path.dirname(os.path.abspath(__file__)), NB))
+d.write(os.path.join(os.path.dirname(os.path.abspath(__file__)), NB),
+        student_prompts=False)

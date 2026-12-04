@@ -4,3 +4,6 @@ chapters/
 # notebook checkpoints / caches
 .ipynb_checkpoints/
 __pycache__/
+# Manim render scratch
+lectures/manim/media/
+lectures/manim/__pycache__/

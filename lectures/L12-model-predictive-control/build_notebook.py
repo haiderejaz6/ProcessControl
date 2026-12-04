@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """Build Lec 12: Model Predictive Control, taught through code.
 
-Session 5 of the final five. Follows Cecil Smith Sec. 8.3 on the reactor
+Follows Cecil Smith Sec. 8.3 on the reactor
 with a once-through jacket (Table 8.3): the finite step-response model,
 superposition, the dynamic matrix and least-squares moves, then the
 receding-horizon loop with sweeps of move suppression, number of moves,
 constraints and model error. Plain NumPy, no optimization package, so
 every step of the controller is visible.
+
+Code style: the same three labelled steps in every cell, DEFINE (model and
+controller), SIMULATE (`run_mpc`), PLOT (`plot_mpc`); sweeps repeat the
+same loop. Questions for students live on the weekly worksheet, not here.
 """
 import os
 import sys
@@ -31,6 +35,8 @@ d.slide("""
 **Part C** -- The MPC loop: move suppression and number of moves
 
 **Part D** -- The real world: constraints and a wrong model
+
+Every simulation cell uses the same steps: **DEFINE, SIMULATE, PLOT**.
 """)
 d.notes("""
 No derivation on the board today beyond one matrix equation. The whole
@@ -133,27 +139,9 @@ print(C.round(1))
 k; `np.where` sets s = 0 for k <= 0. Output: 150.0, 148.0, 146.2, 147.0,
 147.8, 148.2, 148.6, ... The temperature drops while extra water flows, then
 recovers towards 150. This is Table 8.4 / Fig. 8.24(b).
-""", predict=True)
-
-d.your_turn(3, """
-Using $s(1) = -0.05$, $s(2) = -0.095$, $s(3) = -0.125$:
-
-1. Compute $C(3)$ for the pulse by hand.
-2. If the pulse were $+40$ for **45** min, which number in Code A3
-   changes?
-""", """
-1. C(3) = 150 + 40(-0.125) - 40(-0.05) = 150 - 5.0 + 2.0 = 147.0 F.
-2. The 2 in `k - 2` becomes 3 (45 min = 3 sampling instants).
 """)
 
-d.check("cold-call", """
-The step test cut the flow by 20 lb/min. Why divide by $-20$ instead of
-just using $c(k)$ as the model?
-""", """
-The model must be per unit change in the input (+1 lb/min). Dividing by
-the actual change, with its sign, makes s(k) usable for any move size
-and direction through superposition.
-""")
+
 
 # ===================================================================== B
 d.part("B", "Predict, then Choose the Moves",
@@ -217,28 +205,9 @@ Kmat = [[-14.05, -8.39, -0.343, 3.617], [18.31, 9.09, -3.052, -9.316]],
 exactly Cecil's matrix. Moves: -95.8 then +75.1 lb/min. Effect: 4.79,
 5.35, 4.84, 4.98 F: close to 5 at all four instants, not exact, because
 two moves cannot fix four errors.
-""", predict=True)
-
-d.your_turn(3, """
-From the first row of `Kmat`:
-$\\Delta m(i) = -14.05\\,\\hat e(1) - 8.39\\,\\hat e(2) - 0.343\\,\\hat e(3)
-+ 3.617\\,\\hat e(4)$.
-
-1. With all four errors $= 5$ F, compute $\\Delta m(i)$ by hand.
-2. With errors $[1, 1, 1, 1]$, what is it? (No new arithmetic needed.)
-""", """
-1. 5 x (-14.05 - 8.39 - 0.343 + 3.617) = 5 x (-19.17) = -95.8 lb/min.
-2. -19.17 lb/min: the controller is linear, so it scales with the error.
 """)
 
-d.check("poll", """
-The first move is $-95.8$ lb/min from 108.8 lb/min. Is that a sensible
-move for a real cooling-water valve? (a) yes (b) no
-""", """
-(b). It cuts the water to 13 lb/min to gain 5 F, a huge, aggressive move
-because the model says the response is slow. Parts C and D show the two
-fixes: move suppression and constraints.
-""")
+
 
 # ===================================================================== C
 d.part("C", "The MPC Loop",
@@ -335,10 +304,13 @@ in real units. `sharex=True` lines up the two time axes.
 
 d.code("Code C5 -- first run: R = 60, L = 2, no suppression", [
     "Horizon 60 min, two moves, perfect model",
-    "Predict: what will the flow do?",
+    "Watch the flow panel: the move size is the issue",
 ], """
+# DEFINE
 Kg = move_gain(s1, R=60, L=2)                 # the controller row
+# SIMULATE
 temps, flow = run_mpc(Kg, s1, s1, R=60)       # model = plant
+# PLOT
 plot_mpc([("R = 60, L = 2, k = 0", temps, flow)])
 print("lowest flow:", round(108.8 + flow.min(), 1), "lb/min")
 """, """
@@ -363,11 +335,11 @@ d.code("Code C6 -- sweep the move suppression k", [
     "Same horizon and moves; only `k` changes",
 ], """
 runs = []
-for k in [0.05, 0.17, 0.5]:
-    Kg = move_gain(s1, R=60, L=2, k=k)
-    temps, flow = run_mpc(Kg, s1, s1, R=60)
+for k in [0.05, 0.17, 0.5]:                       # SWEEP
+    Kg = move_gain(s1, R=60, L=2, k=k)            # DEFINE
+    temps, flow = run_mpc(Kg, s1, s1, R=60)       # SIMULATE
     runs.append((f"k = {k}", temps, flow))
-plot_mpc(runs)
+plot_mpc(runs)                                    # PLOT
 """, """
 k = 0.05: first move about -68 lb/min, 155 F reached in about 34 min.
 k = 0.17 (Cecil's Fig. 8.33): first move -26.5, gentle, about 90 min.
@@ -380,11 +352,11 @@ d.code("Code C7 -- sweep the number of moves L", [
     "No suppression; L is the other way to calm the controller",
 ], """
 runs = []
-for L in [1, 2, 10]:
-    Kg = move_gain(s1, R=60, L=L)
-    temps, flow = run_mpc(Kg, s1, s1, R=60)
+for L in [1, 2, 10]:                              # SWEEP
+    Kg = move_gain(s1, R=60, L=L)                 # DEFINE
+    temps, flow = run_mpc(Kg, s1, s1, R=60)       # SIMULATE
     runs.append((f"L = {L}", temps, flow))
-plot_mpc(runs)
+plot_mpc(runs)                                    # PLOT
 """, """
 L = 1: one move must serve the whole hour, so it is moderate (lowest flow
 about 64 lb/min) and the approach is slow. L = 2 and 10: huge moves again.
@@ -392,28 +364,7 @@ More freedom means more aggressive moves; the flow axis is dominated by
 L = 2 and 10.
 """)
 
-d.your_turn(4, """
-1. In Code C3, which numbered step would you change to make the set
-   point +3 F instead of +5 F?
-2. Why does the controller compute a **plan** of $L$ moves but apply only
-   the first?
-""", """
-1. Step 4: `5.0 - np.array(free)` becomes `3.0 - ...` (and the dashed line
-   in plot_mpc).
-2. Next minute there is a new measurement. Re-planning with fresh
-   information corrects for model error and disturbances: the receding
-   horizon is what makes MPC a feedback controller.
-""")
 
-d.check("think-pair-share", """
-Your operators complain the cooling-water valve moves too much. Name two
-settings in this notebook you could change, and what each costs you.
-""", """
-Raise k (move suppression) or reduce L (number of moves). Both give
-smaller, smoother moves at the cost of a slower approach to the set
-point. (A longer sampling time also works but makes the response
-coarser.)
-""")
 
 # ===================================================================== D
 d.part("D", "The Real World: Constraints and a Wrong Model",
@@ -434,12 +385,13 @@ d.code("Code D1 -- the same controller, with a floor on the flow", [
     "$k = 0$ (the aggressive controller) with two different floors",
     "`lo` is the floor as a **change** from 108.8 lb/min",
 ], """
-Kg = move_gain(s1, R=60, L=2)                  # aggressive, k = 0
+Kg = move_gain(s1, R=60, L=2)                  # DEFINE, k = 0
 runs = []
-for M_min in [0.0, 80.0]:                      # lb/min
-    temps, flow = run_mpc(Kg, s1, s1, R=60, lo=M_min - 108.8)
+for M_min in [0.0, 80.0]:                      # SWEEP, lb/min
+    lo = M_min - 108.8                         # floor as a change
+    temps, flow = run_mpc(Kg, s1, s1, R=60, lo=lo)   # SIMULATE
     runs.append((f"flow >= {M_min:.0f}", temps, flow))
-plot_mpc(runs)
+plot_mpc(runs)                                 # PLOT
 """, """
 Floor 0: the flow slams to zero for a few minutes and 155 F is reached in
 about 14 min. Floor 80: the flow sits on 80 lb/min and the temperature
@@ -460,14 +412,15 @@ d.sub("""
 d.code("Code D2 -- model error: sweep k again", [
     "Controller built on `s1`; plant uses `s_true`",
 ], """
-s_true = fopdt(np.arange(400.0), 1.5 * K, tau, theta + 4)   # reality
+# DEFINE the true plant: 50 % more gain, 4 min more dead time
+s_true = fopdt(np.arange(400.0), 1.5 * K, tau, theta + 4)
 runs = []
-for k in [0.0, 0.05, 0.17]:
-    Kg = move_gain(s1, R=60, L=2, k=k)                  # on the model
-    temps, flow = run_mpc(Kg, s1, s_true, R=60, n=60)   # on the plant
+for k in [0.0, 0.05, 0.17]:                             # SWEEP
+    Kg = move_gain(s1, R=60, L=2, k=k)                  # DEFINE
+    temps, flow = run_mpc(Kg, s1, s_true, R=60, n=60)   # SIMULATE
     runs.append((f"k = {k}", np.clip(temps, -5, 15),
                  np.clip(flow, -150, 150)))
-plot_mpc(runs)
+plot_mpc(runs)                                          # PLOT
 """, """
 k = 0: unstable, the temperature swings grow without bound (the curve is
 clipped to keep the plot readable). k = 0.05: survives with an overshoot
@@ -476,27 +429,7 @@ suppression buys robustness to model error: the reason it is set well
 above zero in practice.
 """)
 
-d.your_turn(3, """
-1. In Code D2, the controller with $k = 0$ was the best one in Part C
-   (perfect model). Why is it the worst here?
-2. Which line would you change to test a plant gain 20 percent
-   **lower** than the model?
-""", """
-1. It trusts the model completely and makes huge moves; with 50 percent
-   more gain and extra dead time each move overshoots, and the next one
-   overcorrects: the same mechanism as too much gain in Lec 10.
-2. `s_true = fopdt(np.arange(400.0), 0.8 * K, tau, theta + 4)` (or keep
-   theta for a gain-only test).
-""")
 
-d.check("cold-call", """
-MPC and PID both use feedback. What does MPC use that a PID controller
-does not?
-""", """
-An explicit process model, used to predict the future errors and plan
-moves over a horizon, plus the ability to respect constraints while doing
-so. PID only uses the current (and integrated, differentiated) error.
-""")
 
 d.slide("""
 ## Wrap-up
@@ -509,4 +442,5 @@ d.slide("""
 - Limits: constraints often decide the speed, not the tuning
 """)
 
-d.write(os.path.join(os.path.dirname(os.path.abspath(__file__)), NB))
+d.write(os.path.join(os.path.dirname(os.path.abspath(__file__)), NB),
+        student_prompts=False)

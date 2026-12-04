@@ -47,7 +47,12 @@ def main():
     args = ap.parse_args()
 
     with open(args.notebook) as f:
-        cells = json.load(f)["cells"]
+        nbj = json.load(f)
+    cells = nbj["cells"]
+    # lectures built with write(student_prompts=False) keep questions for
+    # students on the worksheet, not in the deck
+    if nbj.get("metadata", {}).get("pse823", {}).get("student_prompts") is False:
+        args.derivations = True
     here = os.path.dirname(os.path.abspath(args.notebook))
     errors = []
 
