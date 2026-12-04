@@ -1,0 +1,151 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[top=18mm,bottom=20mm,left=14mm,right=14mm,headheight=14pt,headsep=5mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{charter}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{array,tabularx}
+\usepackage{fancyhdr,lastpage,eso-pic}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[most]{tcolorbox}
+\usepackage{listings}
+
+% ------------------------------------------------------------------
+% Answer-key switch. Student paper: pdflatex FILE.tex
+% Key: pdflatex -jobname=FILE_Key "\def\showkey{1}\input{FILE}"
+% ------------------------------------------------------------------
+\newif\ifkey
+\ifdefined\showkey \keytrue \else \keyfalse \fi
+\definecolor{keyred}{rgb}{0.62,0.08,0.08}
+\newcommand{\ans}[1]{\ifkey{\color{keyred}#1}\fi}
+% fill-in blank: \bl[width]{answer}
+\newlength{\blw}
+\newcommand{\bl}[2][2.4cm]{\ifkey\settowidth{\blw}{#2}\ifdim\blw>#1\underline{\color{keyred}#2}\else\underline{\makebox[#1][c]{\color{keyred}#2}}\fi\else\underline{\hspace{#1}}\fi}
+% marks tag
+\newcommand{\mk}[1]{\hfill\textbf{[#1]}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=*}
+\renewcommand{\arraystretch}{1.25}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small (PSE-823) Advanced Process Dynamics and Control}
+\rhead{\small Class Worksheet \WSNUM\ifkey\ --- \textbf{ANSWER KEY}\fi}
+\lfoot{\small Instructor: Dr.\ Haider Ejaz \makebox[2.6cm]{\dotfill}}
+\cfoot{\small \thepage/\pageref{LastPage}}
+\rfoot{\small Lecture \WSNUM: \WSTOPIC}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand\BackgroundBorder{\begin{tikzpicture}[remember picture,overlay]
+ \draw[line width=0.3mm]([xshift=5mm,yshift=-5mm]current page.north west) rectangle ([xshift=-5mm,yshift=5mm]current page.south east);
+\end{tikzpicture}}
+\AddToShipoutPicture{\BackgroundBorder}
+
+% section styles
+\newcommand{\partbar}[2]{\par\vspace{5pt}\noindent\begin{tcolorbox}[enhanced,colback=black!8,colframe=black,boxrule=0.4pt,arc=0pt,left=4pt,right=4pt,top=2pt,bottom=2pt]\textbf{#1}\hfill #2\end{tcolorbox}\vspace{-2pt}}
+\newcommand{\chunk}[2]{\par\vspace{4pt}\noindent\textbf{Chunk #1.\ #2}\nopagebreak\par\vspace{-1pt}\noindent\rule{\linewidth}{0.3pt}\nopagebreak\par}
+\newcommand{\code}[1]{\texttt{#1}}
+
+% answer box: fixed height in student paper, same box with the answer in the key
+\newcommand{\abox}[2]{\par\noindent\begin{tcolorbox}[enhanced,colback=white,colframe=black!70,boxrule=0.4pt,arc=0pt,left=4pt,right=4pt,top=2pt,bottom=2pt,height from=#1 to 12cm,valign=top,fontupper=\small]\ifkey{\color{keyred}#2}\fi\end{tcolorbox}}
+
+% code listing
+\lstset{basicstyle=\ttfamily\footnotesize,frame=single,rulecolor=\color{black!60},backgroundcolor=\color{black!3},
+ xleftmargin=2pt,xrightmargin=2pt,aboveskip=3pt,belowskip=3pt,showstringspaces=false,columns=fullflexible,keepspaces=true}
+
+% block diagram styles
+\tikzset{blk/.style={draw,thick,minimum width=1.7cm,minimum height=0.8cm,align=center,font=\small},
+ sumj/.style={draw,thick,circle,minimum size=0.45cm,inner sep=0pt},
+ sig/.style={-{Stealth[length=2mm]},thick}}
+% label that only appears in the key
+\newcommand{\klab}[1]{\ifkey{\color{keyred}#1}\fi}
+
+% rendering of the title block
+\newcommand{\wsheader}[3]{%
+\begin{center}\textbf{SCHOOL OF CHEMICAL \& MATERIALS ENGINEERING}\\ \textbf{NATIONAL UNIVERSITY OF SCIENCES \& TECHNOLOGY, ISLAMABAD}\end{center}\vspace{-4pt}
+\noindent\textbf{Paper Type:} Class Worksheet \WSNUM \hfill \textbf{Lecture time:} #1 \hfill \textbf{Self-check marks:} 10 (not collected)
+\vspace{3pt}
+
+\noindent\textbf{Full Name:} \underline{\hspace{7cm}} \hfill \textbf{Reg \#:} \underline{\hspace{2.5cm}}
+\vspace{3pt}
+
+\noindent\textbf{How to use this sheet.} Keep it open during the lecture. In \textbf{Part A} fill each blank or box when the lecture reaches that chunk, in pen, with the screen in front of you. \textbf{Part B} is a ten-mark pseudo-quiz: do it in the last #2 minutes without looking at your notes, then mark yourself against the key. #3
+}
+
+\def\WSNUM{11}\def\WSTOPIC{Cascade, feedforward and ratio control}
+\begin{document}
+\wsheader{about 75 min}{12}{Source: Coughanowr \& LeBlanc, Ch.~17; Python Lec 11 notebook.}
+
+\partbar{PART A: Follow along}{fill in during the lecture}
+
+\chunk{1}{Cascade: what it adds to a single loop}
+\begin{enumerate}
+\item A single loop reacts only \bl[2cm]{after} the controlled variable has moved. In cascade the inner (slave) loop controls the \bl[4.2cm]{intermediate variable (jacket temperature)} and the master controller sets the slave's \bl[2.4cm]{set point}.
+\item Cascade helps when the disturbance enters \bl[2.2cm]{inside} the inner loop and that loop is \bl[1.4cm]{fast}.
+\end{enumerate}
+
+\chunk{2}{Read the code}
+\begin{lstlisting}[language=Python]
+inner = ct.feedback(Kc2 * g * g, 1)       # DEFINE: slave loop
+U_to_jacket = ct.feedback(g, Kc2 * g)     # load U -> jacket
+y_casc = simulate(cascade_load, 4)        # SIMULATE a load step of 4
+\end{lstlisting}
+\begin{enumerate}
+\item \code{inner} is the closed loop from the slave set point to the \bl[3cm]{jacket temperature}; \code{U\_to\_jacket} is the effect of the \bl[1.8cm]{load $U$} on it.
+\item Peak deviation: no control settles at \bl[1cm]{4}, single loop PI peaks at \bl[1cm]{1.77}, cascade at \bl[1cm]{0.42}, about \bl[1cm]{4} times smaller.
+\end{enumerate}
+
+\chunk{3}{The inner loop (Ex.~17.2) and the Kc2 sweep}
+Inner P loop, $K_{c2}=10$, around $\dfrac{1}{(s+1)^2}$: $\dfrac{10}{(s+1)^2+10}=\dfrac{\bl[1.4cm]{10}}{s^2+\bl[1cm]{2}s+\bl[1cm]{11}}$.
+\begin{enumerate}
+\item $\tau=$ \bl[1.2cm]{0.30}, $\zeta=$ \bl[1.2cm]{0.30}, against $\tau=1,\ \zeta=1$ for the open lags.
+\item Raising $K_{c2}$ from 1 to 30 makes the peak \bl[2cm]{smaller} (1.57, 0.91, 0.42, \bl[1.2cm]{0.18}).
+\end{enumerate}
+
+\chunk{4}{Feedforward}
+\begin{enumerate}
+\item Disturbance path $G_1$, manipulated path $G_f$: ideal when $G_1+G_f=$ \bl[1cm]{0}, so $G_f=$ \bl[2.4cm]{$-G_1$}.
+\item Compare: feedback only peaks at \bl[1.2cm]{1.33}; $G_f=-1/(5s+1)$ gives \bl[1.2cm]{0}; $G_f=-1$ dips to \bl[1.2cm]{$-2.7$}: right gain, wrong \bl[2cm]{dynamics}.
+\item Feedforward alone with a 20\% gain error leaves \bl[1cm]{2} units of a 10-unit disturbance, so it is always combined with \bl[2cm]{feedback}.
+\end{enumerate}
+
+\chunk{5}{Ratio}
+\begin{enumerate}
+\item Stream A is \bl[1.6cm]{wild} (only measured); stream B is controlled to \bl[1.2cm]{$K_r$} times the measured A.
+\item P-only flow loop, $G_v=G_{m1}=G_{m2}=1$: $Q_B/Q_A=$ \bl[2.8cm]{$K_rK_c/(1+K_c)$}. For $K_r=2$, $K_c=0.5$ this is \bl[1.2cm]{0.67}; PI action makes it \bl[1.6cm]{exactly} $K_r$.
+\end{enumerate}
+
+\newpage
+\partbar{PART B: Check yourself (pseudo-quiz)}{10 marks | 12 min | closed notes}
+
+\textbf{Q1 (4 marks).} Feedforward on a process with $G_p=\dfrac{1}{(s+1)^3}$ and a disturbance path $G_1=\dfrac{2}{5s+1}$.
+\begin{enumerate}[label=(\alph*)]
+\item Write the ideal feedforward controller $G_f$. \mk{1}
+\abox{0.8cm}{$G_f=-G_1=-\dfrac{2}{5s+1}$}
+\item With no feedback and $G_f=-\dfrac{1.6}{5s+1}$ (an 80\% model), what deviation remains at steady state after a unit step in $C_i$? A step of 10? \mk{2}
+\abox{1.6cm}{$(G_1+G_f)G_p$ at $s=0$: $(2-1.6)(1)=0.4$. Unit step: $0.4$; step of 10: $4$ units.}
+\item Why is feedforward used together with feedback? \mk{1}
+\abox{0.9cm}{Feedforward is only as good as its model; the leftover error from model mismatch is removed by feedback.}
+\end{enumerate}
+
+\textbf{Q2 (3 marks).} Cascade inner loop: P controller $K_{c2}=4$ around $\dfrac{1}{(s+1)^2}$.
+\begin{enumerate}[label=(\alph*)]
+\item Write the inner closed loop in the form $\dfrac{K}{\tau^2s^2+2\zeta\tau s+1}$. \mk{1}
+\abox{1.1cm}{$\dfrac{4}{(s+1)^2+4}=\dfrac{4}{s^2+2s+5}=\dfrac{0.8}{0.2s^2+0.4s+1}$}
+\item Find $\tau$ and $\zeta$. \mk{2}
+\abox{1.1cm}{$\tau^2=0.2$, $\tau=0.447$; $2\zeta\tau=0.4$, so $\zeta=0.447$.}
+\end{enumerate}
+
+\textbf{Q3 (3 marks).} Ratio control with $K_r=2$, a P-only flow controller $K_c=3$ on stream B, and $G_v=G_{m1}=G_{m2}=1$.
+\begin{enumerate}[label=(\alph*)]
+\item Find the steady-state ratio $Q_B/Q_A$. \mk{2}
+\abox{1.0cm}{$K_rK_c/(1+K_c)=2(3)/4=1.5$, not the desired 2.}
+\item What change makes the ratio exact? \mk{1}
+\abox{0.8cm}{Add integral action (PI) to the flow controller.}
+\end{enumerate}
+\vspace{2pt}
+\begin{center}\textit{--- End of worksheet. Mark yourself with the key, then write your score: \underline{\hspace{1.2cm}}/10 ---}\end{center}
+\end{document}

@@ -1,0 +1,155 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[top=18mm,bottom=20mm,left=14mm,right=14mm,headheight=14pt,headsep=5mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{charter}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{array,tabularx}
+\usepackage{fancyhdr,lastpage,eso-pic}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[most]{tcolorbox}
+\usepackage{listings}
+
+% ------------------------------------------------------------------
+% Answer-key switch. Student paper: pdflatex FILE.tex
+% Key: pdflatex -jobname=FILE_Key "\def\showkey{1}\input{FILE}"
+% ------------------------------------------------------------------
+\newif\ifkey
+\ifdefined\showkey \keytrue \else \keyfalse \fi
+\definecolor{keyred}{rgb}{0.62,0.08,0.08}
+\newcommand{\ans}[1]{\ifkey{\color{keyred}#1}\fi}
+% fill-in blank: \bl[width]{answer}
+\newlength{\blw}
+\newcommand{\bl}[2][2.4cm]{\ifkey\settowidth{\blw}{#2}\ifdim\blw>#1\underline{\color{keyred}#2}\else\underline{\makebox[#1][c]{\color{keyred}#2}}\fi\else\underline{\hspace{#1}}\fi}
+% marks tag
+\newcommand{\mk}[1]{\hfill\textbf{[#1]}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=*}
+\renewcommand{\arraystretch}{1.25}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small (PSE-823) Advanced Process Dynamics and Control}
+\rhead{\small Class Worksheet \WSNUM\ifkey\ --- \textbf{ANSWER KEY}\fi}
+\lfoot{\small Instructor: Dr.\ Haider Ejaz \makebox[2.6cm]{\dotfill}}
+\cfoot{\small \thepage/\pageref{LastPage}}
+\rfoot{\small Lecture \WSNUM: \WSTOPIC}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand\BackgroundBorder{\begin{tikzpicture}[remember picture,overlay]
+ \draw[line width=0.3mm]([xshift=5mm,yshift=-5mm]current page.north west) rectangle ([xshift=-5mm,yshift=5mm]current page.south east);
+\end{tikzpicture}}
+\AddToShipoutPicture{\BackgroundBorder}
+
+% section styles
+\newcommand{\partbar}[2]{\par\vspace{5pt}\noindent\begin{tcolorbox}[enhanced,colback=black!8,colframe=black,boxrule=0.4pt,arc=0pt,left=4pt,right=4pt,top=2pt,bottom=2pt]\textbf{#1}\hfill #2\end{tcolorbox}\vspace{-2pt}}
+\newcommand{\chunk}[2]{\par\vspace{4pt}\noindent\textbf{Chunk #1.\ #2}\nopagebreak\par\vspace{-1pt}\noindent\rule{\linewidth}{0.3pt}\nopagebreak\par}
+\newcommand{\code}[1]{\texttt{#1}}
+
+% answer box: fixed height in student paper, same box with the answer in the key
+\newcommand{\abox}[2]{\par\noindent\begin{tcolorbox}[enhanced,colback=white,colframe=black!70,boxrule=0.4pt,arc=0pt,left=4pt,right=4pt,top=2pt,bottom=2pt,height from=#1 to 12cm,valign=top,fontupper=\small]\ifkey{\color{keyred}#2}\fi\end{tcolorbox}}
+
+% code listing
+\lstset{basicstyle=\ttfamily\footnotesize,frame=single,rulecolor=\color{black!60},backgroundcolor=\color{black!3},
+ xleftmargin=2pt,xrightmargin=2pt,aboveskip=3pt,belowskip=3pt,showstringspaces=false,columns=fullflexible,keepspaces=true}
+
+% block diagram styles
+\tikzset{blk/.style={draw,thick,minimum width=1.7cm,minimum height=0.8cm,align=center,font=\small},
+ sumj/.style={draw,thick,circle,minimum size=0.45cm,inner sep=0pt},
+ sig/.style={-{Stealth[length=2mm]},thick}}
+% label that only appears in the key
+\newcommand{\klab}[1]{\ifkey{\color{keyred}#1}\fi}
+
+% rendering of the title block
+\newcommand{\wsheader}[3]{%
+\begin{center}\textbf{SCHOOL OF CHEMICAL \& MATERIALS ENGINEERING}\\ \textbf{NATIONAL UNIVERSITY OF SCIENCES \& TECHNOLOGY, ISLAMABAD}\end{center}\vspace{-4pt}
+\noindent\textbf{Paper Type:} Class Worksheet \WSNUM \hfill \textbf{Lecture time:} #1 \hfill \textbf{Self-check marks:} 10 (not collected)
+\vspace{3pt}
+
+\noindent\textbf{Full Name:} \underline{\hspace{7cm}} \hfill \textbf{Reg \#:} \underline{\hspace{2.5cm}}
+\vspace{3pt}
+
+\noindent\textbf{How to use this sheet.} Keep it open during the lecture. In \textbf{Part A} fill each blank or box when the lecture reaches that chunk, in pen, with the screen in front of you. \textbf{Part B} is a ten-mark pseudo-quiz: do it in the last #2 minutes without looking at your notes, then mark yourself against the key. #3
+}
+
+\def\WSNUM{12}\def\WSTOPIC{Model predictive control}
+\begin{document}
+\wsheader{about 75 min}{12}{Source: Cecil Smith, Sec.~8.3; Python Lec 12 notebook. Use $s(1)=-0.05$, $s(2)=-0.095$, $s(3)=-0.125$, $s(4)=-0.15$.}
+
+\partbar{PART A: Follow along}{fill in during the lecture}
+
+\chunk{1}{The model is a step test (Table 8.3)}
+\begin{enumerate}
+\item The test cuts the cooling water by 20 lb/min, so $s(k)=c(k)/$ \bl[1.2cm]{$-20$}: the response per \bl[1.4cm]{$+1$} lb/min. The model is 14 numbers; the gain is $s(13)=$ \bl[1.6cm]{$-0.225$}.
+\item Superposition: a +40 lb/min pulse of 30 min is $+40$ at $k=0$ and $-40$ at $k=$ \bl[0.8cm]{2}, so $C(3)=150+40s(3)-40s(1)=$ \bl[1.4cm]{147.0} F.
+\end{enumerate}
+
+\chunk{2}{The dynamic matrix}
+\begin{enumerate}
+\item $R$ rows (future errors), $L$ columns (moves). Column $j$ is the step response shifted down by \bl[0.8cm]{$j$} rows. With $R>L$ the moves come from \bl[2.4cm]{least squares}.
+\item Controller matrix $(\mathbf A^T\mathbf A)^{-1}\mathbf A^T$ is $L\times R$; for $R=4$, $L=2$ it is \bl[1.4cm]{$2\times4$}.
+\end{enumerate}
+
+\chunk{3}{Read the code}
+\begin{lstlisting}[language=Python]
+Kmat = np.linalg.inv(A.T @ A) @ A.T     # DEFINE the controller
+e_hat = np.array([5.0, 5.0, 5.0, 5.0])  # set point +5 F
+dm = Kmat @ e_hat                       # the two best moves
+\end{lstlisting}
+\begin{enumerate}
+\item \code{A.T @ A} is a \bl[1.4cm]{$2\times2$} matrix. The first move is \bl[2.4cm]{$-95.8$ lb/min}, from 108.8 lb/min: a \bl[2.4cm]{too aggressive} move for a real valve.
+\end{enumerate}
+
+\chunk{4}{The receding-horizon loop}
+Number one pass of the loop in order (1 to 6):\\[2pt]
+\begin{tabularx}{\linewidth}{|c|X|}\hline
+\bl[0.8cm]{4} & compute the best first move from the predicted errors\\ \hline
+\bl[0.8cm]{1} & measure the plant\\ \hline
+\bl[0.8cm]{6} & apply the move, go to the next minute\\ \hline
+\bl[0.8cm]{3} & predict the next $R$ minutes with no new move\\ \hline
+\bl[0.8cm]{2} & compute the model error and add it to the predictions\\ \hline
+\bl[0.8cm]{5} & keep the flow above its floor\\ \hline
+\end{tabularx}
+
+\chunk{5}{Tuning and the real world}
+\begin{enumerate}
+\item Move suppression $k$ adds \bl[1.2cm]{$k^2\mathbf I$} to $\mathbf A^T\mathbf A$. Larger $k$ gives \bl[2cm]{smaller} moves and a \bl[2cm]{slower} approach. For a +5 F set point the final flow change is $5/(-0.231)=$ \bl[1.8cm]{$-21.6$} lb/min, whatever $k$.
+\item Plant gain 50\% too high, 4 min more dead time: the $k=0$ controller goes \bl[2cm]{unstable}. A floor of 80 lb/min makes the \bl[2.4cm]{constraint}, not $k$, set the speed.
+\end{enumerate}
+
+\newpage
+\partbar{PART B: Check yourself (pseudo-quiz)}{10 marks | 12 min | closed notes}
+
+\textbf{Q1 (4 marks).} Use the $s(k)$ values at the top of the sheet.
+\begin{enumerate}[label=(\alph*)]
+\item Write the dynamic matrix $\mathbf A$ for $R=3$, $L=2$. \mk{1}
+\abox{1.5cm}{$\mathbf A=\begin{bmatrix}-0.05&0\\-0.095&-0.05\\-0.125&-0.095\end{bmatrix}$}
+\item A $+30$ lb/min pulse of 45 min is $+30$ at $k=0$ and $-30$ at $k=3$. Find $C(3)$ and $C(4)$. \mk{2}
+\abox{1.8cm}{$C(3)=150+30s(3)-30s(0)=150-3.75-0=146.25$ F.\\ $C(4)=150+30s(4)-30s(1)=150-4.5+1.5=147.0$ F.}
+\item Why must $s(k)$ be divided by the \emph{signed} step $-20$? \mk{1}
+\abox{0.9cm}{The model is per $+1$ lb/min; the sign keeps its direction right for any move through superposition.}
+\end{enumerate}
+
+\textbf{Q2 (3 marks).} First row of the controller: $\Delta m=-14.05\,e_1-8.39\,e_2-0.343\,e_3+3.617\,e_4$.
+\begin{enumerate}[label=(\alph*)]
+\item Predicted errors $[2,2,2,2]$ F: find the first move. \mk{1}
+\abox{0.9cm}{$2(-14.05-8.39-0.343+3.617)=2(-19.166)=-38.3$ lb/min}
+\item Errors $[4,4,4,4]$ F: find it without new arithmetic. Why? \mk{1}
+\abox{0.9cm}{$-76.7$ lb/min: the controller is linear, so the move scales with the error.}
+\item Which term, added inside the inverse, tames large moves? \mk{1}
+\abox{0.8cm}{Move suppression: $k^2\mathbf I$, giving $(\mathbf A^T\mathbf A+k^2\mathbf I)^{-1}\mathbf A^T$.}
+\end{enumerate}
+
+\textbf{Q3 (3 marks).}
+\begin{enumerate}[label=(\alph*)]
+\item The controller plans $L$ moves. Why is only the first applied? \mk{2}
+\abox{1.3cm}{A new measurement arrives next minute; re-planning corrects model error and disturbances. This receding horizon makes MPC a feedback controller.}
+\item Operators say the valve moves too much. Name one setting to change and its cost. \mk{1}
+\abox{0.9cm}{Raise $k$ or reduce $L$: smaller, smoother moves but a slower approach to the set point.}
+\end{enumerate}
+\vspace{2pt}
+\begin{center}\textit{--- End of worksheet. Mark yourself with the key, then write your score: \underline{\hspace{1.2cm}}/10 ---}\end{center}
+\end{document}
