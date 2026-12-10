@@ -1,0 +1,780 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>PSE-823 Lec 9: concept explainer</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/theme/black.css">
+
+    <!-- Theme used for syntax highlighting of code -->
+    <!-- <link rel="stylesheet" href="lib/css/zenburn.css"> -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/plugin/highlight/zenburn.css">
+    <!-- <link rel="stylesheet" href="index.css"> -->
+  <style>html,body,.reveal{background:#14171f !important}</style></head>
+
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/90c1f45c6979195b.mp4"
+          data-background-video-muted
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/99e3e9a729b01700.mp4"
+          >
+            <aside class="notes" data-markdown>Four questions today, all on the stirred-tank heater from Lecture 8. We start by learning to read the block diagram, because every answer today is one more change to that picture.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/e63e74f2c95125e7.mp4"
+          >
+            <aside class="notes" data-markdown>Everything in Lecture 9 is the same loop with one change at a time. Take 8 minutes to read it properly.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/f27d53af8cbf948e.mp4"
+          >
+            <aside class="notes" data-markdown>The tank first. It is a first-order lag: tau = V/q = 5 min in Example 12.1. Colours stay the same from the picture to the diagram: tank blue, heater orange, sensor green, controller purple.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/9810d991735e3c10.mp4"
+          >
+            <aside class="notes" data-markdown>Heat input q. We can change it, so it is what the controller moves.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/e01661e2e24893f2.mp4"
+          >
+            <aside class="notes" data-markdown>A thermocouple measures T and reports it back.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/499064460a480718.mp4"
+          >
+            <aside class="notes" data-markdown>The controller compares T with the set point and sets q.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/9d95571923504ef4.mp4"
+          >
+            <aside class="notes" data-markdown>Now redraw the same thing as blocks. Each box is a transfer function, each arrow a deviation signal. Build it left to right, tank first. The block colours match the picture.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/b01832541c34a31a.mp4"
+          >
+            <aside class="notes" data-markdown><b>Heater</b>: A = 1/wC, in °C per kW. A number, no dynamics.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/c1b4eaa0f9241059.mp4"
+          >
+            <aside class="notes" data-markdown><b>Load</b>: the inlet temperature T′i enters at a second summing point.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/1b70c8d5c7cbc79c.mp4"
+          >
+            <aside class="notes" data-markdown><b>Controller</b> Gc turns the error E = T′R − T′ into heat m′.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/fce687baa13a1fd1.mp4"
+          >
+            <aside class="notes" data-markdown><b>Feedback</b>: the measured T goes back, H = 1 for now.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/4de67b3c864d75e6.mp4"
+          >
+            <aside class="notes" data-markdown>Primes mean deviation variables: T' = T − Ts. Zero on the diagram is the steady state we started from.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/3a209935bc518786.mp4"
+          >
+            <aside class="notes" data-markdown>One block, one ct.tf. num [1] over den [5 1] is 1/(5 s + 1). Nothing more.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/cff88f86d454f431.mp4"
+          >
+            <aside class="notes" data-markdown>One block, one ct.tf. num [1] over den [5 1] is 1/(5 s + 1). Nothing more.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/d7eb78d44e0a257a.mp4"
+          >
+            <aside class="notes" data-markdown>Worksheet Q1: matching only. No algebra.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/345ce75cf97f438d.mp4"
+          >
+            <aside class="notes" data-markdown>Rule 1 and 2: a block multiplies its input by its transfer function; blocks in series multiply.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/221be9e483707b38.mp4"
+          >
+            <aside class="notes" data-markdown>Series: put a second block after the first. The two collapse into one block whose transfer function is the product.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/8c55893ff57ecc44.mp4"
+          >
+            <aside class="notes" data-markdown>Rule 3: a summing junction adds or subtracts. The sign next to each arrow says which. Error is set point minus measurement.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/359ac01434006024.mp4"
+          >
+            <aside class="notes" data-markdown>Rule 4: a loop collapses to forward over one plus loop gain. Derive it in three lines. Y = G E, E = R minus H Y. Substitute. This one fraction is behind every result today.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/7d22a08e73879e7f.mp4"
+          >
+            <aside class="notes" data-markdown>Two equations, then eliminate E.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/e203f1db236da9bd.mp4"
+          >
+            <aside class="notes" data-markdown>The denominator, one plus the loop gain GH, is the characteristic equation. It decides speed, damping and stability for every input.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/54ef9586ef9f44cc.mp4"
+          >
+            <aside class="notes" data-markdown>Two inputs enter the heater loop. Setting one to zero gives the other problem. Servo: set point moves, load fixed. Regulator: load moves, set point fixed.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/1992a608ed8dd928.mp4"
+          >
+            <aside class="notes" data-markdown>Collapse each copy the same way. Different numerators, the same denominator. The loop, not the input, sets the dynamics.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/8f5f35962f3e85fd.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/6929c243bc0845b4.mp4"
+          >
+            <aside class="notes" data-markdown>Gc = Kc. The block collapses to a number, so the loop is one first-order lag with a faster time constant and a plateau below the target.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/50c6560ab9c11ce5.mp4"
+          >
+            <aside class="notes" data-markdown>Servo with P control. T'i = 0. Gc is the number Kc. Before algebra, look at the shape: the response rises like a first-order lag, but does it reach the set point?</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/0ded9972843a3ca4.mp4"
+          >
+            <aside class="notes" data-markdown>Prediction 1. Let students answer aloud, then go to the board. Answer: closer, never all the way. The board shows why.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/7d72b23e5a7c9844.mp4"
+          >
+            <aside class="notes" data-markdown>Closer and faster, but a gap remains for any finite Kc.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/846471642b0f25c1.mp4"
+          >
+            <aside class="notes" data-markdown>Board A. About 5 minutes. Land on the boxed result on the next slide.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/7e3d3bdfdda97ea6.mp4"
+          >
+            <aside class="notes" data-markdown>This is p.3: A1, tau1 and the offset 1/(1+KcA).</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/1265ac6a7884822e.mp4"
+          >
+            <aside class="notes" data-markdown>Example 12.1: a step of 5 C in the set point, Kc = 5, 10, 20, 100. ct.feedback(Kc*A*G_tank) closes the loop with unity feedback. The plateau climbs toward 5 but never reaches it.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/ad31b35ba407129e.mp4"
+          >
+            <aside class="notes" data-markdown>Example 12.1: a step of 5 C in the set point, Kc = 5, 10, 20, 100. ct.feedback(Kc*A*G_tank) closes the loop with unity feedback. The plateau climbs toward 5 but never reaches it.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/59b3ce9f1ffc10c5.mp4"
+          >
+            <aside class="notes" data-markdown>Offsets 3.69, 2.92, 2.06 down to 0.61. Same numbers as the board: 5/(1+Kc A).</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/c6b46fc13e561481.mp4"
+          >
+            <aside class="notes" data-markdown>Offsets 3.69, 2.92, 2.06 down to 0.61. Same numbers as the board: 5/(1+Kc A).</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/7b372c14f8bbe415.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/b67317ae63230cc9.mp4"
+          >
+            <aside class="notes" data-markdown>Regulator with P control: the set point is fixed, the inlet temperature steps. We want T' to stay at zero. It dips and stays away.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/b0631177000130b4.mp4"
+          >
+            <aside class="notes" data-markdown>Board B. About 5 minutes.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/daa293b349581c3b.mp4"
+          >
+            <aside class="notes" data-markdown>p.6-7 results.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/d91d162232ced865.mp4"
+          >
+            <aside class="notes" data-markdown>Why can P control never remove the offset? Because the extra heat the tank needs is m' = Kc E. If E went to zero the extra heat would vanish too.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/2f3620eb96f090e3.mp4"
+          >
+            <aside class="notes" data-markdown>Closing the circle: as the tank warms, E shrinks, and so does m'. The loop settles where a small leftover E still supplies the needed heat.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/197d74962a9d71e3.mp4"
+          >
+            <aside class="notes" data-markdown>Example 12.2. feedback(G_tank, Kc*A): the tank is the forward path now and Kc A the feedback. Final values 3.69 down to 0.61. Compare p.8.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/a2b1a6f643111395.mp4"
+          >
+            <aside class="notes" data-markdown>Example 12.2. feedback(G_tank, Kc*A): the tank is the forward path now and Kc A the feedback. Final values 3.69 down to 0.61. Compare p.8.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/73b2ed4251530c14.mp4"
+          >
+            <aside class="notes" data-markdown>Offset against Kc: steep at first, then flattening. It approaches zero but does not reach it. Fig 12-9.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/6a8a167ec47197d6.mp4"
+          >
+            <aside class="notes" data-markdown>Offset against Kc: steep at first, then flattening. It approaches zero but does not reach it. Fig 12-9.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/64420ba05cd8c7d1.mp4"
+          >
+            <aside class="notes" data-markdown>Add an integral term and the offset disappears. The price is a second-order loop that can oscillate.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/d33a84b097b39fb2.mp4"
+          >
+            <aside class="notes" data-markdown>The integral idea. Integrate the error: the area under E(t). While any error remains the area keeps growing, so the controller output keeps moving. It stops only when E is exactly zero.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/118183950379a05b.mp4"
+          >
+            <aside class="notes" data-markdown>The PI controller is two blocks in parallel: Kc, and Kc over tau_I s. The sum Kc(1 + 1/tau_I s) goes in the Gc slot of the loop. Nothing else in the diagram changes.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/707f40c45a67eadb.mp4"
+          >
+            <aside class="notes" data-markdown>PI with a load change. The only change on the diagram is the controller block. The deviation rises, the integral acts, and T' returns to zero.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/4adc523f13fa615a.mp4"
+          >
+            <aside class="notes" data-markdown>Board C. About 7 minutes. The summary table on p.11 is the take-home.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/9ffb0b8f0176fa7d.mp4"
+          >
+            <aside class="notes" data-markdown>p.9-11: result and the summary table.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/e80a0add10c64765.mp4"
+          >
+            <aside class="notes" data-markdown>Example 12.3 (a), tau_I = 2 min. Every curve returns to zero. Larger Kc: smaller deviation and less oscillation, as p.11 says.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/cd1bbddf7d8d8bb1.mp4"
+          >
+            <aside class="notes" data-markdown>Example 12.3 (a), tau_I = 2 min. Every curve returns to zero. Larger Kc: smaller deviation and less oscillation, as p.11 says.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/289f68b7608c2bcf.mp4"
+          >
+            <aside class="notes" data-markdown>Example 12.3 (b).</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/ab9954ad539f3954.mp4"
+          >
+            <aside class="notes" data-markdown>Example 12.3 (b).</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/fd16fe47c0867700.mp4"
+          >
+            <aside class="notes" data-markdown>Smallest tau_I is the most oscillatory curve (blue, tau_I = 1): zeta falls as tau_I falls.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/5f07dd61a524d171.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/149fc0f2bd970031.mp4"
+          >
+            <aside class="notes" data-markdown>PI servo. The set point moves. The final value now equals the set point, but the path to it can overshoot.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/a3a798c9f2474e51.mp4"
+          >
+            <aside class="notes" data-markdown>Board D. Keep this to about 5 minutes: do the first two lines and quote p.15.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/82037937ad00a97d.mp4"
+          >
+            <aside class="notes" data-markdown>p.13-17 result.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/9dd08b3d6d51fdb3.mp4"
+          >
+            <aside class="notes" data-markdown>P control stops short; PI lands on 5 after one overshoot. Example 12.4 uses the same Kc = 20, tau_I = 2.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/a2727adb7d507c1b.mp4"
+          >
+            <aside class="notes" data-markdown>P control stops short; PI lands on 5 after one overshoot. Example 12.4 uses the same Kc = 20, tau_I = 2.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/e37c01a558d0ba3d.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/cf543bfe209b5b2c.mp4"
+          >
+            <aside class="notes" data-markdown>A real thermocouple is not instant. It adds a first-order block H in the feedback path.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/d88f6b4563b5e1e1.mp4"
+          >
+            <aside class="notes" data-markdown>The only change: H becomes 1/(tau_m s + 1). The controller no longer sees T' but the lagged reading T'm. The picture on the right shows the two signals.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/78da554297851063.mp4"
+          >
+            <aside class="notes" data-markdown>Board E. About 6 minutes. The key line: the lag changes the dynamics, not the offset.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/8233d80c7e9dc6b2.mp4"
+          >
+            <aside class="notes" data-markdown>p.18-19 results.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/c9db4a23e777eae5.mp4"
+          >
+            <aside class="notes" data-markdown>Example 12.5: Kc = 20, tau_I = 2 from Example 12.4, lag swept.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/d09e6b19975c4a3e.mp4"
+          >
+            <aside class="notes" data-markdown>Example 12.5: Kc = 20, tau_I = 2 from Example 12.4, lag swept.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/0e530ed6b48b201a.mp4"
+          >
+            <aside class="notes" data-markdown>The most oscillatory curve (red, tau_m = 5). More lag, lower damping, sometimes unstable. Example 12.5.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/fe6adf04a8f797c0.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/273ae17ee8819af7.mp4"
+          >
+            <aside class="notes" data-markdown>One table to take away. Use it for the closing self-check questions.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/e4336ee500bb004c.mp4"
+          >
+            <aside class="notes" data-markdown>The quiz is self-check only. Nobody hands it in.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L09_Transient_Response_explainer-dark_assets/9766d59a7e9f4a4a.mp4"
+          >
+            <aside class="notes" data-markdown>End of deck.</aside>
+        </section>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/plugin/notes.js"></script>
+
+    <!-- To include plugins, see: https://revealjs.com/plugins/ -->
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/plugin/markdown.js"></script>
+
+    <!-- <script src="index.js"></script> -->
+    <script>
+      Reveal.initialize({
+        /// The list of RevealJS plugins.
+        plugins: [ RevealMarkdown, RevealNotes ],
+        // The "normal" size of the presentation, aspect ratio will
+        // be preserved when the presentation is scaled to fit different
+        // resolutions. Can be specified using percentage units.
+        width: '100%',
+        height: '100%',
+        // Factor of the display size that should remain empty around
+        // the content
+        margin: 0.04,
+        // Bounds for smallest/largest possible scale to apply to content
+        minScale: 0.2,
+        maxScale: 2.0,
+        // Display presentation control arrows
+        controls: true,
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: true,
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'bottom-right',
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+        // Display a presentation progress bar
+        progress: true,
+        // Display the page number of the current slide
+        // - true:    Show slide number
+        // - false:   Hide slide number
+        //
+        // Can optionally be set as a string that specifies the number formatting:
+        // - "h.v":   Horizontal . vertical slide number (default)
+        // - "h/v":   Horizontal / vertical slide number
+        // - "c":   Flattened slide number
+        // - "c/t":   Flattened slide number / total slides
+        //
+        // Alternatively, you can provide a function that returns the slide
+        // number for the current slide. The function should take in a slide
+        // object and return an array with one string [slideNumber] or
+        // three strings [n1,delimiter,n2]. See #formatSlideNumber().
+        slideNumber: 'c/t',
+        // Can be used to limit the contexts in which the slide number appears
+        // - "all":      Always show the slide number
+        // - "print":    Only when printing to PDF
+        // - "speaker":  Only in the speaker view
+        showSlideNumber: 'all',
+        // Use 1 based indexing for # links to match slide number (default is zero
+        // based)
+        hashOneBasedIndex: false,
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: false,
+        // Enable support for jump-to-slide navigation shortcuts
+        jumpToSlide: true,
+        // Push each slide change to the browser history.  Implies `hash: true`
+        history: false,
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+        // Optional function that blocks keyboard events when retuning false
+        //
+        // If you set this to 'focused', we will only capture keyboard events
+        // for embedded decks when they are in focus
+        keyboardCondition: null,
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+        // Enable the slide overview mode
+        overview: true,
+        // Vertical centering of slides
+        center: true,
+        // Enables touch navigation on devices with touch input
+        touch: true,
+        // Loop the presentation
+        loop: false,
+        // Change the presentation direction to be RTL
+        rtl: false,
+        // Changes the behavior of our navigation directions.
+        //
+        // "default"
+        // Left/right arrow keys step between horizontal slides, up/down
+        // arrow keys step between vertical slides. Space key steps through
+        // all slides (both horizontal and vertical).
+        //
+        // "linear"
+        // Removes the up/down arrows. Left/right arrows step through all
+        // slides (both horizontal and vertical).
+        //
+        // "grid"
+        // When this is enabled, stepping left/right from a vertical stack
+        // to an adjacent vertical stack will land you at the same vertical
+        // index.
+        //
+        // Consider a deck with six slides ordered in two vertical stacks:
+        // 1.1    2.1
+        // 1.2    2.2
+        // 1.3    2.3
+        //
+        // If you're on slide 1.3 and navigate right, you will normally move
+        // from 1.3 -> 2.1. If "grid" is used, the same navigation takes you
+        // from 1.3 -> 2.3.
+        navigationMode: 'default',
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+        // Turns fragments on and off globally
+        fragments: true,
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: true,
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+        // Flags if we should show a help overlay when the question-mark
+        // key is pressed
+        help: true,
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+        // Global override for autolaying embedded media (video/audio/iframe)
+        // - null:   Media will only autoplay if data-autoplay is present
+        // - true:   All media will autoplay, regardless of individual setting
+        // - false:  No media will autoplay, regardless of individual setting
+        autoPlayMedia: null,
+        // Global override for preloading lazy-loaded iframes
+        // - null:   Iframes with data-src AND data-preload will be loaded when within
+        //           the viewDistance, iframes with only data-src will be loaded when visible
+        // - true:   All iframes with data-src will be loaded when within the viewDistance
+        // - false:  All iframes with data-src will be loaded only when visible
+        preloadIframes: null,
+        // Can be used to globally disable auto-animation
+        autoAnimate: true,
+        // Optionally provide a custom element matcher that will be
+        // used to dictate which elements we can animate between.
+        autoAnimateMatcher: null,
+        // Default settings for our auto-animate transitions, can be
+        // overridden per-slide or per-element via data arguments
+        autoAnimateEasing: 'ease',
+        autoAnimateDuration: 1.0,
+        autoAnimateUnmatched: true,
+        // CSS properties that can be auto-animated. Position & scale
+        // is matched separately so there's no need to include styles
+        // like top/right/bottom/left, width/height or margin.
+        autoAnimateStyles: ['opacity', 'color', 'background-color', 'padding', 'font-size', 'line-height', 'letter-spacing', 'border-width', 'border-color', 'border-radius', 'outline', 'outline-offset'],
+        // Controls automatic progression to the next slide
+        // - 0:      Auto-sliding only happens if the data-autoslide HTML attribute
+        //           is present on the current slide or fragment
+        // - 1+:     All slides will progress automatically at the given interval
+        // - false:  No auto-sliding, even if data-autoslide is present
+        autoSlide: 0,
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+        // Use this method for navigation when auto-sliding (defaults to navigateNext)
+        autoSlideMethod: null,
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+        // Opens links in an iframe preview overlay
+        // Add `data-preview-link` and `data-preview-link="false"` to customize each link
+        // individually
+        previewLinks: false,
+        // Exposes the reveal.js API through window.postMessage
+        postMessage: true,
+        // Dispatches all reveal.js events to the parent window through postMessage
+        postMessageEvents: false,
+        // Focuses body when page changes visibility to ensure keyboard shortcuts work
+        focusBodyOnPageVisibilityChange: true,
+        // Transition style
+        transition: 'none', // none/fade/slide/convex/concave/zoom
+        // Transition speed
+        transitionSpeed: 'default', // default/fast/slow
+        // Transition style for full page slide backgrounds
+        backgroundTransition: 'none', // none/fade/slide/convex/concave/zoom
+        // The maximum number of pages a single slide can expand onto when printing
+        // to PDF, unlimited by default
+        pdfMaxPagesPerSlide: Number.POSITIVE_INFINITY,
+        // Prints each fragment on a separate slide
+        pdfSeparateFragments: true,
+        // Offset used to reduce the height of content within exported PDF pages.
+        // This exists to account for environment differences based on how you
+        // print to PDF. CLI printing options, like phantomjs and wkpdf, can end
+        // on precisely the total height of the document whereas in-browser
+        // printing has to end one pixel before.
+        pdfPageHeightOffset: -1,
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+        // The display mode that will be used to show slides
+        display: 'block',
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000
+      });
+      // Override SPACE to play / pause the video
+      Reveal.addKeyBinding(
+        {
+          keyCode: 32,
+          key: 'SPACE',
+          description: 'Play / pause video'
+        },
+        () => {
+          var currentVideos = Reveal.getCurrentSlide().slideBackgroundContentElement.getElementsByTagName("video");
+          if (currentVideos.length > 0) {
+            if (currentVideos[0].paused == true) currentVideos[0].play();
+            else currentVideos[0].pause();
+          } else {
+            Reveal.next();
+          }
+        }
+      );
+    </script>
+  
+<a id="theme-switch" href="#" title="Switch light / dark" style="position:fixed;top:10px;right:14px;z-index:50;
+ font:16px/1 sans-serif;padding:6px 9px;border-radius:6px;text-decoration:none;opacity:.55;
+ color:#e8eaf0;background:#14171f;border:1px solid #e8eaf033">☀</a>
+<script>
+(function () {
+  var a = document.getElementById("theme-switch");
+  a.addEventListener("click", function (e) {
+    e.preventDefault();
+    try { localStorage.setItem("explainer-theme", JSON.stringify(
+      {theme: "light", day: new Date().toDateString()})); } catch (_) {}
+    location.href = "L09_Transient_Response_explainer-light.html" + location.hash;
+  });
+})();
+</script>
+</body>
+</html>

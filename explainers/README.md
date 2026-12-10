@@ -1,0 +1,32 @@
+# Concept explainers
+
+Animated decks (Manim + manim-slides, 4:3, light and dark) that sit beside a lecture notebook and the
+handwritten board notes.
+
+| Lecture | Source | Page |
+|---|---|---|
+| Lec 9 Transient response of simple control systems | `l09_explainer.py` | `L09_Transient_Response_explainer.html` |
+
+## How a concept is taught
+
+Every concept runs in the same order: picture, block diagram (the loop strip in the top right corner
+lights the active path), sketch of the expected response, **GO TO BOARD** cue (with the page numbers of
+the handwritten notes and the derivation steps), boxed transfer-function result, then python-control code
+and the real response, then a **GO TO WORKSHEET Qn** cue. Code never appears before the board work.
+Every code chunk runs while the deck is rendered, so the response drawn is what python-control computed.
+
+Three "predict, then click" prompts only.
+
+## Presenting
+
+`→` / `Space` next, `←` back, `S` speaker view with notes, `F` full screen. reveal.js loads from a CDN.
+The page picks light (07:00 to 18:59) or dark by the clock; the ☀/☾ button switches; `?theme=light` forces one.
+
+## Re-rendering
+
+```bash
+pip install manim manim-slides control   # LaTeX (texlive-latex-extra, dvisvgm) is needed for the equations
+python explainers/build.py               # both themes, about 25 minutes each
+```
+
+The worksheet that goes with this deck lives in `worksheets/ws09/` (LaTeX, plots from python-control).

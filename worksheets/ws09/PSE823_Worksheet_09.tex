@@ -1,0 +1,205 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[top=18mm,bottom=20mm,left=14mm,right=14mm,headheight=14pt,headsep=5mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{charter}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{array,tabularx}
+\usepackage{fancyhdr,lastpage,eso-pic}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[most]{tcolorbox}
+\usepackage{listings}
+\usepackage{graphicx}
+
+% ------------------------------------------------------------------
+% Answer-key switch. Student paper: pdflatex FILE.tex
+% Key: pdflatex -jobname=FILE_Key "\def\showkey{1}\input{FILE}"
+% ------------------------------------------------------------------
+\newif\ifkey
+\ifdefined\showkey \keytrue \else \keyfalse \fi
+\definecolor{keyred}{rgb}{0.62,0.08,0.08}
+\newcommand{\ans}[1]{\ifkey{\color{keyred}#1}\fi}
+% fill-in blank: \bl[width]{answer}
+\newlength{\blw}
+\newcommand{\bl}[2][2.4cm]{\ifkey\settowidth{\blw}{#2}\ifdim\blw>#1\underline{\color{keyred}#2}\else\underline{\makebox[#1][c]{\color{keyred}#2}}\fi\else\underline{\hspace{#1}}\fi}
+% marks tag
+\newcommand{\mk}[1]{\hfill\textbf{[#1]}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=*}
+\renewcommand{\arraystretch}{1.25}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small (PSE-823) Advanced Process Dynamics and Control}
+\rhead{\small Class Worksheet \WSNUM\ifkey\ --- \textbf{ANSWER KEY}\fi}
+\lfoot{\small Instructor: Dr.\ Haider Ejaz \makebox[2.6cm]{\dotfill}}
+\cfoot{\small \thepage/\pageref{LastPage}}
+\rfoot{\small Lecture \WSNUM: \WSTOPIC}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand\BackgroundBorder{\begin{tikzpicture}[remember picture,overlay]
+ \draw[line width=0.3mm]([xshift=5mm,yshift=-5mm]current page.north west) rectangle ([xshift=-5mm,yshift=5mm]current page.south east);
+\end{tikzpicture}}
+\AddToShipoutPicture{\BackgroundBorder}
+
+% section styles
+\newcommand{\partbar}[2]{\par\vspace{5pt}\noindent\begin{tcolorbox}[enhanced,colback=black!8,colframe=black,boxrule=0.4pt,arc=0pt,left=4pt,right=4pt,top=2pt,bottom=2pt]\textbf{#1}\hfill #2\end{tcolorbox}\vspace{-2pt}}
+\newcommand{\chunk}[2]{\par\vspace{4pt}\noindent\textbf{Chunk #1.\ #2}\nopagebreak\par\vspace{-1pt}\noindent\rule{\linewidth}{0.3pt}\nopagebreak\par}
+\newcommand{\code}[1]{\texttt{#1}}
+
+% answer box: fixed height in student paper, same box with the answer in the key
+\newcommand{\abox}[2]{\par\noindent\begin{tcolorbox}[enhanced,colback=white,colframe=black!70,boxrule=0.4pt,arc=0pt,left=4pt,right=4pt,top=2pt,bottom=2pt,height from=#1 to 12cm,valign=top,fontupper=\small]\ifkey{\color{keyred}#2}\fi\end{tcolorbox}}
+
+% code listing
+\lstset{basicstyle=\ttfamily\footnotesize,frame=single,rulecolor=\color{black!60},backgroundcolor=\color{black!3},
+ xleftmargin=2pt,xrightmargin=2pt,aboveskip=3pt,belowskip=3pt,showstringspaces=false,columns=fullflexible,keepspaces=true}
+
+% block diagram styles
+\tikzset{blk/.style={draw,thick,minimum width=1.7cm,minimum height=0.8cm,align=center,font=\small},
+ sumj/.style={draw,thick,circle,minimum size=0.45cm,inner sep=0pt},
+ sig/.style={-{Stealth[length=2mm]},thick}}
+% label that only appears in the key
+\newcommand{\klab}[1]{\ifkey{\color{keyred}#1}\fi}
+
+% rendering of the title block
+\newcommand{\wsheader}[3]{%
+\begin{center}\textbf{SCHOOL OF CHEMICAL \& MATERIALS ENGINEERING}\\ \textbf{NATIONAL UNIVERSITY OF SCIENCES \& TECHNOLOGY, ISLAMABAD}\end{center}\vspace{-4pt}
+\noindent\textbf{Paper Type:} Class Worksheet \WSNUM \hfill \textbf{Lecture time:} #1 \hfill \textbf{Self-check marks:} 10 (not collected)
+\vspace{3pt}
+
+\noindent\textbf{Full Name:} \underline{\hspace{7cm}} \hfill \textbf{Reg \#:} \underline{\hspace{2.5cm}}
+\vspace{3pt}
+
+\noindent\textbf{How to use this sheet.} Keep it open during the lecture. In \textbf{Part A} answer each question when the slide says ``Go to worksheet'', in pen, with the screen in front of you. \textbf{Part B} is a four-mark self-check: do it in the last #2 minutes, then mark yourself against the key. Nothing is collected. Every question uses a plot or a diagram: read it, circle it, tick it. #3
+}
+
+
+\def\WSNUM{9}\def\WSTOPIC{Transient response of simple control systems}
+\newcommand{\fig}[2][\linewidth]{\includegraphics[width=#1]{plots/#2.pdf}}
+\newcommand{\tick}[1]{\ifkey{\color{keyred}\fbox{#1}}\else\fbox{\phantom{#1}}\fi}
+\tikzset{blk/.style={draw,thick,minimum width=1.5cm,minimum height=0.75cm,align=center,font=\small}}
+\begin{document}
+\wsheader{about 75 min}{8}{Source: Coughanowr \& LeBlanc, Ch.~12; Lec 9 concept explainer. Stirred-tank heater: $\tau=5$ min, $A=1/14\ ^\circ$C/kW. Dashed or dotted lines on plots are targets.}
+
+\partbar{PART A: Follow along}{6 questions, one mark each}
+
+\textbf{Q1. Name the blocks} (P control, $H=1$). Write the transfer function in each lettered box. \mk{1}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,node distance=0.55cm]
+\node[sumj] (s1) {};
+\node[blk,right=0.7cm of s1] (p) {};
+\node[blk,right=0.7cm of p] (q) {};
+\node[sumj,right=0.7cm of q] (s2) {};
+\node[blk,right=0.7cm of s2,minimum width=1.9cm] (r) {};
+\coordinate[right=0.9cm of r] (out);
+\draw[sig] ($(s1)+(-1.3,0)$) -- node[above]{$T'_R$} (s1);
+\draw[sig] (s1) -- node[above]{$E$} (p);
+\draw[sig] (p) -- node[above]{$m'$} (q);
+\draw[sig] (q) -- (s2);
+\draw[sig] ($(s2)+(0,1.1)$) node[above]{$T'_i$} -- (s2);
+\draw[sig] (s2) -- (r);
+\draw[sig] (r) -- node[above,pos=0.85]{$T'$} (out);
+\node[sumj,draw=none,font=\scriptsize] at ($(s1)+(-0.2,0.28)$) {$+$};
+\node[font=\scriptsize] at ($(s1)+(0.25,-0.35)$) {$-$};
+\node[font=\scriptsize] at ($(s2)+(-0.3,0.28)$) {$+$};
+\node[font=\scriptsize] at ($(s2)+(0.2,0.45)$) {$+$};
+\node[blk] (s) at ($(q)+(0,-1.45)$) {};
+\fill ($(r.east)+(0.4,0)$) circle (1.6pt);
+\draw[sig] ($(r.east)+(0.4,0)$) |- (s.east);
+\draw[sig] (s.west) -| node[above,pos=0.25]{$T'_m$} (s1.south);
+\node at (p) {\textbf{P}\ifkey\ \klab{$K_c$}\fi}; \node at (q) {\textbf{Q}\ifkey\ \klab{$\frac{1}{wC}$}\fi};
+\node at (r) {\textbf{R}\ifkey\ \klab{$\frac{1}{\tau s+1}$}\fi};
+\node at (s) {\textbf{S}\ifkey\ \klab{$H=1$}\fi};
+\end{tikzpicture}
+\end{center}
+\vspace{-4pt}
+\textbf{P}: \bl[2cm]{$K_c$} \hfill \textbf{Q}: \bl[2cm]{$A=1/wC$} \hfill \textbf{R}: \bl[2cm]{$1/(\tau s+1)$} \hfill \textbf{S}: \bl[2cm]{$H=1$}
+
+\medskip
+\begin{minipage}[t]{0.58\linewidth}
+\textbf{Q2. Servo or regulator?} Both plots use the same P loop, $K_c=20$. In (a) the dotted target steps to 5; in (b) it stays at 0. \mk{1}
+
+\vspace{1pt}
+\fig[0.49\linewidth]{q2a}\hfill\fig[0.49\linewidth]{q2b}
+
+(a) is the \bl[1.8cm]{servo} problem, so the input stepped is \bl[1.2cm]{$T'_R$}. (b) is the \bl[2cm]{regulator} problem, so the input stepped is \bl[1.2cm]{$T'_i$}.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.40\linewidth}
+\textbf{Q3. Set-point step, P control.} Curves A, B, C have $K_c=5,\,20,\,100$ in some order. \mk{1}
+
+\fig{q3}
+
+Largest $K_c$: curve \bl[0.6cm]{B}. Read the offset of curve C: \bl[1.2cm]{$\approx3.7$} $^\circ$C.
+\end{minipage}
+
+\medskip
+\begin{minipage}[t]{0.48\linewidth}
+\textbf{Q4. Offset against $K_c$.} Load step of 5 $^\circ$C. \mk{1}
+
+\fig[0.85\linewidth]{q4}
+
+Offset at $K_c=20$: \bl[1.4cm]{$\approx-2.1$} $^\circ$C. Does it ever reach zero? yes\ /\ no: \ans{\textbf{no}}\ifkey\else\ \fi\phantom{x}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\textbf{Q5. Name the controller.} Load step, three traces: none, P ($K_c=20$), PI ($K_c=20$, $\tau_I=2$). \mk{1}
+
+\fig{q5}
+
+No control: \bl[0.5cm]{2}; \ P: \bl[0.5cm]{1}; \ PI: \bl[0.5cm]{3}. Zero offset: \bl[1cm]{PI}.
+\end{minipage}
+
+\newpage
+\begin{minipage}[t]{0.48\linewidth}
+\textbf{Q6. Rank $\tau_I$.} PI, $K_c=20$ fixed, $\tau_I=1,\,3,\,10$ in some order. \mk{1}
+
+\fig{q6}
+
+Smallest $\tau_I$: curve \bl[0.6cm]{b}. Most oscillatory: curve \bl[0.6cm]{b}.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\textbf{Think.} Why does the curve with the smallest $\tau_I$ undershoot zero? 
+\abox{1.6cm}{Small $\tau_I$ means strong integral action, so $\zeta$ falls and the response overshoots and rings.}
+\end{minipage}
+
+\partbar{PART B: Check yourself}{4 questions, one mark each | 8 min | self-marked, not collected}
+
+\begin{minipage}[t]{0.48\linewidth}
+\textbf{Q7. Servo plot, $K_c=20$.} One trace is P, one is PI ($\tau_I=2$). \mk{1}
+
+\fig{q7}
+
+PI is trace \bl[0.5cm]{1}; it \bl[2.6cm]{overshoots}. The P trace misses the set point by \bl[1.2cm]{$\approx2.1$} $^\circ$C.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\textbf{Q8. Measurement lag.} A slow thermocouple ($\tau_m=1$ min) is added; P control, $K_c=100$. One trace is the true $T'$, one is the sensor reading. \mk{1}
+
+\fig{q8}
+
+The sensor reading is trace \bl[0.5cm]{b}. Extra lag makes $\zeta$ \bl[1.4cm]{smaller}; the offset is \bl[2.2cm]{unchanged}.
+\end{minipage}
+
+\medskip
+\textbf{Q9. Tick all that apply.} \mk{1}
+
+\begin{center}\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|p{8.4cm}|c|c|c|}\hline
+ & P & PI & Lag added \\\hline
+Leaves an offset after a load step & \tick{\checkmark} & & \\\hline
+Offset is exactly zero after a set-point step & & \tick{\checkmark} & \\\hline
+Closed loop is second order & & \tick{\checkmark} & \tick{\checkmark} \\\hline
+Offset changes (compared with no lag) \klab{\ (none)} & & & \\\hline
+\end{tabular}\end{center}
+
+\textbf{Q10. Exam style.} After a step in the inlet temperature the response rises smoothly with no oscillation and settles at $0.6\ ^\circ$C, not back at zero. Circle one: \mk{1}
+
+(a) PI control \quad (b) P control with a large $K_c$ \quad (c) PI control with a slow sensor \quad (d) no controller
+
+\ifkey{\color{keyred}Answer: \textbf{(b)}. It is a non-zero final value (offset $=5/(1+K_cA)$ for $K_c=100$ is $0.61$), so there is no integral action. Without control it would settle at the full $5\ ^\circ$C.}\fi
+
+\vspace{2pt}
+\begin{center}\textit{--- End of worksheet. Mark yourself with the key, then write your score: \underline{\hspace{1.2cm}}/10 ---}\end{center}
+\end{document}
