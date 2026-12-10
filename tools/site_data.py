@@ -191,7 +191,8 @@ LEC_09 = dict(folder="L09-pi-control-measurement-lag",
               base="PSE-823_Lec-09_PI-Control-and-Measurement-Lag",
               deriv="PSE-823_Lec-09_Derivations",
               label="PI control and measurement lag",
-              desc="Load and set-point sweeps of Kc and tau_I; tau_m sweep")
+              desc="Load and set-point sweeps of Kc and tau_I; tau_m sweep",
+              explainer="explainers/L09_Transient_Response_explainer.html")
 LEC_10 = dict(folder="L10-stability-routh",
               base="PSE-823_Lec-10_Stability-and-Routh",
               deriv="PSE-823_Lec-10_Derivations",

@@ -4,3 +4,7 @@ chapters/
 # notebook checkpoints / caches
 .ipynb_checkpoints/
 __pycache__/
+
+# concept explainer render intermediates
+explainers/_render/
+explainers/media/

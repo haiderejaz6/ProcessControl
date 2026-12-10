@@ -109,11 +109,23 @@ def companion_note(P):
             f'companion notebook</a>.')
 
 
+def explainer_button(P):
+    if not P.get("explainer"):
+        return ""
+    return (f"\n            <div class=\"card-actions\">\n"
+            f"              <a class=\"btn btn-primary\" href=\"{P['explainer']}\">\n"
+            f"                {ICON['slides']}\n"
+            f"                Concept explainer (animated)\n"
+            f"              </a>\n"
+            f"            </div>")
+
+
 def python_block(P):
     return ("            <div class=\"card-section\">\n"
             f"              <p class=\"card-section-label\">Python lecture: "
             f"{P['label']}</p>\n"
-            f"              <p class=\"card-meta\">{companion_note(P)}</p>\n"
+            f"              <p class=\"card-meta\">{companion_note(P)}</p>"
+            + explainer_button(P) + "\n"
             + actions(P["folder"], P["base"], primary=False) +
             "\n            </div>")
 
