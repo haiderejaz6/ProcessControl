@@ -1,0 +1,617 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>PSE-823 Lec 12: model predictive control, concept explainer</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/theme/black.css">
+
+    <!-- Theme used for syntax highlighting of code -->
+    <!-- <link rel="stylesheet" href="lib/css/zenburn.css"> -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/plugin/highlight/zenburn.css">
+    <!-- <link rel="stylesheet" href="index.css"> -->
+  <style>html,body,.reveal{background:#14171f !important}</style></head>
+
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/742a828fb9c42bb1.mp4"
+          data-background-video-muted
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/c256169b362c5baa.mp4"
+          >
+            <aside class="notes" data-markdown>One idea: use a model to look ahead, plan several moves, apply only the first, then repeat. Source: Cecil Smith, Advanced Process Control, Sec. 8.3 (the book's reactor example, Table 8.3 p. 401). Worksheet 12 follows the same numbers.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/aab44bac34a9bf98.mp4"
+          >
+            <aside class="notes" data-markdown>The picture first: no equations until the board.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/bcb713b01662071e.mp4"
+          >
+            <aside class="notes" data-markdown>Driving a car: you look ahead along the road, imagine steering moves, and apply only the first bit of steering. A second later you look again. MPC does this with a process model. Here the output is a reactor temperature and the move is a coolant flow. The dashed curve is the prediction if we do nothing; the green curve is the prediction with a planned set of moves.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/f7c5d4170e205efc.mp4"
+          >
+            <aside class="notes" data-markdown>Bridge from what they know. The D term of a PID is already a tiny predictor: it extrapolates the output one step ahead using the slope. MPC extrapolates many steps ahead using a model of the whole response, and it chooses several moves, not one.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/515f6640114433a1.mp4"
+          >
+            <aside class="notes" data-markdown>Block diagram act, as in Lecs 9 to 11. The loop is the familiar one with the controller replaced by MPC.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/ddec4d925e749131.mp4"
+          >
+            <aside class="notes" data-markdown>Same loop as always: set point, comparison, controller, process, feedback. Only the controller block changes. Light the pieces one at a time.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/443ddabe228dfb14.mp4"
+          >
+            <aside class="notes" data-markdown>The controller is a calculation, repeated every sampling period Δt = 15 min in the book.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/e088c28ee0783bf2.mp4"
+          >
+            <aside class="notes" data-markdown>The model is just the step-test numbers you will get in the next scene.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/a06ab8cbdb6d1b30.mp4"
+          >
+            <aside class="notes" data-markdown>The plant in the book is the reactor; the move is the coolant flow in lb/min.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/376191e939766eaa.mp4"
+          >
+            <aside class="notes" data-markdown>The measurement corrects the model every sample: scene 5.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/184b231a28ac977b.mp4"
+          >
+            <aside class="notes" data-markdown>Cecil Table 8.3: a step of -20 lb/min of coolant, temperature recorded every 15 min.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/7d4efb0a50f70a5b.mp4"
+          >
+            <aside class="notes" data-markdown>Picture: the reactor is at steady state at 150 F. Cut the coolant by 20 lb/min and record T every 15 minutes. This is the entire process model.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/3306bc6829f4a744.mp4"
+          >
+            <aside class="notes" data-markdown>Do the normalization on the board and keep the table visible: c(k) from Table 8.3.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/553a5c4401b933ae.mp4"
+          >
+            <aside class="notes" data-markdown>Predict first. The sign matters: it appears in every later matrix.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/1e81e1f96d64ae31.mp4"
+          >
+            <aside class="notes" data-markdown>Predict first. The sign matters: it appears in every later matrix.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/a4cd5bc6bfbfc25b.mp4"
+          >
+            <aside class="notes" data-markdown>Negative: s(13) = −0.225 °F per lb/min. Cut the coolant, T rises, so the gain is negative.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/09177e0f43de72bd.mp4"
+          >
+            <aside class="notes" data-markdown>Plot reading only: the plot is the one just shown.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/65d88fdd01c41d17.mp4"
+          >
+            <aside class="notes" data-markdown>Superposition: a move at k=0 and a move at k=2 simply add. This is the engine.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/ab754eedfa83ca1f.mp4"
+          >
+            <aside class="notes" data-markdown>A pulse is a step up followed by a step down. A linear process answers each step with a shifted copy of s(k), and the answers add.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/272b7fcf01d9af40.mp4"
+          >
+            <aside class="notes" data-markdown>Do the C(3) arithmetic on the board. The answer matches the plot to be shown.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/717daadc20c18d2f.mp4"
+          >
+            <aside class="notes" data-markdown>C(3) = 147.0. Superposition is just adding the shifted copies.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/29825069f2d6e25c.mp4"
+          >
+            <aside class="notes" data-markdown>C(3) = 147.0. Superposition is just adding the shifted copies.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/0a83737ef83fb8ca.mp4"
+          >
+            <aside class="notes" data-markdown>Plot reading. The pulse returns to 150 because the two steps cancel.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/7b22ac0590be38ee.mp4"
+          >
+            <aside class="notes" data-markdown>Prediction is only as good as the model. The measurement is used once per sample, to correct the whole prediction.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/bdf4448c79901ba0.mp4"
+          >
+            <aside class="notes" data-markdown>At each sample the model says one temperature, the thermocouple says another. The difference is the model error. The simplest fix: assume it stays constant and add it to every future prediction.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/26574d64ca31bb68.mp4"
+          >
+            <aside class="notes" data-markdown>Pick one sign convention and keep it. The book's text and its Table 8.6 differ here; the worksheet states the convention used: measured minus model, added.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/8f8a04f71352b8a4.mp4"
+          >
+            <aside class="notes" data-markdown>Dynamic matrix, least squares, and the QDMC variant with fewer moves than predictions.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/afff5a1f5d5eb9ad.mp4"
+          >
+            <aside class="notes" data-markdown>With R predictions and L moves the model is a matrix equation. A is R by L, built from s(k).</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/53ddca75b741f36b.mp4"
+          >
+            <aside class="notes" data-markdown>Compute AᵀA on the board if time allows; otherwise give the numbers and have them check one entry. The off-diagonal is positive.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/2884d63d8605cda6.mp4"
+          >
+            <aside class="notes" data-markdown>Predict, then answer: −95.8 and +75.1.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/bf594f11e4cc41c3.mp4"
+          >
+            <aside class="notes" data-markdown>Predict, then answer: −95.8 and +75.1.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/0594a75aa62191eb.mp4"
+          >
+            <aside class="notes" data-markdown>Receding horizon: plan L moves, apply one, repeat. Compare square DMC and QDMC.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/879d51661114cae5.mp4"
+          >
+            <aside class="notes" data-markdown>Square DMC: first move −100, then the flow swings 8.8, 98.8, 77.8, 92.7 … QDMC settles smoothly near 87 lb/min. Both put T on 155 at the next sample, but only QDMC is gentle on the valve.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/43bc4d58421c1d69.mp4"
+          >
+            <aside class="notes" data-markdown>Square DMC: first move −100, then the flow swings 8.8, 98.8, 77.8, 92.7 … QDMC settles smoothly near 87 lb/min. Both put T on 155 at the next sample, but only QDMC is gentle on the valve.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/fd9388bd763ff7cf.mp4"
+          >
+            <aside class="notes" data-markdown>Only the first move of the plan is applied, then the whole calculation is repeated with a new measurement. The horizon recedes.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/bb83bb5c02ddbed8.mp4"
+          >
+            <aside class="notes" data-markdown>Three plot-and-matrix questions on what was just shown.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/cedf941bc29c9852.mp4"
+          >
+            <aside class="notes" data-markdown>Three knobs: sampling time, horizons R and L, and the move-suppression factor k.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/1d6a8469eac34f27.mp4"
+          >
+            <aside class="notes" data-markdown>Sampling time Δt: shorter is smoother but needs more coefficients N. R sets how far ahead you look; L how many moves you plan. Move suppression k adds a penalty on the size of the moves.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/ff2646c2c98242a4.mp4"
+          >
+            <aside class="notes" data-markdown>One line on the board. Then run the sweep.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/1793a9b250ddd855.mp4"
+          >
+            <aside class="notes" data-markdown>Predict k. Then identify which curve is which.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/a00375d32effc1f1.mp4"
+          >
+            <aside class="notes" data-markdown>Predict k. Then identify which curve is which.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/90ec3ad2e3b7424d.mp4"
+          >
+            <aside class="notes" data-markdown>Smaller: −67.8, −26.5, −19.4. k = 0.05 drives the flow almost to zero; k = 0.17 is a good compromise; k = 0.5 is slow but gentle. All end near 87 lb/min.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/519e390a1d6c97b3.mp4"
+          >
+            <aside class="notes" data-markdown>Rank by first move: smallest first move is largest k.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/951c979113093df6.mp4"
+          >
+            <aside class="notes" data-markdown>The reason industry uses MPC: limits are part of the calculation.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/628bd314a8b97b4c.mp4"
+          >
+            <aside class="notes" data-markdown>Without a limit, k = 0 asks for a coolant flow of about -1125 lb/min: impossible. QDMC puts the limit inside the least-squares problem: the move is cut so the flow stays at zero or above.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/30fc665cc5a7d5a8.mp4"
+          >
+            <aside class="notes" data-markdown>Unconstrained minimum flow −1124.8 lb/min: not physical. With the floor at zero it stays at 0. This is where MPC beats PID: limits are in the plan.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/991f2ea7b4c4db02.mp4"
+          >
+            <aside class="notes" data-markdown>Unconstrained minimum flow −1124.8 lb/min: not physical. With the floor at zero it stays at 0. This is where MPC beats PID: limits are in the plan.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/814c34639518c003.mp4"
+          >
+            <aside class="notes" data-markdown>One slide to take away.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L12_Model_Predictive_Control_explainer-dark_assets/c4dae5cf9d6c41c4.mp4"
+          >
+            <aside class="notes" data-markdown>Close the lecture. Part B is optional practice.</aside>
+        </section>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/plugin/notes.js"></script>
+
+    <!-- To include plugins, see: https://revealjs.com/plugins/ -->
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/plugin/markdown.js"></script>
+
+    <!-- <script src="index.js"></script> -->
+    <script>
+      Reveal.initialize({
+        /// The list of RevealJS plugins.
+        plugins: [ RevealMarkdown, RevealNotes ],
+        // The "normal" size of the presentation, aspect ratio will
+        // be preserved when the presentation is scaled to fit different
+        // resolutions. Can be specified using percentage units.
+        width: '100%',
+        height: '100%',
+        // Factor of the display size that should remain empty around
+        // the content
+        margin: 0.04,
+        // Bounds for smallest/largest possible scale to apply to content
+        minScale: 0.2,
+        maxScale: 2.0,
+        // Display presentation control arrows
+        controls: true,
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: true,
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'bottom-right',
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+        // Display a presentation progress bar
+        progress: true,
+        // Display the page number of the current slide
+        // - true:    Show slide number
+        // - false:   Hide slide number
+        //
+        // Can optionally be set as a string that specifies the number formatting:
+        // - "h.v":   Horizontal . vertical slide number (default)
+        // - "h/v":   Horizontal / vertical slide number
+        // - "c":   Flattened slide number
+        // - "c/t":   Flattened slide number / total slides
+        //
+        // Alternatively, you can provide a function that returns the slide
+        // number for the current slide. The function should take in a slide
+        // object and return an array with one string [slideNumber] or
+        // three strings [n1,delimiter,n2]. See #formatSlideNumber().
+        slideNumber: 'c/t',
+        // Can be used to limit the contexts in which the slide number appears
+        // - "all":      Always show the slide number
+        // - "print":    Only when printing to PDF
+        // - "speaker":  Only in the speaker view
+        showSlideNumber: 'all',
+        // Use 1 based indexing for # links to match slide number (default is zero
+        // based)
+        hashOneBasedIndex: false,
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: false,
+        // Enable support for jump-to-slide navigation shortcuts
+        jumpToSlide: true,
+        // Push each slide change to the browser history.  Implies `hash: true`
+        history: false,
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+        // Optional function that blocks keyboard events when retuning false
+        //
+        // If you set this to 'focused', we will only capture keyboard events
+        // for embedded decks when they are in focus
+        keyboardCondition: null,
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+        // Enable the slide overview mode
+        overview: true,
+        // Vertical centering of slides
+        center: true,
+        // Enables touch navigation on devices with touch input
+        touch: true,
+        // Loop the presentation
+        loop: false,
+        // Change the presentation direction to be RTL
+        rtl: false,
+        // Changes the behavior of our navigation directions.
+        //
+        // "default"
+        // Left/right arrow keys step between horizontal slides, up/down
+        // arrow keys step between vertical slides. Space key steps through
+        // all slides (both horizontal and vertical).
+        //
+        // "linear"
+        // Removes the up/down arrows. Left/right arrows step through all
+        // slides (both horizontal and vertical).
+        //
+        // "grid"
+        // When this is enabled, stepping left/right from a vertical stack
+        // to an adjacent vertical stack will land you at the same vertical
+        // index.
+        //
+        // Consider a deck with six slides ordered in two vertical stacks:
+        // 1.1    2.1
+        // 1.2    2.2
+        // 1.3    2.3
+        //
+        // If you're on slide 1.3 and navigate right, you will normally move
+        // from 1.3 -> 2.1. If "grid" is used, the same navigation takes you
+        // from 1.3 -> 2.3.
+        navigationMode: 'default',
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+        // Turns fragments on and off globally
+        fragments: true,
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: true,
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+        // Flags if we should show a help overlay when the question-mark
+        // key is pressed
+        help: true,
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+        // Global override for autolaying embedded media (video/audio/iframe)
+        // - null:   Media will only autoplay if data-autoplay is present
+        // - true:   All media will autoplay, regardless of individual setting
+        // - false:  No media will autoplay, regardless of individual setting
+        autoPlayMedia: null,
+        // Global override for preloading lazy-loaded iframes
+        // - null:   Iframes with data-src AND data-preload will be loaded when within
+        //           the viewDistance, iframes with only data-src will be loaded when visible
+        // - true:   All iframes with data-src will be loaded when within the viewDistance
+        // - false:  All iframes with data-src will be loaded only when visible
+        preloadIframes: null,
+        // Can be used to globally disable auto-animation
+        autoAnimate: true,
+        // Optionally provide a custom element matcher that will be
+        // used to dictate which elements we can animate between.
+        autoAnimateMatcher: null,
+        // Default settings for our auto-animate transitions, can be
+        // overridden per-slide or per-element via data arguments
+        autoAnimateEasing: 'ease',
+        autoAnimateDuration: 1.0,
+        autoAnimateUnmatched: true,
+        // CSS properties that can be auto-animated. Position & scale
+        // is matched separately so there's no need to include styles
+        // like top/right/bottom/left, width/height or margin.
+        autoAnimateStyles: ['opacity', 'color', 'background-color', 'padding', 'font-size', 'line-height', 'letter-spacing', 'border-width', 'border-color', 'border-radius', 'outline', 'outline-offset'],
+        // Controls automatic progression to the next slide
+        // - 0:      Auto-sliding only happens if the data-autoslide HTML attribute
+        //           is present on the current slide or fragment
+        // - 1+:     All slides will progress automatically at the given interval
+        // - false:  No auto-sliding, even if data-autoslide is present
+        autoSlide: 0,
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+        // Use this method for navigation when auto-sliding (defaults to navigateNext)
+        autoSlideMethod: null,
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+        // Opens links in an iframe preview overlay
+        // Add `data-preview-link` and `data-preview-link="false"` to customize each link
+        // individually
+        previewLinks: false,
+        // Exposes the reveal.js API through window.postMessage
+        postMessage: true,
+        // Dispatches all reveal.js events to the parent window through postMessage
+        postMessageEvents: false,
+        // Focuses body when page changes visibility to ensure keyboard shortcuts work
+        focusBodyOnPageVisibilityChange: true,
+        // Transition style
+        transition: 'none', // none/fade/slide/convex/concave/zoom
+        // Transition speed
+        transitionSpeed: 'default', // default/fast/slow
+        // Transition style for full page slide backgrounds
+        backgroundTransition: 'none', // none/fade/slide/convex/concave/zoom
+        // The maximum number of pages a single slide can expand onto when printing
+        // to PDF, unlimited by default
+        pdfMaxPagesPerSlide: Number.POSITIVE_INFINITY,
+        // Prints each fragment on a separate slide
+        pdfSeparateFragments: true,
+        // Offset used to reduce the height of content within exported PDF pages.
+        // This exists to account for environment differences based on how you
+        // print to PDF. CLI printing options, like phantomjs and wkpdf, can end
+        // on precisely the total height of the document whereas in-browser
+        // printing has to end one pixel before.
+        pdfPageHeightOffset: -1,
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+        // The display mode that will be used to show slides
+        display: 'block',
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000
+      });
+      // Override SPACE to play / pause the video
+      Reveal.addKeyBinding(
+        {
+          keyCode: 32,
+          key: 'SPACE',
+          description: 'Play / pause video'
+        },
+        () => {
+          var currentVideos = Reveal.getCurrentSlide().slideBackgroundContentElement.getElementsByTagName("video");
+          if (currentVideos.length > 0) {
+            if (currentVideos[0].paused == true) currentVideos[0].play();
+            else currentVideos[0].pause();
+          } else {
+            Reveal.next();
+          }
+        }
+      );
+    </script>
+  
+<a id="theme-switch" href="#" title="Switch light / dark" style="position:fixed;top:10px;right:14px;z-index:50;
+ font:16px/1 sans-serif;padding:6px 9px;border-radius:6px;text-decoration:none;opacity:.55;
+ color:#e8eaf0;background:#14171f;border:1px solid #e8eaf033">☀</a>
+<script>
+(function () {
+  var a = document.getElementById("theme-switch");
+  a.addEventListener("click", function (e) {
+    e.preventDefault();
+    try { localStorage.setItem("explainer-theme", JSON.stringify(
+      {theme: "light", day: new Date().toDateString()})); } catch (_) {}
+    location.href = "L12_Model_Predictive_Control_explainer-light.html" + location.hash;
+  });
+})();
+</script>
+</body>
+</html>

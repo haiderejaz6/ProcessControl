@@ -6,6 +6,11 @@ handwritten board notes.
 | Lecture | Source | Page |
 |---|---|---|
 | Lec 9 Transient response of simple control systems | `l09_explainer.py` | `L09_Transient_Response_explainer.html` |
+| Lec 10 Stability (Routh) and controller tuning | `l10_explainer.py` | `L10_Stability_Tuning_explainer.html` |
+| Lec 11 Advanced control strategies (Ch. 17) | `l11_explainer.py` | `L11_Advanced_Control_explainer.html` |
+| Lec 12 Model predictive control (Cecil Sec. 8.3) | `l12_explainer.py` | `L12_Model_Predictive_Control_explainer.html` |
+
+`common.py` holds the shared scene base class (header strip, diagram builder, code chunks, board and worksheet cues).
 
 ## How a concept is taught
 
@@ -26,7 +31,8 @@ The page picks light (07:00 to 18:59) or dark by the clock; the ☀/☾ button s
 
 ```bash
 pip install manim manim-slides control   # LaTeX (texlive-latex-extra, dvisvgm) is needed for the equations
-python explainers/build.py               # both themes, about 25 minutes each
+python explainers/build.py --lec 10        # both themes, about 25 minutes each (--lec 9..12, --theme dark|light)
+EXPLAINER_FAST=1 EXPLAINER_ONLY=A,B manim-slides render explainers/l10_explainer.py L10Explainer   # quick preview of some acts
 ```
 
-The worksheet that goes with this deck lives in `worksheets/ws09/` (LaTeX, plots from python-control).
+The worksheets that go with these decks live in `worksheets/ws09/` to `ws12/` (LaTeX, plots from python-control).

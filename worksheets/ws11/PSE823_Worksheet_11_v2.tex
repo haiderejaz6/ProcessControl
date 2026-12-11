@@ -1,0 +1,158 @@
+\documentclass[9pt,a4paper]{extarticle}
+\usepackage[top=16mm,bottom=17mm,left=14mm,right=14mm,headheight=14pt,headsep=5mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{charter}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{array,tabularx}
+\usepackage{fancyhdr,lastpage,eso-pic}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[most]{tcolorbox}
+\usepackage{listings}
+\usepackage{graphicx}
+
+% ------------------------------------------------------------------
+% Answer-key switch. Student paper: pdflatex FILE.tex
+% Key: pdflatex -jobname=FILE_Key "\def\showkey{1}\input{FILE}"
+% ------------------------------------------------------------------
+\newif\ifkey
+\ifdefined\showkey \keytrue \else \keyfalse \fi
+\definecolor{keyred}{rgb}{0.62,0.08,0.08}
+\newcommand{\ans}[1]{\ifkey{\color{keyred}#1}\fi}
+% fill-in blank: \bl[width]{answer}
+\newlength{\blw}
+\newcommand{\bl}[2][2.4cm]{\ifkey\settowidth{\blw}{#2}\ifdim\blw>#1\underline{\color{keyred}#2}\else\underline{\makebox[#1][c]{\color{keyred}#2}}\fi\else\underline{\hspace{#1}}\fi}
+% marks tag
+\newcommand{\mk}[1]{\hfill\textbf{[#1]}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=*}
+\renewcommand{\arraystretch}{1.25}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small (PSE-823) Advanced Process Dynamics and Control}
+\rhead{\small Class Worksheet \WSNUM\ifkey\ --- \textbf{ANSWER KEY}\fi}
+\lfoot{\small Instructor: Dr.\ Haider Ejaz \makebox[2.6cm]{\dotfill}}
+\cfoot{\small \thepage/\pageref{LastPage}}
+\rfoot{\small Lecture \WSNUM: \WSTOPIC}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand\BackgroundBorder{\begin{tikzpicture}[remember picture,overlay]
+ \draw[line width=0.3mm]([xshift=5mm,yshift=-5mm]current page.north west) rectangle ([xshift=-5mm,yshift=5mm]current page.south east);
+\end{tikzpicture}}
+\AddToShipoutPicture{\BackgroundBorder}
+
+% section styles
+\newcommand{\partbar}[2]{\par\vspace{5pt}\noindent\begin{tcolorbox}[enhanced,colback=black!8,colframe=black,boxrule=0.4pt,arc=0pt,left=4pt,right=4pt,top=2pt,bottom=2pt]\textbf{#1}\hfill #2\end{tcolorbox}\vspace{-2pt}}
+\newcommand{\chunk}[2]{\par\vspace{4pt}\noindent\textbf{Chunk #1.\ #2}\nopagebreak\par\vspace{-1pt}\noindent\rule{\linewidth}{0.3pt}\nopagebreak\par}
+\newcommand{\code}[1]{\texttt{#1}}
+
+% answer box: fixed height in student paper, same box with the answer in the key
+\newcommand{\abox}[2]{\par\noindent\begin{tcolorbox}[enhanced,colback=white,colframe=black!70,boxrule=0.4pt,arc=0pt,left=4pt,right=4pt,top=2pt,bottom=2pt,height from=#1 to 12cm,valign=top,fontupper=\small]\ifkey{\color{keyred}#2}\fi\end{tcolorbox}}
+
+% code listing
+\lstset{basicstyle=\ttfamily\footnotesize,frame=single,rulecolor=\color{black!60},backgroundcolor=\color{black!3},
+ xleftmargin=2pt,xrightmargin=2pt,aboveskip=3pt,belowskip=3pt,showstringspaces=false,columns=fullflexible,keepspaces=true}
+
+% block diagram styles
+\tikzset{blk/.style={draw,thick,minimum width=1.7cm,minimum height=0.8cm,align=center,font=\small},
+ sumj/.style={draw,thick,circle,minimum size=0.45cm,inner sep=0pt},
+ sig/.style={-{Stealth[length=2mm]},thick}}
+% label that only appears in the key
+\newcommand{\klab}[1]{\ifkey{\color{keyred}#1}\fi}
+
+% rendering of the title block
+\newcommand{\wsheader}[3]{%
+\begin{center}\textbf{SCHOOL OF CHEMICAL \& MATERIALS ENGINEERING}\\ \textbf{NATIONAL UNIVERSITY OF SCIENCES \& TECHNOLOGY, ISLAMABAD}\end{center}\vspace{-4pt}
+\noindent\textbf{Paper Type:} Class Worksheet \WSNUM \hfill \textbf{Lecture time:} #1 \hfill \textbf{Self-check marks:} 10 (not collected)
+\vspace{3pt}
+
+\noindent\textbf{Full Name:} \underline{\hspace{7cm}} \hfill \textbf{Reg \#:} \underline{\hspace{2.5cm}}
+\vspace{3pt}
+
+\noindent\textbf{How to use this sheet.} Keep it open during the lecture. In \textbf{Part A} answer each question when the slide says ``Go to worksheet'', in pen, with the screen in front of you. \textbf{Part B} is a four-mark self-check: do it in the last #2 minutes, then mark yourself against the key. Nothing is collected. Every question uses a plot or a diagram: read it, circle it, tick it. #3
+}
+
+
+\def\WSNUM{11}\def\WSTOPIC{Advanced control strategies}
+\newcommand{\fig}[2][\linewidth]{\includegraphics[width=#1]{plots/#2.pdf}}
+\begin{document}
+\wsheader{about 75 min}{8}{Source: Coughanowr \& LeBlanc, Ch.~17; Lec 11 concept explainer. Dotted lines on plots are targets.}
+
+\partbar{PART A: Follow along}{6 questions, one mark each}
+
+\begin{minipage}[t]{0.49\linewidth}
+\textbf{Q1. Cascade or not?} Load step of 4 on the kettle (Sec.~17.1). Traces: no control, one PI loop, cascade. \mk{1}
+
+\fig{q1}
+
+No control: \bl[0.5cm]{B}, single PI: \bl[0.5cm]{C}, cascade: \bl[0.5cm]{A}. Peak of single PI $\approx$ \bl[0.9cm]{1.8}, of cascade $\approx$ \bl[0.9cm]{0.4}: about \bl[0.8cm]{4} times smaller.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\textbf{Q2. Slave gain.} Curves A to D are $K_{c2}=1,3,10,30$ in some order. \mk{1}
+
+\fig{q2}
+
+$K_{c2}=1$ is curve \bl[0.5cm]{C}; $K_{c2}=30$ is curve \bl[0.5cm]{B}. Larger $K_{c2}$ gives a \bl[1.6cm]{smaller} peak because \abox{0.6cm}{the fast inner loop removes the load before it reaches the kettle.}
+\end{minipage}
+
+\medskip
+\begin{minipage}[t]{0.49\linewidth}
+\textbf{Q3. Feedforward.} Same load $C_i$ (step of 10). Traces: feedback only, $G_f=-G_1$, $G_f=-1$. \mk{1}
+
+\fig{q3}
+
+Feedback only: \bl[0.5cm]{B}. Ideal $G_f=-G_1$: \bl[0.5cm]{C}. $G_f=-1$: \bl[0.5cm]{A}. Right steady-state gain but the wrong \bl[1.6cm]{dynamics} gives a dip of about \bl[0.9cm]{$-2.7$}, worse than feedback alone.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\textbf{Q4. Ratio control.} Desired $Q_B/Q_A=2$ (dotted), $Q_A$ steps by 1. One trace is P only, the other PI. \mk{1}
+
+\fig{q4}
+
+P only: curve \bl[0.5cm]{B}, final ratio \bl[1cm]{0.67}. PI: curve \bl[0.5cm]{A}, final ratio \bl[1cm]{2}. The extra mode that removes the offset is \bl[2cm]{integral}.
+\end{minipage}
+
+\medskip
+\begin{minipage}[t]{0.49\linewidth}
+\textbf{Q5. Smith predictor.} Lag plus delay 3, same PI. Traces: ordinary loop, Smith with model delay 3, Smith with model delay 3.6. \mk{1}
+
+\fig{q5}
+
+Ordinary loop: \bl[0.5cm]{B}. Smith, exact: \bl[0.5cm]{A}. Smith, wrong delay: \bl[0.5cm]{C}. The Smith traces are first order delayed by \bl[0.8cm]{3}; a 20\% delay error still gives a \bl[1.6cm]{clean} response.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\textbf{Q6. IMC.} $G_p=2/(3s+1)$. Curves are $\lambda=0.5,1,2$ in some order. \mk{1}
+
+\fig{q6}
+
+$\lambda=0.5$: curve \bl[0.5cm]{B}; $\lambda=2$: curve \bl[0.5cm]{A}. The time to reach 63\% of the final value is about \bl[1cm]{$\lambda$}: the closed loop is a first-order lag with time constant \bl[0.8cm]{$\lambda$}.
+\end{minipage}
+
+\partbar{PART B: Check yourself}{4 questions, one mark each | 8 min | self-marked, not collected}
+
+\textbf{Q7. Feedforward gain.} $G_1=2/(5s+1)$ (disturbance path), process $G_p=1$. \mk{1}
+
+(a) Ideal feedforward $G_f=$ \bl[3cm]{$-2/(5s+1)$}. (b) If the gain is only 80\% of ideal, the steady-state effect of a unit disturbance that feedback must still remove is \bl[1cm]{0.4}, and for a step of 10 it is \bl[1cm]{4}.
+
+\medskip
+\textbf{Q8. Cascade inner loop.} Slave $K_{c2}=4$ around $1/(s+1)^2$. \mk{1}
+
+(a) Slave transfer function: \bl[4.2cm]{$\dfrac{4}{s^2+2s+5}$}. (b) Standard form $\dfrac{K}{\tau^2s^2+2\zeta\tau s+1}$: $K=$ \bl[1cm]{0.8}, $\tau=$ \bl[1.1cm]{0.447}, $\zeta=$ \bl[1.1cm]{0.447}.
+
+\medskip
+\textbf{Q9. Smith predictor.} \mk{1}
+
+(a) Where does $e^{-\theta s}$ appear in $C/R$? \abox{0.7cm}{Only as a factor on the outside: $C/R=\dfrac{G_cG_m}{1+G_cG_m}\,e^{-\theta s}$. The delay is not in the characteristic equation.}
+(b) So why can the controller gain be higher than with an ordinary loop? \abox{0.7cm}{The loop is stable as if there were no delay, so the delay no longer limits the gain.}
+
+\medskip
+\textbf{Q10. Ratio.} $K_r=2$, proportional $K_c=3$, unit meters and valve. \mk{1}
+
+$\dfrac{Q_B}{Q_A}=\dfrac{K_rK_c}{1+K_c}=$ \bl[1cm]{1.5}. The $K_c$ needed for 1.9 is \bl[1cm]{19}; instead add \bl[2cm]{integral} action to reach exactly 2.
+
+\vspace{2pt}
+\begin{center}\textit{--- End of worksheet. Mark yourself with the key, then write your score: \underline{\hspace{1.2cm}}/10 ---}\end{center}
+\end{document}

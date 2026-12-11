@@ -1,0 +1,219 @@
+\documentclass[9pt,a4paper]{extarticle}
+\usepackage[top=16mm,bottom=17mm,left=14mm,right=14mm,headheight=14pt,headsep=5mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{charter}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{array,tabularx}
+\usepackage{fancyhdr,lastpage,eso-pic}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[most]{tcolorbox}
+\usepackage{listings}
+\usepackage{graphicx}
+
+% ------------------------------------------------------------------
+% Answer-key switch. Student paper: pdflatex FILE.tex
+% Key: pdflatex -jobname=FILE_Key "\def\showkey{1}\input{FILE}"
+% ------------------------------------------------------------------
+\newif\ifkey
+\ifdefined\showkey \keytrue \else \keyfalse \fi
+\definecolor{keyred}{rgb}{0.62,0.08,0.08}
+\newcommand{\ans}[1]{\ifkey{\color{keyred}#1}\fi}
+% fill-in blank: \bl[width]{answer}
+\newlength{\blw}
+\newcommand{\bl}[2][2.4cm]{\ifkey\settowidth{\blw}{#2}\ifdim\blw>#1\underline{\color{keyred}#2}\else\underline{\makebox[#1][c]{\color{keyred}#2}}\fi\else\underline{\hspace{#1}}\fi}
+% marks tag
+\newcommand{\mk}[1]{\hfill\textbf{[#1]}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=*}
+\renewcommand{\arraystretch}{1.25}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small (PSE-823) Advanced Process Dynamics and Control}
+\rhead{\small Class Worksheet \WSNUM\ifkey\ --- \textbf{ANSWER KEY}\fi}
+\lfoot{\small Instructor: Dr.\ Haider Ejaz \makebox[2.6cm]{\dotfill}}
+\cfoot{\small \thepage/\pageref{LastPage}}
+\rfoot{\small Lecture \WSNUM: \WSTOPIC}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand\BackgroundBorder{\begin{tikzpicture}[remember picture,overlay]
+ \draw[line width=0.3mm]([xshift=5mm,yshift=-5mm]current page.north west) rectangle ([xshift=-5mm,yshift=5mm]current page.south east);
+\end{tikzpicture}}
+\AddToShipoutPicture{\BackgroundBorder}
+
+% section styles
+\newcommand{\partbar}[2]{\par\vspace{5pt}\noindent\begin{tcolorbox}[enhanced,colback=black!8,colframe=black,boxrule=0.4pt,arc=0pt,left=4pt,right=4pt,top=2pt,bottom=2pt]\textbf{#1}\hfill #2\end{tcolorbox}\vspace{-2pt}}
+\newcommand{\chunk}[2]{\par\vspace{4pt}\noindent\textbf{Chunk #1.\ #2}\nopagebreak\par\vspace{-1pt}\noindent\rule{\linewidth}{0.3pt}\nopagebreak\par}
+\newcommand{\code}[1]{\texttt{#1}}
+
+% answer box: fixed height in student paper, same box with the answer in the key
+\newcommand{\abox}[2]{\par\noindent\begin{tcolorbox}[enhanced,colback=white,colframe=black!70,boxrule=0.4pt,arc=0pt,left=4pt,right=4pt,top=2pt,bottom=2pt,height from=#1 to 12cm,valign=top,fontupper=\small]\ifkey{\color{keyred}#2}\fi\end{tcolorbox}}
+
+% code listing
+\lstset{basicstyle=\ttfamily\footnotesize,frame=single,rulecolor=\color{black!60},backgroundcolor=\color{black!3},
+ xleftmargin=2pt,xrightmargin=2pt,aboveskip=3pt,belowskip=3pt,showstringspaces=false,columns=fullflexible,keepspaces=true}
+
+% block diagram styles
+\tikzset{blk/.style={draw,thick,minimum width=1.7cm,minimum height=0.8cm,align=center,font=\small},
+ sumj/.style={draw,thick,circle,minimum size=0.45cm,inner sep=0pt},
+ sig/.style={-{Stealth[length=2mm]},thick}}
+% label that only appears in the key
+\newcommand{\klab}[1]{\ifkey{\color{keyred}#1}\fi}
+
+% rendering of the title block
+\newcommand{\wsheader}[3]{%
+\begin{center}\textbf{SCHOOL OF CHEMICAL \& MATERIALS ENGINEERING}\\ \textbf{NATIONAL UNIVERSITY OF SCIENCES \& TECHNOLOGY, ISLAMABAD}\end{center}\vspace{-4pt}
+\noindent\textbf{Paper Type:} Class Worksheet \WSNUM \hfill \textbf{Lecture time:} #1 \hfill \textbf{Self-check marks:} 10 (not collected)
+\vspace{3pt}
+
+\noindent\textbf{Full Name:} \underline{\hspace{7cm}} \hfill \textbf{Reg \#:} \underline{\hspace{2.5cm}}
+\vspace{3pt}
+
+\noindent\textbf{How to use this sheet.} Keep it open during the lecture. In \textbf{Part A} answer each question when the slide says ``Go to worksheet'', in pen, with the screen in front of you. \textbf{Part B} is a four-mark self-check: do it in the last #2 minutes, then mark yourself against the key. Nothing is collected. Every question uses a plot or a diagram: read it, circle it, tick it. #3
+}
+
+
+\def\WSNUM{10}\def\WSTOPIC{Stability and controller tuning}
+\newcommand{\fig}[2][\linewidth]{\includegraphics[width=#1]{plots/#2.pdf}}
+\newcommand{\tick}[1]{\ifkey{\color{keyred}\fbox{#1}}\else\fbox{\phantom{#1}}\fi}
+\begin{document}
+\wsheader{about 75 min}{8}{Source: Coughanowr \& LeBlanc, Ch.~13; Lec 10 concept explainer. Loop of Fig.~13-1 with $G_1=K_c$, $G_2=1/((s+1)(0.5s+1))$, $H=1/(s/3+1)$. Dotted lines on plots are targets.}
+
+\partbar{PART A: Follow along}{6 questions, one mark each}
+
+\textbf{Q1. Poles and responses.} Each pole map (crosses are roots of $1+G=0$) matches one response curve. \mk{1}
+
+\fig{q1}
+
+Pole map 1 $\to$ \bl[0.7cm]{C} \quad 2 $\to$ \bl[0.7cm]{A} \quad 3 $\to$ \bl[0.7cm]{D} \quad 4 $\to$ \bl[0.7cm]{B}. \hfill Stable pole maps (circle): \bl[2cm]{1 and 2}
+
+\medskip
+\textbf{Q2. Name the blocks.} Write the transfer function in each lettered box and then the closed-loop transfer function. \mk{1}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,node distance=0.55cm]
+\node[sumj] (s1) {};
+\node[blk,right=0.8cm of s1] (p) {};
+\node[sumj,right=0.8cm of p] (s2) {};
+\node[blk,right=0.8cm of s2,minimum width=2.5cm] (r) {};
+\coordinate[right=1.0cm of r] (out);
+\draw[sig] ($(s1)+(-1.3,0)$) -- node[above]{$R$} (s1);
+\draw[sig] (s1) -- node[above]{$\epsilon$} (p);
+\draw[sig] (p) -- node[above]{$m$} (s2);
+\draw[sig] ($(s2)+(0,1.1)$) node[above]{$U$} -- (s2);
+\draw[sig] (s2) -- (r);
+\draw[sig] (r) -- node[above,pos=0.85]{$C$} (out);
+\node[font=\scriptsize] at ($(s1)+(-0.2,0.28)$) {$+$};
+\node[font=\scriptsize] at ($(s1)+(0.25,-0.35)$) {$-$};
+\node[font=\scriptsize] at ($(s2)+(-0.3,0.28)$) {$+$};
+\node[font=\scriptsize] at ($(s2)+(0.2,0.45)$) {$+$};
+\node[blk,minimum width=1.9cm] (s) at ($(r)!0.5!(p)+(0,-1.45)$) {};
+\fill ($(r.east)+(0.5,0)$) circle (1.6pt);
+\draw[sig] ($(r.east)+(0.5,0)$) |- (s.east);
+\draw[sig] (s.west) -| node[above,pos=0.25]{$B$} (s1.south);
+\node at (p) {\textbf{P}\ifkey\ \klab{$K_c$}\fi}; \node at (r) {\textbf{Q}\ifkey\ \klab{$\frac{1}{(s+1)(0.5s+1)}$}\fi};
+\node at (s) {\textbf{R}\ifkey\ \klab{$\frac{1}{s/3+1}$}\fi};
+\end{tikzpicture}
+\end{center}
+\vspace{-4pt}
+\textbf{P}: \bl[1.6cm]{$K_c$} \hfill \textbf{Q}: \bl[3.4cm]{$1/((s+1)(0.5s+1))$} \hfill \textbf{R}: \bl[2.4cm]{$1/(s/3+1)$}
+
+$\dfrac{C}{R}=$ \bl[5cm]{$\dfrac{G_1G_2}{1+G_1G_2H}$} \hfill the denominator is $1+$ \bl[1.6cm]{$G$}, where $G=G_1G_2H$ is the \bl[2.2cm]{open loop}.
+
+\medskip
+\textbf{Q3. Routh array for the loop above.} The characteristic equation is $s^3+6s^2+11s+6(1+K_c)=0$. Fill in the blanks (board values for rows 1 and 2 are given). \mk{1}
+
+\begin{minipage}[c]{0.38\linewidth}\centering\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|c|}\hline
+Row & col.\ 1 & col.\ 2 \\\hline
+1 ($s^3$) & 1 & 11 \\\hline
+2 ($s^2$) & 6 & $6(1+K_c)$ \\\hline
+3 ($s^1$) & \bl[1.9cm]{$10-K_c$} & 0 \\\hline
+4 ($s^0$) & \bl[1.9cm]{$6(1+K_c)$} & \\\hline
+\end{tabular}\end{minipage}\hfill
+\begin{minipage}[c]{0.60\linewidth}
+Stable only if $K_c<$ \bl[1.2cm]{10}; this is $K_{cu}=$ \bl[1.2cm]{10}.
+
+At $K_{cu}$ row 3 is zero and row 2 gives $6s^2+66=0$, so $s=\pm i$ \bl[1.6cm]{$\sqrt{11}$}.
+
+Period $P_u=2\pi/\sqrt{11}=$ \bl[1.4cm]{1.89}.
+\end{minipage}
+
+\medskip
+\begin{minipage}[t]{0.49\linewidth}
+\textbf{Q4. Sweep $K_c$.} Curves A to D are $K_c=3,\,6,\,10,\,12$ in some order. \mk{1}
+
+\fig{q4}
+
+$K_c=10$ (constant amplitude): curve \bl[0.6cm]{C}. Fastest growth: curve \bl[0.6cm]{A}.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\vspace{2pt}
+On the constant-amplitude curve read the time between two successive peaks: $P_u\approx$ \bl[1.2cm]{1.9}.
+
+With $K_u=10$ and that $P_u$, the Ziegler-Nichols PI settings are $K_c=0.45K_u=$ \bl[1.2cm]{4.5} and $\tau_I=P_u/1.2\approx$ \bl[1.2cm]{1.6}.
+\end{minipage}
+
+\medskip
+\begin{minipage}[t]{0.49\linewidth}
+\textbf{Q5. Name the controller.} Same loop, $K_c=3$ for all four traces: P, PD, PI, PID ($\tau_I=2$, $\tau_D=0.4$). \mk{1}
+
+\fig{q5}
+
+P is \bl[0.5cm]{B}, PD is \bl[0.5cm]{D}, PI is \bl[0.5cm]{A}, PID is \bl[0.5cm]{C}.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\vspace{2pt}
+Two traces end below 1: these are \bl[0.5cm]{B} and \bl[0.5cm]{D}, the controllers with no \bl[2cm]{integral} action: they keep an \bl[1.6cm]{offset}.
+
+Largest overshoot: \bl[0.5cm]{A}. Settles first: \bl[0.5cm]{D}.
+\end{minipage}
+
+\medskip
+\begin{minipage}[t]{0.49\linewidth}
+\textbf{Q6. Score the responses.} Bars are ISE, IAE, ITAE for the four traces of Q5, each measured from $c(\infty)$. \mk{1}
+
+\fig{q6}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\vspace{2pt}
+Smallest on all three: \bl[1cm]{PD}. Largest ITAE: \bl[1cm]{PI} ($\approx$ \bl[0.9cm]{3.0}).
+
+PI has a small ISE but a large ITAE. Why? \abox{1.3cm}{ITAE multiplies the error by time, so it punishes errors that persist. PI rings and returns slowly, so its error lasts long.}
+\end{minipage}
+
+\partbar{PART B: Check yourself}{4 questions, one mark each | 8 min | self-marked, not collected}
+
+\textbf{Q7. Routh and tuning.} Unity feedback, $G=\dfrac{K_c}{(s+1)(s+3)(s+5)}$. \mk{1}
+
+(a) Characteristic equation: \abox{0.6cm}{$s^3+9s^2+23s+(15+K_c)=0$}
+(b) Row 3 first element is $(192-K_c)/9$, so $K_{cu}=$ \bl[1.2cm]{192}. At $K_{cu}$ the oscillation has $\omega=$ \bl[1.5cm]{$\sqrt{23}$} and $P_u=$ \bl[1.5cm]{1.31}.
+(c) Ziegler-Nichols PI settings: $K_c=$ \bl[1.5cm]{86.4}, $\tau_I=$ \bl[1.5cm]{1.09}.
+
+\medskip
+\begin{minipage}[t]{0.52\linewidth}
+\textbf{Q8. Count the bad roots.} How many roots of $s^4+2s^3+3s^2+4s+5=0$ are in the right half-plane? Build the array. \mk{1}
+
+\abox{2.9cm}{Rows: $1,3,5$ \,/\, $2,4$ \,/\, $1,\ 5$ \,/\, $c_1=(1\cdot4-2\cdot5)/1=-6$ \,/\, $5$. First column $1,2,1,-6,5$: two sign changes, so \textbf{2} roots in the right half-plane.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\linewidth}
+\textbf{Q9. Read Ku and Pu.} Trace of the loop output at $K_c=8$, just oscillating. \mk{1}
+
+\fig{q9}
+
+$K_u=$ \bl[0.8cm]{8}; peaks at 1 and 5 min: $P_u=$ \bl[0.8cm]{4} min. Z-N PI: $K_c=$ \bl[1cm]{3.6}, $\tau_I=$ \bl[1cm]{3.3}.
+\end{minipage}
+
+\medskip
+\textbf{Q10. Short answers.} \mk{1}
+
+(a) Why is ISE for a P controller measured from $c(\infty)$ and not from the set point? \abox{0.9cm}{P control leaves an offset, so $r-c$ never reaches zero and the integral grows without bound. $c(\infty)-c(t)$ does go to zero.}
+(b) What does derivative action do to a noisy measurement? \abox{0.7cm}{It amplifies the noise: the controller output (valve signal) becomes jittery.}
+
+\vspace{2pt}
+\begin{center}\textit{--- End of worksheet. Mark yourself with the key, then write your score: \underline{\hspace{1.2cm}}/10 ---}\end{center}
+\end{document}

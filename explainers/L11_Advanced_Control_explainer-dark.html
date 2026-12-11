@@ -1,0 +1,729 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>PSE-823 Lec 11: advanced control strategies, concept explainer</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/theme/black.css">
+
+    <!-- Theme used for syntax highlighting of code -->
+    <!-- <link rel="stylesheet" href="lib/css/zenburn.css"> -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/plugin/highlight/zenburn.css">
+    <!-- <link rel="stylesheet" href="index.css"> -->
+  <style>html,body,.reveal{background:#14171f !important}</style></head>
+
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/315f5f0e04eeb467.mp4"
+          data-background-video-muted
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/2e827d3626d3f36d.mp4"
+          >
+            <aside class="notes" data-markdown>Five ideas that go beyond one measurement and one PID. Each one adds either a second measurement or a model of the process. There are no handwritten notes for this lecture: the board cues are derivations to copy from Chapter 17.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/f2450fb82b9faeb2.mp4"
+          >
+            <aside class="notes" data-markdown>Coughanowr 17.1. A second measurement inside the loop.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/879f0bc665d949e2.mp4"
+          >
+            <aside class="notes" data-markdown>The jacketed kettle of Ex. 17.1. Hot oil flows in the jacket, the valve sets the oil flow. If the oil supply temperature U drops, the jacket cools first, then the kettle, and only then does the single loop notice. Cascade adds a second thermocouple in the jacket: the slave controller fixes the jacket before the kettle ever feels it.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/7859e5405ab9988a.mp4"
+          >
+            <aside class="notes" data-markdown>Same disturbance, two designs. Sketch of what to expect: the cascade dip is small and early.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/182855856da3b145.mp4"
+          >
+            <aside class="notes" data-markdown>The single loop of Ex. 17.1: three first-order lags, 1/(s+1) each, in series: valve, jacket, kettle. The load U enters after the first lag. One PI controller looks at C.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/ae59f76183b7b910.mp4"
+          >
+            <aside class="notes" data-markdown>Single PI: Kc = 2.84, tau_I = 5 (a quarter-decay tuning).</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/bd586077b299b09e.mp4"
+          >
+            <aside class="notes" data-markdown>Three lags of one time unit each.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/73eea52d94a558a9.mp4"
+          >
+            <aside class="notes" data-markdown>U enters after the valve lag: it needs two more lags to reach C.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/7be0e679ad1cf8e2.mp4"
+          >
+            <aside class="notes" data-markdown>Cascade, Fig. 17-4. The jacket temperature C2 is measured and fed back to a second summing point. Inner (slave) loop: Gc2 around the first two lags. Outer (master) loop: Gc1 around everything, setting the slave's set point.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/8d09e8e45f569a26.mp4"
+          >
+            <aside class="notes" data-markdown>The slave sees U one lag after it enters.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/7243f8dea8576af4.mp4"
+          >
+            <aside class="notes" data-markdown>The master output is the slave's set point, not a valve signal.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/e110367524814e59.mp4"
+          >
+            <aside class="notes" data-markdown>This is exactly when cascade pays off: disturbance inside the inner loop, and the inner loop faster.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/dbe3c1e228b9db5d.mp4"
+          >
+            <aside class="notes" data-markdown>Board: write the inner loop first and put it in second-order standard form. Then the load path. Cascade is just substitution: the inner loop becomes one block.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/24e5cbc687bdae3b.mp4"
+          >
+            <aside class="notes" data-markdown>K = 10/11 = 0.91, tau = 1/sqrt(11) = 0.30, zeta = 0.30.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/ad0d64b19ab8bd9f.mp4"
+          >
+            <aside class="notes" data-markdown>No control settles at 4. A single PI loop peaks at 1.77. Cascade peaks at 0.42: about four times smaller, and the oscillation is faster.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/c0223575fa5b02b9.mp4"
+          >
+            <aside class="notes" data-markdown>No control settles at 4. A single PI loop peaks at 1.77. Cascade peaks at 0.42: about four times smaller, and the oscillation is faster.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/59637a6fb447822a.mp4"
+          >
+            <aside class="notes" data-markdown>Predict first. The slave gain is the knob: high Kc2 is what makes cascade work.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/6b58c3b08fce93a5.mp4"
+          >
+            <aside class="notes" data-markdown>Predict first. The slave gain is the knob: high Kc2 is what makes cascade work.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/2b2212d5c99ed98e.mp4"
+          >
+            <aside class="notes" data-markdown>Smaller: 1.57, 0.91, 0.42, 0.18. A faster slave removes the load before it reaches the kettle. Kc2 = 1 is hardly better than the single loop (1.77).</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/2d06bacafec02e73.mp4"
+          >
+            <aside class="notes" data-markdown>Both questions are plot reading from the two plots just shown.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/bdfe4d2a315eadc6.mp4"
+          >
+            <aside class="notes" data-markdown>Coughanowr 17.2. Measure the disturbance itself and act before it hurts.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/e52a1557a51dc959.mp4"
+          >
+            <aside class="notes" data-markdown>Feedback acts on the error: the disturbance has to reach the output first. Feedforward measures the disturbance and acts at the same time as it arrives. Picture: composition control on three tanks in series, with the inlet concentration Ci as the disturbance.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/2d5045ecce38eefe.mp4"
+          >
+            <aside class="notes" data-markdown>Block diagram, Fig. 17-12. The disturbance Ci reaches the process by two routes: through G1, the preconditioning tank, and through Gf, the feedforward controller. Both add at the process input. The feedback loop is still there.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/b78fcc09e6e3c8c0.mp4"
+          >
+            <aside class="notes" data-markdown>G1 is a preconditioning tank with a time constant of 5.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/077f2de9cf98b6cf.mp4"
+          >
+            <aside class="notes" data-markdown>Gf is a block we design. Measure Ci, pass it through Gf, add it at the process input.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/0fc9fe136bb3cc75.mp4"
+          >
+            <aside class="notes" data-markdown>Feedback controller PI, Kc = 2.84, tau_I = 5.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/be5119db4b89aad9.mp4"
+          >
+            <aside class="notes" data-markdown>Three tanks in series.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/946b2ad3c85b2983.mp4"
+          >
+            <aside class="notes" data-markdown>Board: three lines of algebra. The ideal Gf is simply minus the disturbance path. In practice Gf is a lead-lag fitted to −G1.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/618f80f105302226.mp4"
+          >
+            <aside class="notes" data-markdown>Boxed result.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/4cf050491757dbc9.mp4"
+          >
+            <aside class="notes" data-markdown>Predict first. Same loop and a 10 unit step in Ci.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/e8b7a96ee66ddee5.mp4"
+          >
+            <aside class="notes" data-markdown>Predict first. Same loop and a 10 unit step in Ci.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/aac060fec9afbe4c.mp4"
+          >
+            <aside class="notes" data-markdown>No: it dips to about −2.7, worse than feedback alone (+1.33). Right gain, wrong timing: Gf = −1 acts at once, but the disturbance arrives through a lag.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/631713b589fd3bda.mp4"
+          >
+            <aside class="notes" data-markdown>Plot reading: the three traces just shown, with letters.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/eba3f02fcc9a0c18.mp4"
+          >
+            <aside class="notes" data-markdown>Coughanowr 17.3. Hold stream B at a fixed ratio to stream A.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/36fe542e4c6d621a.mp4"
+          >
+            <aside class="notes" data-markdown>Blending: stream A is wild, we cannot control it, we only measure it. Stream B is controlled to be Kr times A. The set point of the B flow loop is the measured A flow times Kr.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/941057a3dd458518.mp4"
+          >
+            <aside class="notes" data-markdown>Fig. 17-24 as a block diagram. The A flowmeter Gm1 feeds the ratio station Kr, whose output is the set point of the B loop: Gc, valve Gv, flowmeter Gm2.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/781c49d1b02eead9.mp4"
+          >
+            <aside class="notes" data-markdown>The set point of the B loop is Kr times the measured A flow.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/cc1d93fbdf41f5db.mp4"
+          >
+            <aside class="notes" data-markdown>An ordinary flow loop, tracking a moving set point.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/527e3dada0bd67c0.mp4"
+          >
+            <aside class="notes" data-markdown>Board: three lines. The same offset argument as P control in Lec 9: a P-only flow loop cannot hold the ratio.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/b426c23054ae45f7.mp4"
+          >
+            <aside class="notes" data-markdown>Boxed result.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/337cfb24112ec3e5.mp4"
+          >
+            <aside class="notes" data-markdown>Illustrative numbers, as in the notebook. P only settles at 0.67, PI at 2. Same set point, one more mode.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/a82f0023c114774c.mp4"
+          >
+            <aside class="notes" data-markdown>Illustrative numbers, as in the notebook. P only settles at 0.67, PI at 2. Same set point, one more mode.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/34444325a0e5e0c9.mp4"
+          >
+            <aside class="notes" data-markdown>Plot reading: one number from each trace.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/7b5b9af9ad7cf848.mp4"
+          >
+            <aside class="notes" data-markdown>Coughanowr 17.4. Dead-time compensation.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/7a5bdea94956c8be.mp4"
+          >
+            <aside class="notes" data-markdown>Dead time is the enemy of feedback: nothing happens at the output for theta minutes after the valve moves, so the controller keeps pushing. A conventional loop has to be tuned very gently. The Smith predictor lets the controller see what the output would be without the delay.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/a7e3a1f4d6e0d224.mp4"
+          >
+            <aside class="notes" data-markdown>Smith predictor block diagram. The process is Gp e^(-theta s). We also build a model of it, Gm, without the delay, plus a correction term Gm (1 - e^(-theta s)) fed from the controller output. If the model is right, the feedback signal is the delay-free output.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/32c892d87d04b4b7.mp4"
+          >
+            <aside class="notes" data-markdown>The real plant, with the delay.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/72816c1469a03a7e.mp4"
+          >
+            <aside class="notes" data-markdown>The correction term: model with delay removed, minus model with delay.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/d61c94014dfb0a5e.mp4"
+          >
+            <aside class="notes" data-markdown>The ordinary PI now controls a delay-free process.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/65294edafe621eae.mp4"
+          >
+            <aside class="notes" data-markdown>Board: this is the whole idea. The characteristic equation has no delay in it: that is why a high gain is safe.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/d40d32c1f3e0b0bf.mp4"
+          >
+            <aside class="notes" data-markdown>Boxed result.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/e09320c58e0cc11f.mp4"
+          >
+            <aside class="notes" data-markdown>The delay is a Pade approximation of order 8. The PI is tuned for the lag alone: Kc = 1, tau_I = 2 cancels the lag. Predict first.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/68592fbfc825e473.mp4"
+          >
+            <aside class="notes" data-markdown>The delay is a Pade approximation of order 8. The PI is tuned for the lag alone: Kc = 1, tau_I = 2 cancels the lag. Predict first.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/0a557639cdf11522.mp4"
+          >
+            <aside class="notes" data-markdown>It rings with almost no damping (phase margin about 4 degrees): hopeless for control. The same PI in the Smith structure gives a clean first-order response, 3 minutes late, and survives a 20 percent error in the delay.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/403725eb9db797ac.mp4"
+          >
+            <aside class="notes" data-markdown>Plot reading: ordinary loop, Smith with exact model, Smith with a 20 percent delay error.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/1e2e63ffd3d5bedd.mp4"
+          >
+            <aside class="notes" data-markdown>Coughanowr 17.5. Short: the structure, the one-line design rule, and what it gives.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/f1aa2124c30c483d.mp4"
+          >
+            <aside class="notes" data-markdown>IMC puts the model in parallel with the plant. The model sees the same controller output; only the difference between plant and model comes back. Design the controller as an approximate inverse of the model.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/7a23e039e707f14e.mp4"
+          >
+            <aside class="notes" data-markdown>If the model is perfect, no feedback signal.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/b1bc1aad0ebd4232.mp4"
+          >
+            <aside class="notes" data-markdown>We pick GI to be the model inverse times a first-order filter.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/cfab6d5583ba9cbd.mp4"
+          >
+            <aside class="notes" data-markdown>Board: four lines. IMC gives a PI controller with a single tuning knob.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/63862ae6960f36cf.mp4"
+          >
+            <aside class="notes" data-markdown>Boxed result.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/1067da2be2f9b757.mp4"
+          >
+            <aside class="notes" data-markdown>Three values of lambda: the closed loop is exactly a first-order lag with time constant lambda. No overshoot, no oscillation.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/360866a8366f7f5f.mp4"
+          >
+            <aside class="notes" data-markdown>Three values of lambda: the closed loop is exactly a first-order lag with time constant lambda. No overshoot, no oscillation.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/40ce51e3f083368e.mp4"
+          >
+            <aside class="notes" data-markdown>One slide to take away. Each strategy adds one thing: a second measurement or a model.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/39cded17e0f4b2a8.mp4"
+          >
+            <aside class="notes" data-markdown>Close: Q6 first, then Part B in the last 8 minutes. Mark it from the key.</aside>
+        </section>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/plugin/notes.js"></script>
+
+    <!-- To include plugins, see: https://revealjs.com/plugins/ -->
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/plugin/markdown.js"></script>
+
+    <!-- <script src="index.js"></script> -->
+    <script>
+      Reveal.initialize({
+        /// The list of RevealJS plugins.
+        plugins: [ RevealMarkdown, RevealNotes ],
+        // The "normal" size of the presentation, aspect ratio will
+        // be preserved when the presentation is scaled to fit different
+        // resolutions. Can be specified using percentage units.
+        width: '100%',
+        height: '100%',
+        // Factor of the display size that should remain empty around
+        // the content
+        margin: 0.04,
+        // Bounds for smallest/largest possible scale to apply to content
+        minScale: 0.2,
+        maxScale: 2.0,
+        // Display presentation control arrows
+        controls: true,
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: true,
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'bottom-right',
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+        // Display a presentation progress bar
+        progress: true,
+        // Display the page number of the current slide
+        // - true:    Show slide number
+        // - false:   Hide slide number
+        //
+        // Can optionally be set as a string that specifies the number formatting:
+        // - "h.v":   Horizontal . vertical slide number (default)
+        // - "h/v":   Horizontal / vertical slide number
+        // - "c":   Flattened slide number
+        // - "c/t":   Flattened slide number / total slides
+        //
+        // Alternatively, you can provide a function that returns the slide
+        // number for the current slide. The function should take in a slide
+        // object and return an array with one string [slideNumber] or
+        // three strings [n1,delimiter,n2]. See #formatSlideNumber().
+        slideNumber: 'c/t',
+        // Can be used to limit the contexts in which the slide number appears
+        // - "all":      Always show the slide number
+        // - "print":    Only when printing to PDF
+        // - "speaker":  Only in the speaker view
+        showSlideNumber: 'all',
+        // Use 1 based indexing for # links to match slide number (default is zero
+        // based)
+        hashOneBasedIndex: false,
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: false,
+        // Enable support for jump-to-slide navigation shortcuts
+        jumpToSlide: true,
+        // Push each slide change to the browser history.  Implies `hash: true`
+        history: false,
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+        // Optional function that blocks keyboard events when retuning false
+        //
+        // If you set this to 'focused', we will only capture keyboard events
+        // for embedded decks when they are in focus
+        keyboardCondition: null,
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+        // Enable the slide overview mode
+        overview: true,
+        // Vertical centering of slides
+        center: true,
+        // Enables touch navigation on devices with touch input
+        touch: true,
+        // Loop the presentation
+        loop: false,
+        // Change the presentation direction to be RTL
+        rtl: false,
+        // Changes the behavior of our navigation directions.
+        //
+        // "default"
+        // Left/right arrow keys step between horizontal slides, up/down
+        // arrow keys step between vertical slides. Space key steps through
+        // all slides (both horizontal and vertical).
+        //
+        // "linear"
+        // Removes the up/down arrows. Left/right arrows step through all
+        // slides (both horizontal and vertical).
+        //
+        // "grid"
+        // When this is enabled, stepping left/right from a vertical stack
+        // to an adjacent vertical stack will land you at the same vertical
+        // index.
+        //
+        // Consider a deck with six slides ordered in two vertical stacks:
+        // 1.1    2.1
+        // 1.2    2.2
+        // 1.3    2.3
+        //
+        // If you're on slide 1.3 and navigate right, you will normally move
+        // from 1.3 -> 2.1. If "grid" is used, the same navigation takes you
+        // from 1.3 -> 2.3.
+        navigationMode: 'default',
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+        // Turns fragments on and off globally
+        fragments: true,
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: true,
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+        // Flags if we should show a help overlay when the question-mark
+        // key is pressed
+        help: true,
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+        // Global override for autolaying embedded media (video/audio/iframe)
+        // - null:   Media will only autoplay if data-autoplay is present
+        // - true:   All media will autoplay, regardless of individual setting
+        // - false:  No media will autoplay, regardless of individual setting
+        autoPlayMedia: null,
+        // Global override for preloading lazy-loaded iframes
+        // - null:   Iframes with data-src AND data-preload will be loaded when within
+        //           the viewDistance, iframes with only data-src will be loaded when visible
+        // - true:   All iframes with data-src will be loaded when within the viewDistance
+        // - false:  All iframes with data-src will be loaded only when visible
+        preloadIframes: null,
+        // Can be used to globally disable auto-animation
+        autoAnimate: true,
+        // Optionally provide a custom element matcher that will be
+        // used to dictate which elements we can animate between.
+        autoAnimateMatcher: null,
+        // Default settings for our auto-animate transitions, can be
+        // overridden per-slide or per-element via data arguments
+        autoAnimateEasing: 'ease',
+        autoAnimateDuration: 1.0,
+        autoAnimateUnmatched: true,
+        // CSS properties that can be auto-animated. Position & scale
+        // is matched separately so there's no need to include styles
+        // like top/right/bottom/left, width/height or margin.
+        autoAnimateStyles: ['opacity', 'color', 'background-color', 'padding', 'font-size', 'line-height', 'letter-spacing', 'border-width', 'border-color', 'border-radius', 'outline', 'outline-offset'],
+        // Controls automatic progression to the next slide
+        // - 0:      Auto-sliding only happens if the data-autoslide HTML attribute
+        //           is present on the current slide or fragment
+        // - 1+:     All slides will progress automatically at the given interval
+        // - false:  No auto-sliding, even if data-autoslide is present
+        autoSlide: 0,
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+        // Use this method for navigation when auto-sliding (defaults to navigateNext)
+        autoSlideMethod: null,
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+        // Opens links in an iframe preview overlay
+        // Add `data-preview-link` and `data-preview-link="false"` to customize each link
+        // individually
+        previewLinks: false,
+        // Exposes the reveal.js API through window.postMessage
+        postMessage: true,
+        // Dispatches all reveal.js events to the parent window through postMessage
+        postMessageEvents: false,
+        // Focuses body when page changes visibility to ensure keyboard shortcuts work
+        focusBodyOnPageVisibilityChange: true,
+        // Transition style
+        transition: 'none', // none/fade/slide/convex/concave/zoom
+        // Transition speed
+        transitionSpeed: 'default', // default/fast/slow
+        // Transition style for full page slide backgrounds
+        backgroundTransition: 'none', // none/fade/slide/convex/concave/zoom
+        // The maximum number of pages a single slide can expand onto when printing
+        // to PDF, unlimited by default
+        pdfMaxPagesPerSlide: Number.POSITIVE_INFINITY,
+        // Prints each fragment on a separate slide
+        pdfSeparateFragments: true,
+        // Offset used to reduce the height of content within exported PDF pages.
+        // This exists to account for environment differences based on how you
+        // print to PDF. CLI printing options, like phantomjs and wkpdf, can end
+        // on precisely the total height of the document whereas in-browser
+        // printing has to end one pixel before.
+        pdfPageHeightOffset: -1,
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+        // The display mode that will be used to show slides
+        display: 'block',
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000
+      });
+      // Override SPACE to play / pause the video
+      Reveal.addKeyBinding(
+        {
+          keyCode: 32,
+          key: 'SPACE',
+          description: 'Play / pause video'
+        },
+        () => {
+          var currentVideos = Reveal.getCurrentSlide().slideBackgroundContentElement.getElementsByTagName("video");
+          if (currentVideos.length > 0) {
+            if (currentVideos[0].paused == true) currentVideos[0].play();
+            else currentVideos[0].pause();
+          } else {
+            Reveal.next();
+          }
+        }
+      );
+    </script>
+  
+<a id="theme-switch" href="#" title="Switch light / dark" style="position:fixed;top:10px;right:14px;z-index:50;
+ font:16px/1 sans-serif;padding:6px 9px;border-radius:6px;text-decoration:none;opacity:.55;
+ color:#e8eaf0;background:#14171f;border:1px solid #e8eaf033">☀</a>
+<script>
+(function () {
+  var a = document.getElementById("theme-switch");
+  a.addEventListener("click", function (e) {
+    e.preventDefault();
+    try { localStorage.setItem("explainer-theme", JSON.stringify(
+      {theme: "light", day: new Date().toDateString()})); } catch (_) {}
+    location.href = "L11_Advanced_Control_explainer-light.html" + location.hash;
+  });
+})();
+</script>
+</body>
+</html>
