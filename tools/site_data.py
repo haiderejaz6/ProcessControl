@@ -197,17 +197,20 @@ LEC_10 = dict(folder="L10-stability-routh",
               base="PSE-823_Lec-10_Stability-and-Routh",
               deriv="PSE-823_Lec-10_Derivations",
               label="Stability and the Routh test",
-              desc="Pole maps across Kc; Routh array in code; ultimate gain")
+              desc="Pole maps across Kc; Routh array in code; ultimate gain",
+              explainer="explainers/L10_Stability_Tuning_explainer.html")
 LEC_11 = dict(folder="L11-advanced-strategies",
               base="PSE-823_Lec-11_Advanced-Control-Strategies",
               deriv="PSE-823_Lec-11_Derivations",
               label="Advanced control strategies",
-              desc="Cascade, feedforward and ratio control by parameter sweep")
+              desc="Cascade, feedforward and ratio control by parameter sweep",
+              explainer="explainers/L11_Advanced_Control_explainer.html")
 LEC_12 = dict(folder="L12-model-predictive-control",
               base="PSE-823_Lec-12_Model-Predictive-Control",
               deriv="PSE-823_Lec-12_Derivations",
               label="Model predictive control",
-              desc="QDMC in NumPy: move suppression, horizon, limits, mismatch")
+              desc="QDMC in NumPy: move suppression, horizon, limits, mismatch",
+              explainer="explainers/L12_Model_Predictive_Control_explainer.html")
 
 COURSE = [
     dict(n=1, title="Introductory Concepts",
