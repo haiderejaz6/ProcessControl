@@ -1,0 +1,645 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>PSE-823 Lec 10: stability and tuning, concept explainer</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/theme/black.css">
+
+    <!-- Theme used for syntax highlighting of code -->
+    <!-- <link rel="stylesheet" href="lib/css/zenburn.css"> -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/plugin/highlight/zenburn.css">
+    <!-- <link rel="stylesheet" href="index.css"> -->
+  <style>html,body,.reveal{background:#fbfaf7 !important}</style></head>
+
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/1cec254b73947531.mp4"
+          data-background-video-muted
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/d2b77957383fad70.mp4"
+          >
+            <aside class="notes" data-markdown>One loop all lecture, Fig. 13-1 of Coughanowr. Stability first, then the Routh test gives Ku and Pu, and those are exactly what Ziegler-Nichols tuning needs.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/282e60136905b2b2.mp4"
+          >
+            <aside class="notes" data-markdown>Picture first, then the loop we will study all lecture, then the board.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/2522d224ed19dc43.mp4"
+          >
+            <aside class="notes" data-markdown>A ball is pushed a little. Bowl: it comes back. Flat table: it stays wherever it was pushed (here: oscillates forever). Hill: it runs away. A control loop has the same three behaviours.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/a9028a0107c7442e.mp4"
+          >
+            <aside class="notes" data-markdown>Fig. 13-1. The same kind of loop as Lecture 9, now with a controller, two lags and a measurement lag. Walk through each block and say what it is, because every result today is built from these four transfer functions.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/a247253c3bf7007a.mp4"
+          >
+            <aside class="notes" data-markdown>Controller block. A pure gain for now; PI and PID come later in the lecture.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/a4b8f27889d13610.mp4"
+          >
+            <aside class="notes" data-markdown>Two lags: this is the process side. We use tau1 = 1 and tau2 = 0.5 in the numbers.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/64730c9015b20690.mp4"
+          >
+            <aside class="notes" data-markdown>H is the thermocouple or analyser lag. tau3 = 1/3 in the numbers.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/253858226682f5b5.mp4"
+          >
+            <aside class="notes" data-markdown>U will not matter for stability: stability is a property of the loop itself.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/9313727f4062ac72.mp4"
+          >
+            <aside class="notes" data-markdown>Board: p. 5 for the BIBO definition, p. 1-2 and 6 for the algebra. Take it slowly; everything after this is a property of that denominator.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/6a4ebd5f00cdd223.mp4"
+          >
+            <aside class="notes" data-markdown>Boxed result, with the loop strip in the corner for the rest of the lecture.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/e96ffd037d6778af.mp4"
+          >
+            <aside class="notes" data-markdown>Where the roots of 1 + G sit in the s-plane decides everything.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/421a5039fe59e85d.mp4"
+          >
+            <aside class="notes" data-markdown>Prediction 1. Four root locations, one term of the response each. Ask: which is the worst? Take answers, then click. Answer: d, the roots in the right half-plane: the term grows. c is marginal: it never decays.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/f0e94cda0b82b1f9.mp4"
+          >
+            <aside class="notes" data-markdown>Each term is e to the power r t. Real part sets decay or growth, imaginary part sets the oscillation.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/803473251ee8d8dc.mp4"
+          >
+            <aside class="notes" data-markdown>Board: p. 6-7 for the algebra, p. 8 for the picture of the s-plane. Stability is decided by the roots of the characteristic equation, not by the input.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/0b9adff3511c6ee9.mp4"
+          >
+            <aside class="notes" data-markdown>The stability criterion. Left half-plane is stable, imaginary axis is marginal (sustained oscillation), right half-plane is unstable.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/aba4abbf82d9a037.mp4"
+          >
+            <aside class="notes" data-markdown>Board p. 9. Short: one quadratic, read off the sign of the real part.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/dced431eec0a6d05.mp4"
+          >
+            <aside class="notes" data-markdown>The same roots from the board and from python-control: both have real part -1.5. Stable. Never trust code before you have seen it on the board.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/7e09c84fdbb715f2.mp4"
+          >
+            <aside class="notes" data-markdown>The same roots from the board and from python-control: both have real part -1.5. Stable. Never trust code before you have seen it on the board.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/dcc364cdb3d29eaf.mp4"
+          >
+            <aside class="notes" data-markdown>Worksheet Q1 and Q2: plot reading and the block diagram, tied to Acts A and B.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/41320b83cedf961d.mp4"
+          >
+            <aside class="notes" data-markdown>Finding the roots of a third-order polynomial by hand is painful and impossible for higher orders. Routh tells us the sign of the real parts without finding them.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/a26afcc049a773ac.mp4"
+          >
+            <aside class="notes" data-markdown>Picture first. Same loop, Kc increases from 0 to 14. Watch the three roots of s^3 + 6 s^2 + 11 s + 6(1+Kc). Two of them head for the imaginary axis and cross it at Kc = 10. The response on the right is the closed loop step response at the current Kc.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/b9ffe7549f538998.mp4"
+          >
+            <aside class="notes" data-markdown>Board p. 10-11 for the construction, p. 17 for the theorems. Example 13.2 (p. 12) is on the worksheet (Part B), not at the board, to save time.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/dbff05e450805e5f.mp4"
+          >
+            <aside class="notes" data-markdown>Board p. 13-16: get the characteristic equation, the array, then the limit and the imaginary roots. Stop and let them see that Kcu and the oscillation period fall out of one array. These two numbers are what we use for tuning later today.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/9e61181e42696a15.mp4"
+          >
+            <aside class="notes" data-markdown>Boxed result. Underline Kcu and Pu: they come back after the break.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/340f887a370b5427.mp4"
+          >
+            <aside class="notes" data-markdown>routh(a) is the helper from the notebook: it builds the same array you built on the board. Kc = 10 itself is skipped because row 3 would be zero. Two sign changes at 11 and 12: two roots in the right half-plane.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/5e9774f0b9e3187c.mp4"
+          >
+            <aside class="notes" data-markdown>routh(a) is the helper from the notebook: it builds the same array you built on the board. Kc = 10 itself is skipped because row 3 would be zero. Two sign changes at 11 and 12: two roots in the right half-plane.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/1e25abff83fa9456.mp4"
+          >
+            <aside class="notes" data-markdown>Fig. 13-2 from your notes, reproduced. Predict before clicking: what does Kc = 10 do?</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/08eff5ae0e51bc5f.mp4"
+          >
+            <aside class="notes" data-markdown>Fig. 13-2 from your notes, reproduced. Predict before clicking: what does Kc = 10 do?</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/1dc087df251f6e76.mp4"
+          >
+            <aside class="notes" data-markdown>At Kc = 10 the roots sit on the imaginary axis: a sustained oscillation of period 1.89, neither growing nor decaying. Kc = 12 grows.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/73219343ae0e3dee.mp4"
+          >
+            <aside class="notes" data-markdown>Board p. 18-19. Quick: one new idea, counting sign changes in the first column.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/b3ae0776a2e5a58c.mp4"
+          >
+            <aside class="notes" data-markdown>Two roots with positive real part (+0.8 ± 2.7i), so an oscillation that grows. The step response confirms what the array said.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/411d89a14f421d0f.mp4"
+          >
+            <aside class="notes" data-markdown>Two roots with positive real part (+0.8 ± 2.7i), so an oscillation that grows. The step response confirms what the array said.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/7c8795e37e4ee361.mp4"
+          >
+            <aside class="notes" data-markdown>Q3 uses the board values. Q4 needs Pu from the plot: the time between two peaks.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/e6d83d118ad36c73.mp4"
+          >
+            <aside class="notes" data-markdown>Kcu and Pu are exactly what Ziegler-Nichols needs. Then we compare the four controller types and three ways to score a response.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/9982c34e3b351b2b.mp4"
+          >
+            <aside class="notes" data-markdown>At Kc = Kcu the loop oscillates forever with period Pu. That is the Ziegler-Nichols closed-loop test: raise Kc until the oscillation is sustained, then read Ku and Pu off the recorder.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/00a57b59b070e99b.mp4"
+          >
+            <aside class="notes" data-markdown>Board: p. 5 of the tuning notes for the idea. The settings table is not in your notes, so write it on the board. Insert your table if yours differs.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/d34effc397bec723.mp4"
+          >
+            <aside class="notes" data-markdown>Boxed result.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/42d0835ccb4b0cad.mp4"
+          >
+            <aside class="notes" data-markdown>The settings are applied to the same loop. They are aggressive: PI rings and overshoots about 80 percent. Ziegler-Nichols is a starting point, then you detune. Keep that in mind for the next comparison.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/5602c3a11dde1c6f.mp4"
+          >
+            <aside class="notes" data-markdown>The settings are applied to the same loop. They are aggressive: PI rings and overshoots about 80 percent. Ziegler-Nichols is a starting point, then you detune. Keep that in mind for the next comparison.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/77c1e1c7b1340430.mp4"
+          >
+            <aside class="notes" data-markdown>Schematic first: what each controller mode does to the same loop. P overshoots and rings and stops short. Adding D damps. Adding I removes the offset but overshoots more. PID combines both.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/f41bb5c2caaae5ff.mp4"
+          >
+            <aside class="notes" data-markdown>Board: tuning notes p. 2-3. One caution for the comparison that follows: in this loop D does not change the steady-state offset, because at steady state de/dt is zero. Your note says PD has less offset than P; the plot shows the same offset with a much smaller overshoot.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/8af80ab67e8edf56.mp4"
+          >
+            <aside class="notes" data-markdown>Same loop, Kc = 3 for all four. Predict before the curves are labelled.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/d590032bbc539c2a.mp4"
+          >
+            <aside class="notes" data-markdown>Same loop, Kc = 3 for all four. Predict before the curves are labelled.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/962b832558900f42.mp4"
+          >
+            <aside class="notes" data-markdown>P and PD keep the offset (final value 0.75). PI and PID return to 1. PD settles first, PID is the fastest of the two that remove offset.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/61ccf181c51f36e7.mp4"
+          >
+            <aside class="notes" data-markdown>Same loop, a little sensor noise, and we look at the controller output rather than C. The derivative term turns small measurement wiggles into a jittery valve signal. That is the price of the extra speed.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/0989943b498d8f1d.mp4"
+          >
+            <aside class="notes" data-markdown>Same loop, a little sensor noise, and we look at the controller output rather than C. The derivative term turns small measurement wiggles into a jittery valve signal. That is the price of the extra speed.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/052907b705240d5e.mp4"
+          >
+            <aside class="notes" data-markdown>Q5 is the same four curves as the prediction, now with letters.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/c56297ac75235fc7.mp4"
+          >
+            <aside class="notes" data-markdown>How to score a response with one number. Same idea, three integrals of the error. Squaring punishes large errors, the absolute value treats all alike, and multiplying by time punishes errors that last.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/11e3b728252d877c.mp4"
+          >
+            <aside class="notes" data-markdown>Board: tuning notes p. 4.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/1fc0b1c639f67b02.mp4"
+          >
+            <aside class="notes" data-markdown>Read the three columns: ISE, IAE, ITAE. PD wins all three because it settles quickest, although it has an offset (we measured from c(inf)). PI scores worst: it overshoots and takes long to return.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/57846baf5628963f.mp4"
+          >
+            <aside class="notes" data-markdown>Read the three columns: ISE, IAE, ITAE. PD wins all three because it settles quickest, although it has an offset (we measured from c(inf)). PI scores worst: it overshoots and takes long to return.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/ef5727827c94f8c2.mp4"
+          >
+            <aside class="notes" data-markdown>Precautions for any step test from your notes: do not hit the plant with one big step; use a pulse or alternating steps around the set point.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="L10_Stability_Tuning_explainer-light_assets/29292f8e064af9f2.mp4"
+          >
+            <aside class="notes" data-markdown>Close: Q6 first, then Part B in the last 8 minutes. Mark it from the key; nothing is collected.</aside>
+        </section>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/plugin/notes.js"></script>
+
+    <!-- To include plugins, see: https://revealjs.com/plugins/ -->
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/plugin/markdown.js"></script>
+
+    <!-- <script src="index.js"></script> -->
+    <script>
+      Reveal.initialize({
+        /// The list of RevealJS plugins.
+        plugins: [ RevealMarkdown, RevealNotes ],
+        // The "normal" size of the presentation, aspect ratio will
+        // be preserved when the presentation is scaled to fit different
+        // resolutions. Can be specified using percentage units.
+        width: '100%',
+        height: '100%',
+        // Factor of the display size that should remain empty around
+        // the content
+        margin: 0.04,
+        // Bounds for smallest/largest possible scale to apply to content
+        minScale: 0.2,
+        maxScale: 2.0,
+        // Display presentation control arrows
+        controls: true,
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: true,
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'bottom-right',
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+        // Display a presentation progress bar
+        progress: true,
+        // Display the page number of the current slide
+        // - true:    Show slide number
+        // - false:   Hide slide number
+        //
+        // Can optionally be set as a string that specifies the number formatting:
+        // - "h.v":   Horizontal . vertical slide number (default)
+        // - "h/v":   Horizontal / vertical slide number
+        // - "c":   Flattened slide number
+        // - "c/t":   Flattened slide number / total slides
+        //
+        // Alternatively, you can provide a function that returns the slide
+        // number for the current slide. The function should take in a slide
+        // object and return an array with one string [slideNumber] or
+        // three strings [n1,delimiter,n2]. See #formatSlideNumber().
+        slideNumber: 'c/t',
+        // Can be used to limit the contexts in which the slide number appears
+        // - "all":      Always show the slide number
+        // - "print":    Only when printing to PDF
+        // - "speaker":  Only in the speaker view
+        showSlideNumber: 'all',
+        // Use 1 based indexing for # links to match slide number (default is zero
+        // based)
+        hashOneBasedIndex: false,
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: false,
+        // Enable support for jump-to-slide navigation shortcuts
+        jumpToSlide: true,
+        // Push each slide change to the browser history.  Implies `hash: true`
+        history: false,
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+        // Optional function that blocks keyboard events when retuning false
+        //
+        // If you set this to 'focused', we will only capture keyboard events
+        // for embedded decks when they are in focus
+        keyboardCondition: null,
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+        // Enable the slide overview mode
+        overview: true,
+        // Vertical centering of slides
+        center: true,
+        // Enables touch navigation on devices with touch input
+        touch: true,
+        // Loop the presentation
+        loop: false,
+        // Change the presentation direction to be RTL
+        rtl: false,
+        // Changes the behavior of our navigation directions.
+        //
+        // "default"
+        // Left/right arrow keys step between horizontal slides, up/down
+        // arrow keys step between vertical slides. Space key steps through
+        // all slides (both horizontal and vertical).
+        //
+        // "linear"
+        // Removes the up/down arrows. Left/right arrows step through all
+        // slides (both horizontal and vertical).
+        //
+        // "grid"
+        // When this is enabled, stepping left/right from a vertical stack
+        // to an adjacent vertical stack will land you at the same vertical
+        // index.
+        //
+        // Consider a deck with six slides ordered in two vertical stacks:
+        // 1.1    2.1
+        // 1.2    2.2
+        // 1.3    2.3
+        //
+        // If you're on slide 1.3 and navigate right, you will normally move
+        // from 1.3 -> 2.1. If "grid" is used, the same navigation takes you
+        // from 1.3 -> 2.3.
+        navigationMode: 'default',
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+        // Turns fragments on and off globally
+        fragments: true,
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: true,
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+        // Flags if we should show a help overlay when the question-mark
+        // key is pressed
+        help: true,
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+        // Global override for autolaying embedded media (video/audio/iframe)
+        // - null:   Media will only autoplay if data-autoplay is present
+        // - true:   All media will autoplay, regardless of individual setting
+        // - false:  No media will autoplay, regardless of individual setting
+        autoPlayMedia: null,
+        // Global override for preloading lazy-loaded iframes
+        // - null:   Iframes with data-src AND data-preload will be loaded when within
+        //           the viewDistance, iframes with only data-src will be loaded when visible
+        // - true:   All iframes with data-src will be loaded when within the viewDistance
+        // - false:  All iframes with data-src will be loaded only when visible
+        preloadIframes: null,
+        // Can be used to globally disable auto-animation
+        autoAnimate: true,
+        // Optionally provide a custom element matcher that will be
+        // used to dictate which elements we can animate between.
+        autoAnimateMatcher: null,
+        // Default settings for our auto-animate transitions, can be
+        // overridden per-slide or per-element via data arguments
+        autoAnimateEasing: 'ease',
+        autoAnimateDuration: 1.0,
+        autoAnimateUnmatched: true,
+        // CSS properties that can be auto-animated. Position & scale
+        // is matched separately so there's no need to include styles
+        // like top/right/bottom/left, width/height or margin.
+        autoAnimateStyles: ['opacity', 'color', 'background-color', 'padding', 'font-size', 'line-height', 'letter-spacing', 'border-width', 'border-color', 'border-radius', 'outline', 'outline-offset'],
+        // Controls automatic progression to the next slide
+        // - 0:      Auto-sliding only happens if the data-autoslide HTML attribute
+        //           is present on the current slide or fragment
+        // - 1+:     All slides will progress automatically at the given interval
+        // - false:  No auto-sliding, even if data-autoslide is present
+        autoSlide: 0,
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+        // Use this method for navigation when auto-sliding (defaults to navigateNext)
+        autoSlideMethod: null,
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+        // Opens links in an iframe preview overlay
+        // Add `data-preview-link` and `data-preview-link="false"` to customize each link
+        // individually
+        previewLinks: false,
+        // Exposes the reveal.js API through window.postMessage
+        postMessage: true,
+        // Dispatches all reveal.js events to the parent window through postMessage
+        postMessageEvents: false,
+        // Focuses body when page changes visibility to ensure keyboard shortcuts work
+        focusBodyOnPageVisibilityChange: true,
+        // Transition style
+        transition: 'none', // none/fade/slide/convex/concave/zoom
+        // Transition speed
+        transitionSpeed: 'default', // default/fast/slow
+        // Transition style for full page slide backgrounds
+        backgroundTransition: 'none', // none/fade/slide/convex/concave/zoom
+        // The maximum number of pages a single slide can expand onto when printing
+        // to PDF, unlimited by default
+        pdfMaxPagesPerSlide: Number.POSITIVE_INFINITY,
+        // Prints each fragment on a separate slide
+        pdfSeparateFragments: true,
+        // Offset used to reduce the height of content within exported PDF pages.
+        // This exists to account for environment differences based on how you
+        // print to PDF. CLI printing options, like phantomjs and wkpdf, can end
+        // on precisely the total height of the document whereas in-browser
+        // printing has to end one pixel before.
+        pdfPageHeightOffset: -1,
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+        // The display mode that will be used to show slides
+        display: 'block',
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000
+      });
+      // Override SPACE to play / pause the video
+      Reveal.addKeyBinding(
+        {
+          keyCode: 32,
+          key: 'SPACE',
+          description: 'Play / pause video'
+        },
+        () => {
+          var currentVideos = Reveal.getCurrentSlide().slideBackgroundContentElement.getElementsByTagName("video");
+          if (currentVideos.length > 0) {
+            if (currentVideos[0].paused == true) currentVideos[0].play();
+            else currentVideos[0].pause();
+          } else {
+            Reveal.next();
+          }
+        }
+      );
+    </script>
+  
+<a id="theme-switch" href="#" title="Switch light / dark" style="position:fixed;top:10px;right:14px;z-index:50;
+ font:16px/1 sans-serif;padding:6px 9px;border-radius:6px;text-decoration:none;opacity:.55;
+ color:#1f2328;background:#fbfaf7;border:1px solid #1f232833">☾</a>
+<script>
+(function () {
+  var a = document.getElementById("theme-switch");
+  a.addEventListener("click", function (e) {
+    e.preventDefault();
+    try { localStorage.setItem("explainer-theme", JSON.stringify(
+      {theme: "dark", day: new Date().toDateString()})); } catch (_) {}
+    location.href = "L10_Stability_Tuning_explainer-dark.html" + location.hash;
+  });
+})();
+</script>
+</body>
+</html>

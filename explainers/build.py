@@ -1,6 +1,6 @@
 """Render a concept explainer in both themes and write the page that picks one.
 
-    python explainers/build.py            # Lec 9, both themes (about 8 minutes)
+    python explainers/build.py --lec 10   # both themes; --theme dark|light for one
     python explainers/build.py --skip-render   # re-export from an earlier render
 
 Output, next to this file:
@@ -23,10 +23,16 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SOURCE = HERE / "l09_explainer.py"
-SCENE = "L09Explainer"
-STEM = "L09_Transient_Response_explainer"
-TITLE = "PSE-823 Lec 9: concept explainer"
+LECTURES = {
+    9: ("l09_explainer.py", "L09Explainer", "L09_Transient_Response_explainer", "PSE-823 Lec 9: concept explainer"),
+    10: ("l10_explainer.py", "L10Explainer", "L10_Stability_Tuning_explainer",
+         "PSE-823 Lec 10: stability and tuning, concept explainer"),
+    11: ("l11_explainer.py", "L11Explainer", "L11_Advanced_Control_explainer",
+         "PSE-823 Lec 11: advanced control strategies, concept explainer"),
+    12: ("l12_explainer.py", "L12Explainer", "L12_Model_Predictive_Control_explainer",
+         "PSE-823 Lec 12: model predictive control, concept explainer"),
+}
+SOURCE = SCENE = STEM = TITLE = None  # set from --lec in main()
 LIGHT_FROM, LIGHT_UNTIL = 7, 19  # light theme for hours [7, 19)
 
 TOGGLE = """
@@ -85,13 +91,18 @@ def run(cmd, **kw):
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--lec", type=int, default=9, choices=sorted(LECTURES))
+    ap.add_argument("--theme", choices=("dark", "light"), help="render one theme only")
     ap.add_argument("--skip-render", action="store_true")
     args = ap.parse_args()
+    global SOURCE, SCENE, STEM, TITLE
+    src, SCENE, STEM, TITLE = LECTURES[args.lec]
+    SOURCE = HERE / src
     bindir = Path(sys.executable).parent
     manim_slides = shutil.which("manim-slides", path=str(bindir)) or "manim-slides"
 
-    for theme in ("dark", "light"):
-        work = HERE / "_render" / theme
+    for theme in ((args.theme,) if args.theme else ("dark", "light")):
+        work = HERE / "_render" / f"l{args.lec:02d}" / theme
         work.mkdir(parents=True, exist_ok=True)
         if not args.skip_render:
             env = dict(os.environ, EXPLAINER_THEME=theme)

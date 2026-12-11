@@ -1,0 +1,167 @@
+\documentclass[9pt,a4paper]{extarticle}
+\usepackage[top=16mm,bottom=17mm,left=14mm,right=14mm,headheight=14pt,headsep=5mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{charter}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{array,tabularx}
+\usepackage{fancyhdr,lastpage,eso-pic}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[most]{tcolorbox}
+\usepackage{listings}
+\usepackage{graphicx}
+
+% ------------------------------------------------------------------
+% Answer-key switch. Student paper: pdflatex FILE.tex
+% Key: pdflatex -jobname=FILE_Key "\def\showkey{1}\input{FILE}"
+% ------------------------------------------------------------------
+\newif\ifkey
+\ifdefined\showkey \keytrue \else \keyfalse \fi
+\definecolor{keyred}{rgb}{0.62,0.08,0.08}
+\newcommand{\ans}[1]{\ifkey{\color{keyred}#1}\fi}
+% fill-in blank: \bl[width]{answer}
+\newlength{\blw}
+\newcommand{\bl}[2][2.4cm]{\ifkey\settowidth{\blw}{#2}\ifdim\blw>#1\underline{\color{keyred}#2}\else\underline{\makebox[#1][c]{\color{keyred}#2}}\fi\else\underline{\hspace{#1}}\fi}
+% marks tag
+\newcommand{\mk}[1]{\hfill\textbf{[#1]}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=*}
+\renewcommand{\arraystretch}{1.25}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small (PSE-823) Advanced Process Dynamics and Control}
+\rhead{\small Class Worksheet \WSNUM\ifkey\ --- \textbf{ANSWER KEY}\fi}
+\lfoot{\small Instructor: Dr.\ Haider Ejaz \makebox[2.6cm]{\dotfill}}
+\cfoot{\small \thepage/\pageref{LastPage}}
+\rfoot{\small Lecture \WSNUM: \WSTOPIC}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand\BackgroundBorder{\begin{tikzpicture}[remember picture,overlay]
+ \draw[line width=0.3mm]([xshift=5mm,yshift=-5mm]current page.north west) rectangle ([xshift=-5mm,yshift=5mm]current page.south east);
+\end{tikzpicture}}
+\AddToShipoutPicture{\BackgroundBorder}
+
+% section styles
+\newcommand{\partbar}[2]{\par\vspace{5pt}\noindent\begin{tcolorbox}[enhanced,colback=black!8,colframe=black,boxrule=0.4pt,arc=0pt,left=4pt,right=4pt,top=2pt,bottom=2pt]\textbf{#1}\hfill #2\end{tcolorbox}\vspace{-2pt}}
+\newcommand{\chunk}[2]{\par\vspace{4pt}\noindent\textbf{Chunk #1.\ #2}\nopagebreak\par\vspace{-1pt}\noindent\rule{\linewidth}{0.3pt}\nopagebreak\par}
+\newcommand{\code}[1]{\texttt{#1}}
+
+% answer box: fixed height in student paper, same box with the answer in the key
+\newcommand{\abox}[2]{\par\noindent\begin{tcolorbox}[enhanced,colback=white,colframe=black!70,boxrule=0.4pt,arc=0pt,left=4pt,right=4pt,top=2pt,bottom=2pt,height from=#1 to 12cm,valign=top,fontupper=\small]\ifkey{\color{keyred}#2}\fi\end{tcolorbox}}
+
+% code listing
+\lstset{basicstyle=\ttfamily\footnotesize,frame=single,rulecolor=\color{black!60},backgroundcolor=\color{black!3},
+ xleftmargin=2pt,xrightmargin=2pt,aboveskip=3pt,belowskip=3pt,showstringspaces=false,columns=fullflexible,keepspaces=true}
+
+% block diagram styles
+\tikzset{blk/.style={draw,thick,minimum width=1.7cm,minimum height=0.8cm,align=center,font=\small},
+ sumj/.style={draw,thick,circle,minimum size=0.45cm,inner sep=0pt},
+ sig/.style={-{Stealth[length=2mm]},thick}}
+% label that only appears in the key
+\newcommand{\klab}[1]{\ifkey{\color{keyred}#1}\fi}
+
+% rendering of the title block
+\newcommand{\wsheader}[3]{%
+\begin{center}\textbf{SCHOOL OF CHEMICAL \& MATERIALS ENGINEERING}\\ \textbf{NATIONAL UNIVERSITY OF SCIENCES \& TECHNOLOGY, ISLAMABAD}\end{center}\vspace{-4pt}
+\noindent\textbf{Paper Type:} Class Worksheet \WSNUM \hfill \textbf{Lecture time:} #1 \hfill \textbf{Self-check marks:} 10 (not collected)
+\vspace{3pt}
+
+\noindent\textbf{Full Name:} \underline{\hspace{7cm}} \hfill \textbf{Reg \#:} \underline{\hspace{2.5cm}}
+\vspace{3pt}
+
+\noindent\textbf{How to use this sheet.} Keep it open during the lecture. In \textbf{Part A} answer each question when the slide says ``Go to worksheet'', in pen, with the screen in front of you. \textbf{Part B} is a four-mark self-check: do it in the last #2 minutes, then mark yourself against the key. Nothing is collected. Every question uses a plot or a diagram: read it, circle it, tick it. #3
+}
+
+
+\def\WSNUM{12}\def\WSTOPIC{Model predictive control}
+\newcommand{\fig}[2][\linewidth]{\includegraphics[width=#1]{plots/#2.pdf}}
+\begin{document}
+\wsheader{about 75 min}{8}{Source: C.\,L.\ Smith, \textit{Advanced Process Control}, Sec.~8.3 (reactor example, Table 8.3); Lec 12 concept explainer. Coolant flow $F$ in lb/min, temperature $T$ in $^\circ$F, sampling every 15 min, nominal $F=108.8$, $T=150$. Step coefficients $s(k)=c(k)/(-20)$, $N=13$.}
+
+\partbar{PART A: Follow along}{6 questions, one mark each}
+
+\begin{minipage}[t]{0.49\linewidth}
+\textbf{Q1. Step test.} The coolant was cut by 20 lb/min at $t=0$; the plot is the temperature rise. \mk{1}
+
+\fig{q1}
+
+Final rise $c(13)=$ \bl[0.9cm]{4.5} F, so $s(13)=$ \bl[1.3cm]{$-0.225$} F per lb/min. It first reaches 90\% of its final rise at about $t=$ \bl[1cm]{120} min. Gain negative because \abox{0.5cm}{less coolant means a hotter reactor.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\textbf{Q2. Superposition.} Flow pulse: $+40$ lb/min for 30 min. Plot: the two steps and their sum. \mk{1}
+
+\fig{q2}
+
+$C(3)=150+40\,s(3)-40\,s(1)=$ \bl[1cm]{147.0}. Read the plot at $t=45$ min: \bl[1cm]{147}. The pulse ends at \bl[1cm]{150} because \abox{0.5cm}{the two steps cancel in the end.}
+\end{minipage}
+
+\medskip
+\begin{minipage}[t]{0.49\linewidth}
+\textbf{Q3. Square DMC ($R=L=4$).} Set point $+5$ F. Plot is the coolant flow. \mk{1}
+
+\fig{q3}
+
+First move: from 108.8 to about \bl[0.8cm]{9}, a move of \bl[1cm]{$-100$} lb/min, \bl[1cm]{5} times the 20 lb/min of the step test. Next peak flow \bl[0.8cm]{99}. Final flow \bl[0.8cm]{87}. Why is this bad for the valve? \abox{0.4cm}{Big swings every sample.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\textbf{Q4. The controller matrix (QDMC, $R=4$, $L=2$).} \mk{1}
+
+\centering\renewcommand{\arraystretch}{1.2}
+$K=\begin{bmatrix}-14.05&-8.39&-0.343&3.617\\ 18.31&9.09&-3.052&-9.316\end{bmatrix}$
+
+\raggedright
+Error vector $e=[5,4,3,2]^T$. First move $\Delta u_1=$ \bl[1.4cm]{$-97.6$}. Only this move is \bl[1.8cm]{applied}.
+
+A sustained $+5$ F set point change needs a final flow change of $5/s(13)=$ \bl[1.2cm]{$-22.2$} lb/min.
+\end{minipage}
+
+\medskip
+\begin{minipage}[t]{0.49\linewidth}
+\textbf{Q5. Order the loop.} Number the six receding-horizon steps 1 to 6. \mk{1}
+
+\begin{tabular}{@{}l@{ }p{0.82\linewidth}@{}}
+\bl[0.5cm]{5} & Apply only the first move to the valve.\\
+\bl[0.5cm]{1} & Measure the temperature.\\
+\bl[0.5cm]{4} & Compute the moves $\Delta u=K\,e$.\\
+\bl[0.5cm]{6} & Wait one sample and repeat.\\
+\bl[0.5cm]{2} & Compute the model error $E$ and correct the prediction.\\
+\bl[0.5cm]{3} & Form the error vector over $R$ samples.\\
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\textbf{Q6. Move suppression $k$.} Curves A, B, C are $k=0.05,\ 0.17,\ 0.5$ in some order ($R=60$, $L=2$, 1-min samples). \mk{1}
+
+\fig{q6}
+
+Largest $k$: \bl[0.5cm]{A}; smallest $k$: \bl[0.5cm]{B}. First moves: A \bl[1cm]{$-19$}, B \bl[1cm]{$-68$}, C \bl[1cm]{$-27$}. All end near \bl[0.8cm]{87} lb/min.
+\end{minipage}
+
+\partbar{PART B: Check yourself}{4 questions, one mark each | 8 min | self-marked, not collected}
+
+\textbf{Q7. Superposition.} Moves: $+30$ lb/min at $k=0$ and $-10$ lb/min at $k=1$. Use $s(2)=-0.095$, $s(3)=-0.125$. \mk{1}
+
+$C(3)=150+30\,s(3)-10\,s(2)=$ \bl[1.6cm]{147.2}. Check: \abox{0.5cm}{$150-3.75+0.95=147.2$ F.}
+
+\medskip
+\textbf{Q8. One move.} $L=1$, $R=3$, $A=[s(1),s(2),s(3)]^T=[-0.05,-0.095,-0.125]^T$, $e=[5,5,5]^T$. \mk{1}
+
+$A^TA=$ \bl[1.6cm]{0.02715}, $A^Te=$ \bl[1.4cm]{$-1.35$}, so $\Delta u=$ \bl[1.4cm]{$-49.7$} lb/min.
+
+\medskip
+\textbf{Q9. Model error.} Now the model predicts $T=152$, the thermocouple reads 150. The model's free response says $T=154$ at the next sample. \mk{1}
+
+Model error $E=$ measured $-$ model $=$ \bl[1cm]{$-2$} F. Corrected prediction for the next sample: \bl[1.2cm]{152} F. (State: the error is \bl[1.2cm]{added}.)
+
+\medskip
+\textbf{Q10. Short answers.} \mk{1}
+
+(a) Why apply only the first of the $L$ planned moves? \abox{0.8cm}{The model is imperfect and disturbances arrive. A new measurement next sample lets the plan be recomputed.}
+(b) What does a larger move-suppression $k$ do, and what does it cost? \abox{0.8cm}{Smaller, gentler moves; the response is slower.}
+
+\vspace{2pt}
+\begin{center}\textit{--- End of worksheet. Mark yourself with the key, then write your score: \underline{\hspace{1.2cm}}/10 ---}\end{center}
+\end{document}
