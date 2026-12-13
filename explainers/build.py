@@ -28,9 +28,7 @@ LECTURES = {
     10: ("l10_explainer.py", "L10Explainer", "L10_Stability_Tuning_explainer",
          "PSE-823 Lec 10: stability and tuning, concept explainer"),
     11: ("l11_explainer.py", "L11Explainer", "L11_Advanced_Control_explainer",
-         "PSE-823 Lec 11: advanced control strategies, concept explainer"),
-    12: ("l12_explainer.py", "L12Explainer", "L12_Model_Predictive_Control_explainer",
-         "PSE-823 Lec 12: model predictive control, concept explainer"),
+         "PSE-823 Lec 11: advanced control strategies and model predictive control, concept explainer"),
 }
 SOURCE = SCENE = STEM = TITLE = None  # set from --lec in main()
 LIGHT_FROM, LIGHT_UNTIL = 7, 19  # light theme for hours [7, 19)

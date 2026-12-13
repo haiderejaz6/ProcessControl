@@ -202,7 +202,8 @@ LEC_11 = dict(folder="L11-advanced-strategies",
               base="PSE-823_Lec-11_Advanced-Control-Strategies",
               deriv="PSE-823_Lec-11_Derivations",
               label="Advanced control strategies",
-              desc="Cascade, feedforward and ratio control by parameter sweep")
+              desc="Cascade, feedforward and ratio control by parameter sweep",
+              explainer="explainers/L11_Advanced_Control_explainer.html")
 LEC_12 = dict(folder="L12-model-predictive-control",
               base="PSE-823_Lec-12_Model-Predictive-Control",
               deriv="PSE-823_Lec-12_Derivations",
@@ -253,16 +254,14 @@ COURSE = [
          pdf="Lec 10 - Stability.pdf", size="5.2 MB",
          meta="Coughanowr &amp; LeBlanc, Ch. 13",
          chapters=["coughanowr-ch13"], python=[LEC_10], res=[("nb", 6)]),
-    dict(n=11, title="Advanced Control Strategies, Shown in Code",
-         meta="Coughanowr &amp; LeBlanc, Ch. 17 &middot; Cecil Smith, Ch. 2 and 6",
-         chapters=["coughanowr-ch17", "cecil-ch02", "cecil-ch06"],
-         python=[LEC_11],
+    dict(n=11, title="Advanced Control Strategies and MPC, Shown in Code",
+         meta="Coughanowr &amp; LeBlanc, Ch. 17 &middot; Cecil Smith, Ch. 2, 6 and Sec. 8.3 "
+              "(one merged lecture: strategies, then model predictive control)",
+         chapters=["coughanowr-ch17", "cecil-ch02", "cecil-ch06", "cecil-ch08"],
+         python=[LEC_11, LEC_12],
          res=[("file", "Lec11 - Advanced Control Stragegies.pptx",
-               "Advanced Control Strategies (PowerPoint)")]),
-    dict(n=12, title="Model Predictive Control, Shown in Code",
-         meta="Cecil Smith, Sec. 8.3",
-         chapters=["cecil-ch08"], python=[LEC_12],
-         res=[("nb", 13), ("nb", 15)]),
+               "Advanced Control Strategies (PowerPoint)"),
+              ("nb", 13), ("nb", 15)]),
 ]
 
 # Notebooks that have no PDF lecture of their own: the Resources tab lists

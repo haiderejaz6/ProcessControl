@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
-    <title>PSE-823 Lec 11: advanced control strategies, concept explainer</title>
+    <title>PSE-823 Lec 11: advanced control strategies and model predictive control, concept explainer</title>
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/reveal.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/theme/black.css">
@@ -21,21 +21,21 @@
         <section
           data-background-size='contain'
           data-background-color="#14171f"
-          data-background-video="L11_Advanced_Control_explainer-dark_assets/315f5f0e04eeb467.mp4"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/1e20db3b3a9223e0.mp4"
           data-background-video-muted
           >
         </section>
         <section
           data-background-size='contain'
           data-background-color="#14171f"
-          data-background-video="L11_Advanced_Control_explainer-dark_assets/2e827d3626d3f36d.mp4"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/c628f28f489af926.mp4"
           >
-            <aside class="notes" data-markdown>Five ideas that go beyond one measurement and one PID. Each one adds either a second measurement or a model of the process. There are no handwritten notes for this lecture: the board cues are derivations to copy from Chapter 17.</aside>
+            <aside class="notes" data-markdown>One lecture, two parts. Part A: five ideas that add a second measurement or a model (Coughanowr Ch. 17; no handwritten notes, the board cues are derivations to copy). Part B: model predictive control (Cecil Smith Sec. 8.3, the book's reactor example, Table 8.3 p. 401). Worksheet 11 v3 follows the same numbers.</aside>
         </section>
         <section
           data-background-size='contain'
           data-background-color="#14171f"
-          data-background-video="L11_Advanced_Control_explainer-dark_assets/f2450fb82b9faeb2.mp4"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/e0ebd8395e5bbc2b.mp4"
           >
             <aside class="notes" data-markdown>Coughanowr 17.1. A second measurement inside the loop.</aside>
         </section>
@@ -469,16 +469,351 @@
         <section
           data-background-size='contain'
           data-background-color="#14171f"
-          data-background-video="L11_Advanced_Control_explainer-dark_assets/40ce51e3f083368e.mp4"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/18597ac95c404b4b.mp4"
+          >
+            <aside class="notes" data-markdown>Q6: time to 63% equals lambda.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/f203853926df0069.mp4"
+          >
+            <aside class="notes" data-markdown>The picture first: no equations until the board.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/397dd181eed1a880.mp4"
+          >
+            <aside class="notes" data-markdown>Driving a car: you look ahead along the road, imagine steering moves, and apply only the first bit of steering. A second later you look again. MPC does this with a process model. Here the output is a reactor temperature and the move is a coolant flow. The dashed curve is the prediction if we do nothing; the green curve is the prediction with a planned set of moves.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/da498912aaf5fe5f.mp4"
+          >
+            <aside class="notes" data-markdown>Bridge from what they know. The D term of a PID is already a tiny predictor: it extrapolates the output one step ahead using the slope. MPC extrapolates many steps ahead using a model of the whole response, and it chooses several moves, not one.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/927c344393874fb0.mp4"
+          >
+            <aside class="notes" data-markdown>Block diagram act, as in Lecs 9 to 11. The loop is the familiar one with the controller replaced by MPC.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/edac02b2eddfb2e7.mp4"
+          >
+            <aside class="notes" data-markdown>Same loop as always: set point, comparison, controller, process, feedback. Only the controller block changes. Light the pieces one at a time.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/aa19509b224f5b8f.mp4"
+          >
+            <aside class="notes" data-markdown>The controller is a calculation, repeated every sampling period Δt = 15 min in the book.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/c614f595ce06bf30.mp4"
+          >
+            <aside class="notes" data-markdown>The model is just the step-test numbers you will get in the next scene.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/d3c856817dd93f33.mp4"
+          >
+            <aside class="notes" data-markdown>The plant in the book is the reactor; the move is the coolant flow in lb/min.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/4d34d257130d3749.mp4"
+          >
+            <aside class="notes" data-markdown>The measurement corrects the model every sample: scene 5.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/836ed52cd66e16f6.mp4"
+          >
+            <aside class="notes" data-markdown>Cecil Table 8.3: a step of -20 lb/min of coolant, temperature recorded every 15 min.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/e01fe6c75007f093.mp4"
+          >
+            <aside class="notes" data-markdown>Picture: the reactor is at steady state at 150 F. Cut the coolant by 20 lb/min and record T every 15 minutes. This is the entire process model.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/9eafae096e1a35bb.mp4"
+          >
+            <aside class="notes" data-markdown>Do the normalization on the board and keep the table visible: c(k) from Table 8.3.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/10d1d093ef026d63.mp4"
+          >
+            <aside class="notes" data-markdown>Predict first. The sign matters: it appears in every later matrix.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/8c3267f6d6b4aa46.mp4"
+          >
+            <aside class="notes" data-markdown>Predict first. The sign matters: it appears in every later matrix.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/ac3de1878930f467.mp4"
+          >
+            <aside class="notes" data-markdown>Negative: s(13) = −0.225 °F per lb/min. Cut the coolant, T rises, so the gain is negative.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/f2ba12b676fe36af.mp4"
+          >
+            <aside class="notes" data-markdown>Plot reading only: the plot is the one just shown.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/c3b9f7afd9dfb7b8.mp4"
+          >
+            <aside class="notes" data-markdown>Superposition: a move at k=0 and a move at k=2 simply add. This is the engine.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/a6db45937f598446.mp4"
+          >
+            <aside class="notes" data-markdown>A pulse is a step up followed by a step down. A linear process answers each step with a shifted copy of s(k), and the answers add.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/9e3048b360e5ce02.mp4"
+          >
+            <aside class="notes" data-markdown>Do the C(3) arithmetic on the board. The answer matches the plot to be shown.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/8e9affee31427d73.mp4"
+          >
+            <aside class="notes" data-markdown>C(3) = 147.0. Superposition is just adding the shifted copies.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/fd72b0ce8d8bac30.mp4"
+          >
+            <aside class="notes" data-markdown>C(3) = 147.0. Superposition is just adding the shifted copies.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/cc1b33204414988e.mp4"
+          >
+            <aside class="notes" data-markdown>Plot reading. The pulse returns to 150 because the two steps cancel.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/ddf15380e405b404.mp4"
+          >
+            <aside class="notes" data-markdown>Prediction is only as good as the model. The measurement is used once per sample, to correct the whole prediction.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/da8f68b8c3f5448e.mp4"
+          >
+            <aside class="notes" data-markdown>At each sample the model says one temperature, the thermocouple says another. The difference is the model error. The simplest fix: assume it stays constant and add it to every future prediction.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/48af0a5378ed088a.mp4"
+          >
+            <aside class="notes" data-markdown>Pick one sign convention and keep it. The book's text and its Table 8.6 differ here; the worksheet states the convention used: measured minus model, added.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/77eaeeed5005c480.mp4"
+          >
+            <aside class="notes" data-markdown>Dynamic matrix, least squares, and the QDMC variant with fewer moves than predictions.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/ca6c4391c1ba1d8d.mp4"
+          >
+            <aside class="notes" data-markdown>With R predictions and L moves the model is a matrix equation. A is R by L, built from s(k).</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/5746f01420bd9e79.mp4"
+          >
+            <aside class="notes" data-markdown>Compute AᵀA on the board if time allows; otherwise give the numbers and have them check one entry. The off-diagonal is positive.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/dfad880f7496e8b0.mp4"
+          >
+            <aside class="notes" data-markdown>Predict, then answer: −95.8 and +75.1.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/a9040b2592507fcf.mp4"
+          >
+            <aside class="notes" data-markdown>Predict, then answer: −95.8 and +75.1.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/a1adc96418c5ddfc.mp4"
+          >
+            <aside class="notes" data-markdown>Receding horizon: plan L moves, apply one, repeat. Compare square DMC and QDMC.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/c275f01ae59ffe7c.mp4"
+          >
+            <aside class="notes" data-markdown>Square DMC: first move −100, then the flow swings 8.8, 98.8, 77.8, 92.7 … QDMC settles smoothly near 87 lb/min. Both put T on 155 at the next sample, but only QDMC is gentle on the valve.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/05b000b52cc77758.mp4"
+          >
+            <aside class="notes" data-markdown>Square DMC: first move −100, then the flow swings 8.8, 98.8, 77.8, 92.7 … QDMC settles smoothly near 87 lb/min. Both put T on 155 at the next sample, but only QDMC is gentle on the valve.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/4f31c23af4315521.mp4"
+          >
+            <aside class="notes" data-markdown>Only the first move of the plan is applied, then the whole calculation is repeated with a new measurement. The horizon recedes.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/268c899c4017a747.mp4"
+          >
+            <aside class="notes" data-markdown>Two questions on what was just shown.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/8a517602a0bd8264.mp4"
+          >
+            <aside class="notes" data-markdown>Three knobs: sampling time, horizons R and L, and the move-suppression factor k.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/570ac2fa9c5db73b.mp4"
+          >
+            <aside class="notes" data-markdown>Sampling time Δt: shorter is smoother but needs more coefficients N. R sets how far ahead you look; L how many moves you plan. Move suppression k adds a penalty on the size of the moves.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/fd7e1ccbdb4c6641.mp4"
+          >
+            <aside class="notes" data-markdown>One line on the board. Then run the sweep.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/a2568a59954d4253.mp4"
+          >
+            <aside class="notes" data-markdown>Predict k. Then identify which curve is which.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/9a12fd9c1e649f49.mp4"
+          >
+            <aside class="notes" data-markdown>Predict k. Then identify which curve is which.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/b98bc53ae86eb748.mp4"
+          >
+            <aside class="notes" data-markdown>Smaller: −67.8, −26.5, −19.4. k = 0.05 drives the flow almost to zero; k = 0.17 is a good compromise; k = 0.5 is slow but gentle. All end near 87 lb/min.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/aae103077ceadb9b.mp4"
+          >
+            <aside class="notes" data-markdown>Rank by first move: smallest first move is largest k.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/e11bc6d5f8c9f28b.mp4"
+          >
+            <aside class="notes" data-markdown>The reason industry uses MPC: limits are part of the calculation.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/7dd28464a95be6a9.mp4"
+          >
+            <aside class="notes" data-markdown>Without a limit, k = 0 asks for a coolant flow of about -1125 lb/min: impossible. QDMC puts the limit inside the least-squares problem: the move is cut so the flow stays at zero or above.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/72c5b7ebba715375.mp4"
+          >
+            <aside class="notes" data-markdown>Unconstrained minimum flow −1124.8 lb/min: not physical. With the floor at zero it stays at 0. This is where MPC beats PID: limits are in the plan.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/62c018762b22e7ac.mp4"
+          >
+            <aside class="notes" data-markdown>Unconstrained minimum flow −1124.8 lb/min: not physical. With the floor at zero it stays at 0. This is where MPC beats PID: limits are in the plan.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/6b977e6f5681cde8.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/8ba3475bd187485b.mp4"
           >
             <aside class="notes" data-markdown>One slide to take away. Each strategy adds one thing: a second measurement or a model.</aside>
         </section>
         <section
           data-background-size='contain'
           data-background-color="#14171f"
-          data-background-video="L11_Advanced_Control_explainer-dark_assets/39cded17e0f4b2a8.mp4"
+          data-background-video="L11_Advanced_Control_explainer-dark_assets/c5b9121b92dd1d7c.mp4"
           >
-            <aside class="notes" data-markdown>Close: Q6 first, then Part B in the last 8 minutes. Mark it from the key.</aside>
+            <aside class="notes" data-markdown>Close the lecture. Part B is practice for the final.</aside>
         </section>
       </div>
     </div>

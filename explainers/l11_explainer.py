@@ -1,10 +1,11 @@
-"""PSE-823 Lec 11 concept explainer (Manim + manim-slides): advanced control strategies.
+"""PSE-823 Lec 11 concept explainer (Manim + manim-slides): advanced control strategies and MPC.
 
-Cascade, feedforward and ratio control, then the Smith predictor and a short look at IMC
-(Coughanowr & LeBlanc, Ch. 17, Sec. 17.1 to 17.5). There are no handwritten notes for this lecture,
-so every GO TO BOARD cue lists the derivation steps to copy onto the board from Ch. 17.
-Order inside every concept: picture -> block diagram -> BOARD cue -> boxed result -> python-control
-code and its real response -> WORKSHEET cue.
+One merged lecture (the old Lec 11 and Lec 12), one deck. Part A: cascade, feedforward, ratio, Smith
+predictor, IMC (Coughanowr & LeBlanc, Ch. 17, Sec. 17.1 to 17.5; no handwritten notes, so every GO TO BOARD
+cue lists derivation steps to copy from Ch. 17). Part B: model predictive control (Cecil Smith, Advanced
+Process Control, Ch. 8, Sec. 8.3, reactor example, Table 8.3 p. 401, QDMC pp. 420-422).
+Order inside every concept: picture -> block diagram -> BOARD cue -> boxed result -> python code and its
+real response -> WORKSHEET cue.
 
     EXPLAINER_THEME=dark  manim-slides render l11_explainer.py L11Explainer
     EXPLAINER_THEME=light manim-slides render l11_explainer.py L11Explainer
@@ -39,11 +40,44 @@ G1 = 1/(5*s + 1)
 D = lambda th: ct.tf(*ct.pade(th, 8))
 '''
 
+HELPERS_B = '''
+c = np.array([0, 1.0, 1.9, 2.5, 3.0, 3.4, 3.7, 3.9, 4.1, 4.2, 4.3, 4.4, 4.4, 4.5])
+s15 = c / -20
+tk = 15*np.arange(14)
+def s_at(s, k):
+    k = np.asarray(k)
+    return np.where(k <= 0, 0.0, s[np.clip(k, 0, len(s) - 1)])
+def dynamic_matrix(s, R, L):
+    return np.array([[float(s_at(s, i - j + 1)) for j in range(L)] for i in range(R)])
+def move_gain(s, R, L, k=0.0):
+    A = dynamic_matrix(s, R, L)
+    return np.linalg.solve(A.T@A + k**2*np.eye(L), A.T)[0]
+def output(s, moves, i):
+    return float(np.dot(moves, s_at(s, i - np.arange(len(moves))))) if moves else 0.0
+def run_mpc(Kg, s_model, s_plant, R, n=14, lo=-np.inf, sp=5.0):
+    moves, T = [], []
+    for i in range(n):
+        y = output(s_plant, moves, i)
+        bias = y - output(s_model, moves, i)
+        free = [output(s_model, moves, i + j) + bias for j in range(1, R + 1)]
+        d = float(Kg @ (sp - np.array(free)))
+        moves.append(max(d, lo - sum(moves)))
+        T.append(y)
+    return np.array(T), np.cumsum(moves)
+from scipy.optimize import curve_fit
+def fopdt(t, K, tau, th):
+    return K*(1 - np.exp(-np.clip(t - th, 0, None)/tau))
+(Kf, tauf, thf), _ = curve_fit(fopdt, tk, s15, p0=[-0.2, 50, 1])
+s1 = fopdt(np.arange(400.0), Kf, tauf, thf)
+tg = np.arange(100)
+'''
+
 CASC = {"sum1", "gc1", "sum2", "gc2", "g1", "sumU", "g2", "g3", "fb2", "fb1"}
 FF = {"sum1", "gc", "ci", "g1", "gf", "sumA", "gp", "fb"}
 RATIO = {"qa", "gm1", "kr", "sum", "gc", "gv", "gm2"}
 SMITH = {"sum1", "gc", "plant", "fb", "model", "sumf"}
 IMC = {"sum1", "gi", "plant", "gm", "sum2"}
+MPC = {"sp", "sum1", "e", "mpc", "u", "plant", "y", "fb", "model", "m1", "m2"}
 
 
 class L11Explainer(ExplainerBase):
@@ -53,9 +87,28 @@ class L11Explainer(ExplainerBase):
     def setup(self):
         super().setup()
         exec(HELPERS, self.ns)
+        exec(HELPERS_B, self.ns)
 
     # ============================================================ the diagrams
+    def spec_mpc(self):
+        return [
+            ("arr", "sp", [(-5.9, 0), (-5.1, 0)]), ("lab", "sp", r"T_{sp}", -5.55, 0.4),
+            ("sum", "sum1", -4.8, 0, [("+", -0.17, 0.5), ("−", 0.35, -0.5)]),
+            ("arr", "e", [(-4.5, 0), (-3.95, 0)]),
+            ("blk", "mpc", r"\mathrm{MPC}", "MPC", -2.95, 0, 2.0, 1.2),
+            ("arr", "u", [(-1.95, 0), (-0.95, 0)]), ("lab", "u", r"F", -1.45, 0.4),
+            ("blk", "plant", r"G_p", "Gp", 0.0, 0, 1.8),
+            ("arr", "y", [(0.9, 0), (4.4, 0)]), ("lab", "y", r"T", 4.0, 0.4),
+            ("dot", "fb", 3.0, 0),
+            ("arr", "fb", [(3.0, 0), (3.0, -1.9), (-4.8, -1.9), (-4.8, -0.3)]),
+            ("blk", "model", r"\hat G:\ s(1),\dots,s(N)", "model s(k)", -2.95, 2.1, 3.4, 1.0),
+            ("arr", "m1", [(-3.2, 0.6), (-3.2, 1.6)]),
+            ("arr", "m2", [(-2.7, 1.6), (-2.7, 0.6)]),
+        ]
+
     def spec(self, mode):
+        if mode == "mpc":
+            return self.spec_mpc()
         lag = r"\frac{1}{s+1}"
         if mode == "single":
             return [
@@ -162,7 +215,11 @@ class L11Explainer(ExplainerBase):
         ]
 
     def build_loop(self, *, mini=False, active=None, lag=False, colors=None, mode=None):
-        return self.diagram(self.spec(mode or self.mode), active=active, mini=mini, colors=colors)
+        mode = mode or self.mode
+        spec = self.spec(mode)
+        if mini and mode == "mpc":   # the corner strip omits the model box so it stays inside the slide
+            spec = [it for it in spec if it[1] not in ("model", "m1", "m2")]
+        return self.diagram(spec, active=active, mini=mini, colors=colors)
 
     def show_diagram(self, mode, *, scale=BODY_W, y=None, active=None):
         d = self.build_loop(mode=mode, active=active, colors={})
@@ -199,18 +256,23 @@ class L11Explainer(ExplainerBase):
     # ============================================================ the deck
     def construct(self):
         self.run_acts([("title", self.title_slides), ("A", self.act_a), ("B", self.act_b),
-                       ("C", self.act_c), ("D", self.act_d), ("E", self.act_e), ("wrap", self.wrap_up)])
+                       ("C", self.act_c), ("D", self.act_d), ("E", self.act_e),
+                       ("F", self.m1), ("G", self.m2), ("H", self.m3), ("I", self.m4), ("J", self.m5),
+                       ("K", self.m6), ("L", self.m7), ("M", self.m8), ("N", self.m9),
+                       ("wrap", self.wrap_up)])
 
     def title_slides(self):
-        self.intro("11", "Advanced Control Strategies",
+        self.intro("11", "Advanced Control and MPC",
                    ["Why wait for the output to move? (cascade)",
-                    "Can we act before the disturbance arrives? (feedforward)",
-                    "How do we hold two flows in a ratio?",
-                    "What does dead time do, and how does a Smith predictor help?",
-                    "What is IMC, in one slide?"],
-                   notes="Five ideas that go beyond one measurement and one PID. Each one adds either a "
-                         "second measurement or a model of the process. There are no handwritten notes for "
-                         "this lecture: the board cues are derivations to copy from Chapter 17.")
+                    "Can we act before the disturbance arrives? (feedforward, ratio)",
+                    "What do dead time and a model inside the loop buy us? (Smith, IMC)",
+                    "How does a step test become a prediction? (MPC model)",
+                    "How are the moves computed, and why only the first one? (DMC, QDMC)",
+                    "Which knobs tune MPC, and what do limits add?"],
+                   notes="One lecture, two parts. Part A: five ideas that add a second measurement or a "
+                         "model (Coughanowr Ch. 17; no handwritten notes, the board cues are derivations to "
+                         "copy). Part B: model predictive control (Cecil Smith Sec. 8.3, the book's reactor "
+                         "example, Table 8.3 p. 401). Worksheet 11 v3 follows the same numbers.")
 
     # ------------------------------------------------------------ act A: cascade
     def kettle(self):
@@ -629,32 +691,367 @@ class L11Explainer(ExplainerBase):
                     for lam in (0.5, 1, 2)]
         ''', plot=plot_imc, notes="Three values of lambda: the closed loop is exactly a first-order lag with "
                                   "time constant lambda. No overshoot, no oscillation.", strip=S, code_size=18)
+        self.worksheet("Q6", "Read the response time of the IMC trace for each lambda.", 2,
+                       notes="Q6: time to 63% equals lambda.")
+
+    # ------------------------------------------------------------ M1 the idea
+    def m1(self):
+        self.mode = "mpc"
+        self.section("F", "Predict, plan, apply",
+                     notes="The picture first: no equations until the board.")
+        self.new_slide(notes="Driving a car: you look ahead along the road, imagine steering moves, and apply "
+                             "only the first bit of steering. A second later you look again. MPC does this "
+                             "with a process model. Here the output is a reactor temperature and the move is "
+                             "a coolant flow. The dashed curve is the prediction if we do nothing; the "
+                             "green curve is the prediction with a planned set of moves.")
+        sk = self.sketch([(lambda x: 0.2 + 0.25 * x + 0.65 * np.where(x > 0.3, 1 - np.exp(-(x - 0.3) / 0.18), 0),
+                           GREEN, "planned moves"),
+                          (lambda x: 0.2 + 0.25 * x, RED, "do nothing")],
+                         ylab="T", ymax=1.2, w=5.0, h=3.0, ref=[(0.95, "set point")], center=(-2.2, self.top() - 1.9))
+        steps = VGroup(
+            self.note("<b>1  Predict</b>: with the model, where will T go\nover the next R samples?", size=20),
+            self.note("<b>2  Plan</b>: choose the next L moves so that\nthe prediction reaches the set point.", size=20),
+            self.note("<b>3  Apply</b> only the <b>first</b> move.\nNext sample: measure, then repeat.", size=20),
+        ).arrange(DOWN, aligned_edge=LEFT, buff=0.35)
+        steps.move_to([3.1, self.top() - 1.9, 0])
+        self.fit(steps, 3.6)
+        self.check_fit(steps, "steps")
+        self.play(FadeIn(sk), run_time=0.5)
+        self.play(*[Create(ln) for ln in sk.lines], run_time=1.6)
+        self.play(LaggedStart(*[FadeIn(s) for s in steps], lag_ratio=0.5), run_time=1.5)
+
+        self.new_slide(notes="Bridge from what they know. The D term of a PID is already a tiny predictor: "
+                             "it extrapolates the output one step ahead using the slope. MPC extrapolates "
+                             "many steps ahead using a model of the whole response, and it chooses several "
+                             "moves, not one.")
+        rows = VGroup(
+            self.note("<b>PID</b>: acts on the error <b>now</b>. The D term guesses ahead\nusing one slope.", size=26),
+            self.note("<b>MPC</b>: uses a <b>model</b> to see R samples ahead and\nplans L moves to fix the whole path.",
+                      size=26),
+            self.note("It is the same loop idea: measure, compare, act.\nWhat changes is <b>how the action is chosen</b>.",
+                      size=26, color=MUTED),
+        ).arrange(DOWN, aligned_edge=LEFT, buff=0.55)
+        rows.move_to([0, self.top() - 2.0, 0])
+        self.fit(rows, BODY_W)
+        self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in rows], lag_ratio=0.5), run_time=1.6)
+
+    # ------------------------------------------------------------ M2 block diagram
+    def m2(self):
+        self.mode = "mpc"
+        self.section("G", "Where MPC sits in the loop",
+                     notes="Block diagram act, as in Lecs 9 to 11. The loop is the familiar one with "
+                           "the controller replaced by MPC.")
+        self.new_slide(notes="Same loop as always: set point, comparison, controller, process, feedback. "
+                             "Only the controller block changes. Light the pieces one at a time.")
+        S = MPC
+        self.walk("mpc", [
+            (("mpc",), "<b>MPC</b>: not a formula in s. A small program run at every sample.",
+             "The controller is a calculation, repeated every sampling period Δt = 15 min in the book."),
+            (("model", "m1", "m2"), "<b>Model</b>: the step-response coefficients s(1) … s(N). The MPC asks it "
+             "\u201cwhat if?\u201d", "The model is just the step-test numbers you will get in the next scene."),
+            (("plant", "u", "y"), "<b>Process</b>: coolant flow <b>F</b> in, reactor temperature <b>T</b> out.",
+             "The plant in the book is the reactor; the move is the coolant flow in lb/min."),
+            (("fb", "sum1", "sp", "e"), "<b>Feedback</b>: measured T, compared to the model's own prediction "
+             "and to T<sub>sp</sub>.", "The measurement corrects the model every sample: scene 5."),
+        ], "MPC in the loop: the controller block is a model plus a calculation.", h=4.0)
+
+    # ------------------------------------------------------------ M3 step test
+    def m3(self):
+        self.mode = "mpc"
+        self.section("H", "The model is a step test",
+                     notes="Cecil Table 8.3: a step of -20 lb/min of coolant, temperature recorded every 15 min.")
+        S = MPC
+        self.new_slide(notes="Picture: the reactor is at steady state at 150 F. Cut the coolant by 20 lb/min "
+                             "and record T every 15 minutes. This is the entire process model.", strip=S)
+        sk = self.sketch([(lambda x: 0.95 * (1 - np.exp(-x / 0.3)), BLUE, "T rises, then levels off")],
+                         ylab="ΔT", ymax=1.2, w=6.8, h=2.8, ref=[(0, "baseline")], center=(-0.7, self.top() - 1.7))
+        txt = VGroup(self.note("Coolant down by <b>20 lb/min</b> at t = 0.", size=22),
+                     self.note("Record T every <b>15 min</b>.", size=22),
+                     self.note("Result: a table of 14 temperature rises\nc(0) … c(13). Nothing else is assumed.",
+                               size=22)).arrange(DOWN, aligned_edge=LEFT, buff=0.3)
+        txt.move_to([3.4, self.top() - 1.7, 0])
+        self.fit(txt, 3.3)
+        self.play(FadeIn(sk), run_time=0.5)
+        self.play(*[Create(l) for l in sk.lines], run_time=1.2)
+        self.play(FadeIn(txt), run_time=0.7)
+
+        self.board("3: from step test to s(k)", "Cecil Sec. 8.3, Table 8.3 (p. 401)", [
+            "Step test: input steps by Δu = −20 lb/min at k = 0; record c(k) = T(k) − 150 every 15 min.",
+            "Normalize: s(k) = c(k) / Δu = c(k) / (−20). Units: °F per (lb/min), per unit step.",
+            "So s(k) is the response to a UNIT step. Write the first few: s(1) = −0.05, s(2) = −0.095, s(3) = −0.125.",
+            "Final value s(13) = 4.5 / (−20) = −0.225: the process gain. Keep N = 13 coefficients.",
+            "Sign: cut the coolant, T rises, so s(k) is negative.",
+        ], notes="Do the normalization on the board and keep the table visible: c(k) from Table 8.3.")
+
+        def plot_step(ns):
+            return self.response_plot([("c(k) (°F rise)", ns["tk"], ns["c"])], w=7.0, h=2.2,
+                                      xr=(0, 195, 45), yr=(0, 5, 1), ylabel="ΔT", ynd=0, unlabeled=True)
+
+        self.chunk('''
+            c = np.array([0, 1.0, 1.9, 2.5, 3.0, 3.4, 3.7, 3.9,
+                          4.1, 4.2, 4.3, 4.4, 4.4, 4.5])   # Table 8.3, °F
+            s15 = c / -20                         # unit-step coefficients
+            tk = 15*np.arange(14)                 # minutes
+        ''', plot=plot_step, strip=S, code_size=19,
+                   predict="The step was −20 lb/min and T went UP. Is s(k) positive or negative?",
+                   answer_notes="Negative: s(13) = −0.225 °F per lb/min. Cut the coolant, T rises, "
+                                "so the gain is negative.",
+                   notes="Predict first. The sign matters: it appears in every later matrix.")
+        self.worksheet("Q7", "Read the step-test plot: how long until T is within 10% of its final rise, and what "
+                             "is the gain s(13)?", 4,
+                       notes="Plot reading only: the plot is the one just shown.")
+
+    # ------------------------------------------------------------ M4 superposition
+    def m4(self):
+        self.mode = "mpc"
+        self.section("I", "Predicting any move sequence",
+                     notes="Superposition: a move at k=0 and a move at k=2 simply add. This is the engine.")
+        S = MPC
+        self.new_slide(notes="A pulse is a step up followed by a step down. A linear process answers each "
+                             "step with a shifted copy of s(k), and the answers add.", strip=S)
+        sk = self.sketch([(lambda x: np.where(x < 0.5, 0.9 * (1 - np.exp(-x / 0.25)), 0.9 * (1 - np.exp(-x / 0.25))
+                                              - 0.9 * (1 - np.exp(-(x - 0.5) / 0.25))), GREEN, "pulse response"),
+                          (lambda x: 0.9 * (1 - np.exp(-x / 0.25)), BLUE, "step up at k = 0"),
+                          (lambda x: np.where(x < 0.5, 0, -0.9 * (1 - np.exp(-(x - 0.5) / 0.25))), RED,
+                           "step down at k = 2")],
+                         ylab="ΔT", ymax=1.2, w=6.8, h=2.8, ref=[(0, "baseline")], center=(-0.6, self.top() - 1.7))
+        lg = self.legend([("pulse = sum", GREEN), ("step up at k = 0", BLUE), ("step down at k = 2", RED)])
+        lg.move_to([3.4, self.top() - 1.2, 0])
+        self.play(FadeIn(sk[0]), run_time=0.4)
+        self.play(*[Create(l) for l in sk.lines], FadeIn(lg), run_time=1.6)
+
+        self.board("4: superposition of moves", "Cecil Sec. 8.3 (flow pulse example)", [
+            "Pulse: +40 lb/min for 30 min = a +40 step at k = 0 plus a −40 step at k = 2.",
+            "Response at sample k: C(k) = 150 + 40·s(k) + (−40)·s(k − 2).  Delayed step: shift the index.",
+            "At k = 3: C(3) = 150 + 40·s(3) − 40·s(1) = 150 + 40(−0.125) − 40(−0.05).",
+            "= 150 − 5.0 + 2.0 = 147.0 °F.  Check: the +40 step alone gives 145, the −40 step gives back +2.",
+            "General: C(k) = Σ s(k − j + 1) Δu(j): a convolution of the moves with the step coefficients.",
+        ], notes="Do the C(3) arithmetic on the board. The answer matches the plot to be shown.")
+
+        def plot_super(ns):
+            return self.response_plot([("+40 step", ns["tk2"], ns["a"]), ("−40 step (k = 2)", ns["tk2"], ns["b"]),
+                                       ("pulse = sum", ns["tk2"], ns["C"])], w=7.0, h=2.2, xr=(0, 135, 45),
+                                      yr=(140, 160, 5), ylabel="T", ref=150)
+
+        self.chunk('''
+            k = np.arange(10)
+            a = 150 + 40*s_at(s15, k)             # +40 step at k = 0
+            b = 150 - 40*s_at(s15, k - 2)         # −40 step at k = 2
+            C = 150 + 40*s_at(s15, k) - 40*s_at(s15, k - 2)
+            tk2 = 15*k                            # C[3] is the board answer
+        ''', plot=plot_super, strip=S, code_size=19,
+                   notes="C(3) = 147.0. Superposition is just adding the shifted copies.")
+        self.worksheet("Q8", "Read C(3) from the superposition plot. Then say why the pulse response ends back at "
+                             "150.", 4, notes="Plot reading. The pulse returns to 150 because the two steps cancel.")
+
+    # ------------------------------------------------------------ M5 model error
+    def m5(self):
+        self.mode = "mpc"
+        self.section("J", "Fixing the model with measurements",
+                     notes="Prediction is only as good as the model. The measurement is used once per sample, "
+                           "to correct the whole prediction.")
+        S = MPC
+        self.new_slide(notes="At each sample the model says one temperature, the thermocouple says another. "
+                             "The difference is the model error. The simplest fix: assume it stays "
+                             "constant and add it to every future prediction.", strip=S)
+        sk = self.sketch([(lambda x: 0.3 + 0.5 * (1 - np.exp(-x / 0.3)), BLUE, "model"),
+                          (lambda x: np.where(x < 0.35, 0.3 + 0.5 * (1 - np.exp(-x / 0.3)) + 0.12 * x / 0.35,
+                                              0.3 + 0.5 * (1 - np.exp(-x / 0.3)) + 0.12), RED, "plant"),
+                          (lambda x: 0.3 + 0.5 * (1 - np.exp(-x / 0.3)) + 0.12, GREEN,
+                           "model + error")],
+                         ylab="T", ymax=1.2, w=6.8, h=2.8, ref=None, center=(-0.6, self.top() - 1.7))
+        lg = self.legend([("model alone", BLUE), ("plant (measured)", RED), ("model + error: used for planning", GREEN)])
+        lg.move_to([3.5, self.top() - 3.3, 0])
+        self.fit(lg, 3.0)
+        self.play(FadeIn(sk[0]), run_time=0.4)
+        self.play(*[Create(l) for l in sk.lines], FadeIn(lg), run_time=1.6)
+        self.board("5: model error and the free response", "Cecil Sec. 8.3, Table 8.6",
+                   [
+                       "Free response: the model's prediction if no new move is made, from moves already made.",
+                       "Model error: E = (measured T) − (model prediction now).  Convention: add it, do not subtract it.",
+                       "Corrected prediction: Ĉ(k + j) = free response(k + j) + E for every future j = 1 … R.",
+                       "Target error vector: e = T_sp − Ĉ.  This is what the planned moves must remove.",
+                       "If the model were perfect, E = 0 and the loop would never need feedback.",
+                   ],
+                   notes="Pick one sign convention and keep it. The book's text and its Table 8.6 differ here; "
+                         "the worksheet states the convention used: measured minus model, added.")
+
+    # ------------------------------------------------------------ M6 dynamic matrix
+    def m6(self):
+        self.mode = "mpc"
+        self.section("K", "Choosing the moves",
+                     notes="Dynamic matrix, least squares, and the QDMC variant with fewer moves than predictions.")
+        S = MPC
+        self.new_slide(notes="With R predictions and L moves the model is a matrix equation. "
+                             "A is R by L, built from s(k).", strip=S)
+        eq = tex(r"\hat{C}-\text{free}\;=\;A\,\Delta u,\qquad A_{ij}=s(i-j+1)", size=0.9)
+        eq.move_to([0, self.top() - 0.8, 0])
+        self.fit(eq, BODY_W - 0.4)
+        pts = VGroup(self.note("<b>Rows</b> i = 1 … R: the sample being predicted.", size=24),
+                     self.note("<b>Columns</b> j = 1 … L: the move being made.", size=24),
+                     self.note("Entry: how much of move j still shows at sample i.", size=24)).arrange(
+            DOWN, aligned_edge=LEFT, buff=0.3)
+        pts.next_to(eq, DOWN, buff=0.7).set_x(0)
+        self.fit(pts, BODY_W)
+        self.play(Write(eq), run_time=1.0)
+        self.play(LaggedStart(*[FadeIn(p, shift=RIGHT * 0.2) for p in pts], lag_ratio=0.5), run_time=1.5)
+
+        self.board("6: dynamic matrix and least squares", "Cecil Sec. 8.3, QDMC pp. 420-422", [
+            "R = 4, L = 2: A = [[s1, 0], [s2, s1], [s3, s2], [s4, s3]] = [[−.05, 0], [−.095, −.05], [−.125, −.095], [−.15, −.125]].",
+            "Want A·Δu = e (e = target error vector). More equations than unknowns: least squares.",
+            "Δu = (AᵀA)⁻¹ Aᵀ e.  AᵀA = [[0.04965, 0.035375], [0.035375, 0.02715]]  (off-diagonal is +).",
+            "K = (AᵀA)⁻¹Aᵀ.  Row 1 = [−14.05, −8.39, −0.343, 3.617]: apply only Δu₁ = row 1 · e.  Square R = L = 4 (A⁻¹): hits the target at once, huge moves.",
+        ], notes="Compute AᵀA on the board if time allows; otherwise give the numbers and have them check "
+                 "one entry. The off-diagonal is positive.")
+
+        def plot_moves(ns):
+            return self.response_plot([("flow, square DMC", ns["tk"], ns["Fsq"]),
+                                       ("flow, QDMC R4 L2", ns["tk"], ns["Fq"])], w=7.0, h=2.4,
+                                      xr=(0, 195, 45), yr=(0, 120, 40), ylabel="F", ref=108.8)
+
+        self.chunk('''
+            A = dynamic_matrix(s15, 4, 2)         # rows R = 4, columns L = 2
+            Kg = np.linalg.solve(A.T@A, A.T)      # (AᵀA)⁻¹ Aᵀ
+            print(Kg @ np.full(4, 5.0))           # first two moves for e = +5 °F
+        ''', show_text=True, strip=S, code_size=19,
+                   predict="To raise T by 5 °F, does the first move go up or down, and is it bigger "
+                           "or smaller than the 20 lb/min of the step test?",
+                   answer_notes="Down, and 4 to 5 times larger: −95.8 then +75.1 lb/min. "
+                                "The first move overshoots on purpose, the second takes some back.",
+                   notes="Predict, then answer: −95.8 and +75.1.")
+
+    # ------------------------------------------------------------ M7 receding horizon
+    def m7(self):
+        self.mode = "mpc"
+        self.section("L", "The loop, every sample",
+                     notes="Receding horizon: plan L moves, apply one, repeat. Compare square DMC and QDMC.")
+        S = MPC
+
+        def plot_moves(ns):
+            return self.response_plot([("flow, square DMC (R = L = 4)", ns["tk"], ns["Fsq"]),
+                                       ("flow, QDMC (R = 4, L = 2)", ns["tk"], ns["Fq"])], w=6.4, h=2.3,
+                                      xr=(0, 195, 45), yr=(0, 120, 40), ylabel="F", ref=108.8)
+
+        self.chunk('''
+            Ksq = np.linalg.inv(dynamic_matrix(s15, 4, 4))[0]   # square: R = L = 4
+            Kq = move_gain(s15, 4, 2)                            # QDMC: L = 2
+            Tsq, Msq = run_mpc(Ksq, s15, s15, 4)                 # 14 samples, +5 °F
+            Tq, Mq = run_mpc(Kq, s15, s15, 4)
+            Fsq, Fq = 108.8 + Msq, 108.8 + Mq                    # coolant flow, lb/min
+        ''', plot=plot_moves, strip=S, code_size=18,
+                   notes="Square DMC: first move −100, then the flow swings 8.8, 98.8, 77.8, 92.7 … "
+                         "QDMC settles smoothly near 87 lb/min. Both put T on 155 at the next sample, "
+                         "but only QDMC is gentle on the valve.")
+        self.new_slide(notes="Only the first move of the plan is applied, then the whole calculation is "
+                             "repeated with a new measurement. The horizon recedes.", strip=S)
+        steps = ["Measure T now.", "Compute the model error E and correct the free response.",
+                 "Form the error vector e = T_sp − corrected prediction over R samples.",
+                 "Move vector Δu = K · e (least squares, within limits).",
+                 "Apply only the first move Δu₁ to the valve.",
+                 "Wait Δt; go back to step 1."]
+        rows = VGroup(*[VGroup(Text(str(i + 1), font=MONO, font_size=26, color=ACCENT, weight="BOLD"),
+                               self.note(s, size=24)).arrange(RIGHT, buff=0.3, aligned_edge=UP)
+                        for i, s in enumerate(steps)]).arrange(DOWN, aligned_edge=LEFT, buff=0.3)
+        self.fit(rows, BODY_W - 0.6)
+        rows.move_to([0, self.top() - 2.0, 0])
+        self.check_fit(rows, "steps")
+        self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in rows], lag_ratio=0.3), run_time=2.0)
+        self.worksheet("Q9, Q10", "Q9: first move and flow peak of the square-DMC plot. Q10: put the six "
+                                  "receding-horizon steps in order.", 6,
+                       notes="Two questions on what was just shown.")
+
+    # ------------------------------------------------------------ M8 tuning
+    def m8(self):
+        self.mode = "mpc"
+        self.section("M", "Tuning knobs",
+                     notes="Three knobs: sampling time, horizons R and L, and the move-suppression factor k.")
+        S = MPC
+        self.new_slide(notes="Sampling time Δt: shorter is smoother but needs more coefficients N. "
+                             "R sets how far ahead you look; L how many moves you plan. "
+                             "Move suppression k adds a penalty on the size of the moves.", strip=S)
+        rows = VGroup(
+            self.note("<b>Δt</b>  sample time: about one tenth of the settling time or shorter.", size=24),
+            self.note("<b>R</b>  prediction horizon: long enough to see the output settle.", size=24),
+            self.note("<b>L</b>  number of moves: small L means smoother moves.", size=24),
+            self.note("<b>k</b>  move suppression: penalty on Δu. Bigger k, smaller moves, slower.", size=24),
+        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4)
+        rows.move_to([0, self.top() - 1.7, 0])
+        self.fit(rows, BODY_W)
+        self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in rows], lag_ratio=0.4), run_time=1.6)
+        self.board("8: move suppression", "Cecil Sec. 8.3, QDMC pp. 420-422", [
+            "Penalize moves: minimize Σ(error)² + k² Σ(Δu)².",
+            "Result: Δu = (AᵀA + k² I)⁻¹ Aᵀ e.  Same A, one extra term on the diagonal.",
+            "k = 0 is plain least squares. Large k shrinks every move toward zero.",
+            "Model here: 1-minute sampling, first-order + dead time fitted to the step test (K = −0.231, τ = 55.5 min, θ = 1.3 min).",
+        ], notes="One line on the board. Then run the sweep.")
+
+        def plot_k(ns):
+            return self.response_plot(
+                [(f"k = {k}: first move {m}", ns["tg"], ns["F"][k]) for k, m in
+                 zip((0.05, 0.17, 0.5), ns["first"])], w=5.2, h=2.0, xr=(0, 100, 20), yr=(0, 120, 40),
+                ylabel="F", ref=108.8, unlabeled=True)
+
+        self.chunk('''
+            F = {}                      # R = 60, L = 2, 1-min samples
+            for k in (0.05, 0.17, 0.5):
+                Kg = move_gain(s1, 60, 2, k)
+                T, M = run_mpc(Kg, s1, s1, 60, n=100)
+                F[k] = 108.8 + M
+            first = [round(F[k][0] - 108.8, 1) for k in F]
+        ''', plot=plot_k, strip=S, code_size=15,
+                   predict="Increase the move-suppression k. Does the first move get larger or smaller?",
+                   answer_notes="Smaller: −67.8, −26.5, −19.4. k = 0.05 drives the flow almost to zero; "
+                                "k = 0.17 is a good compromise; k = 0.5 is slow but gentle. "
+                                "All end near 87 lb/min.",
+                   notes="Predict k. Then identify which curve is which.")
+        self.worksheet("Q11", "Q11: rank the three flow curves by k.", 3,
+                       notes="Rank by first move: smallest first move is largest k.")
+
+    # ------------------------------------------------------------ M9 constraints + wrap
+    def m9(self):
+        self.mode = "mpc"
+        self.section("N", "Constraints",
+                     notes="The reason industry uses MPC: limits are part of the calculation.")
+        S = MPC
+        self.new_slide(notes="Without a limit, k = 0 asks for a coolant flow of about -1125 lb/min: "
+                             "impossible. QDMC puts the limit inside the least-squares problem: "
+                             "the move is cut so the flow stays at zero or above.", strip=S)
+        self.chunk('''
+            Kg0 = move_gain(s1, 60, 2, 0.0)               # k = 0: no suppression
+            T, Mfree = run_mpc(Kg0, s1, s1, 60, n=100)
+            T, Mlim = run_mpc(Kg0, s1, s1, 60, n=100, lo=-108.8)
+            print(round((108.8 + Mfree).min(), 1))        # no limit
+            print(round((108.8 + Mlim).min(), 1))         # flow ≥ 0
+        ''', show_text=True, strip=S, code_size=19,
+                   notes="Unconstrained minimum flow −1124.8 lb/min: not physical. With the floor at "
+                         "zero it stays at 0. This is where MPC beats PID: limits are in the plan.")
 
     def wrap_up(self):
+        self.mode = "mpc"
+        self.section("W", "Wrap: what each strategy needs")
         self.new_slide(notes="One slide to take away. Each strategy adds one thing: a second measurement or "
                              "a model.")
         h = Text("What each strategy needs", font=SANS, font_size=34, color=INK, weight="SEMIBOLD")
-        rows = [("Cascade", "a second measurement inside the loop", "disturbances that enter the inner loop"),
+        rows = [("Cascade", "a second measurement inside the loop", "disturbances entering the inner loop"),
                 ("Feedforward", "a measured disturbance + its model", "measurable load changes"),
                 ("Ratio", "a flow measurement of the wild stream", "blending, fixed proportions"),
                 ("Smith predictor", "a process model with delay", "dead-time dominated processes"),
-                ("IMC", "a process model", "model-based PI with one tuning knob")]
+                ("IMC", "a process model", "model-based PI, one tuning knob"),
+                ("MPC (QDMC)", "a step-response model of the process", "constraints, many moves planned")]
         grid = VGroup()
         for i, (a, b, c) in enumerate(rows):
             r = VGroup(Text(a, font=SANS, font_size=24, color=ACCENT, weight="BOLD"),
-                       self.note(b, size=20), self.note(c, size=20, color=MUTED))
-            r[0].move_to([-3.9, 0, 0]); r[0].align_to([-4.6, 0, 0], LEFT)
-            r[1].move_to([-0.2, 0, 0]); r[1].align_to([-2.6, 0, 0], LEFT)
-            r[2].move_to([3.0, 0, 0]); r[2].align_to([1.5, 0, 0], LEFT)
-            for m in r:
-                self.fit(m, 3.3 if m is not r[0] else 2.2)
-            grid.add(r.shift(DOWN * i * 0.75))
+                       self.note(b, size=18), self.note(c, size=18, color=MUTED))
+            for m, wmax, x0 in ((r[0], 2.4, -4.6), (r[1], 3.4, -2.0), (r[2], 3.0, 1.8)):
+                self.fit(m, wmax)
+                m.move_to([x0, 0, 0], aligned_edge=LEFT)
+            grid.add(r.shift(DOWN * i * 0.7))
         hh = VGroup(Text("strategy", font=SANS, font_size=18, color=MUTED).move_to([-3.6, 0.65, 0]),
                     Text("adds", font=SANS, font_size=18, color=MUTED).move_to([-1.9, 0.65, 0]),
                     Text("good for", font=SANS, font_size=18, color=MUTED).move_to([2.0, 0.65, 0]))
         VGroup(h, VGroup(hh, grid)).arrange(DOWN, buff=0.4).move_to([0, 0.2, 0])
+        self.check_fit(grid, "wrap grid")
         self.play(FadeIn(h), FadeIn(hh), LaggedStart(*[FadeIn(r) for r in grid], lag_ratio=0.2), run_time=1.6)
 
-        self.worksheet("Q6, then Part B", "Q6: read the response time of the IMC trace. Part B (Q7 to Q10) "
-                                          "is a self-check, not collected.", 9,
-                       notes="Close: Q6 first, then Part B in the last 8 minutes. Mark it from the key.")
+        self.worksheet("Part B", "Q12 to Q17 are a self-check, not collected. Mark them from the key.", 1,
+                       notes="Close the lecture. Part B is practice for the final.")

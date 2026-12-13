@@ -7,8 +7,9 @@ handwritten board notes.
 |---|---|---|
 | Lec 9 Transient response of simple control systems | `l09_explainer.py` | `L09_Transient_Response_explainer.html` |
 | Lec 10 Stability (Routh) and controller tuning | `l10_explainer.py` | `L10_Stability_Tuning_explainer.html` |
-| Lec 11 Advanced control strategies (Ch. 17) | `l11_explainer.py` | `L11_Advanced_Control_explainer.html` |
-| Lec 12 Model predictive control (Cecil Sec. 8.3) | `l12_explainer.py` | `L12_Model_Predictive_Control_explainer.html` |
+| Lec 11 Advanced control strategies (Ch. 17) and model predictive control (Cecil Sec. 8.3), one merged lecture and one deck | `l11_explainer.py` | `L11_Advanced_Control_explainer.html` |
+
+`l12_explainer.py` and its page are the earlier stand-alone MPC deck; they are superseded by the merged Lec 11 deck and are no longer built by `build.py`.
 
 `common.py` holds the shared scene base class (header strip, diagram builder, code chunks, board and worksheet cues).
 
@@ -35,4 +36,4 @@ python explainers/build.py --lec 10        # both themes, about 25 minutes each 
 EXPLAINER_FAST=1 EXPLAINER_ONLY=A,B manim-slides render explainers/l10_explainer.py L10Explainer   # quick preview of some acts
 ```
 
-The worksheets that go with these decks live in `worksheets/ws09/` to `ws12/` (LaTeX, plots from python-control).
+The worksheets that go with these decks live in `worksheets/ws09/` to `ws11/` (ws12 is superseded by the merged WS11 v3) (LaTeX, plots from python-control).
