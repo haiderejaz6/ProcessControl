@@ -79,6 +79,7 @@
 
 \def\WSNUM{9}\def\WSTOPIC{Transient response of simple control systems}
 \newcommand{\fig}[2][\linewidth]{\includegraphics[width=#1]{plots/#2.pdf}}
+\newcommand{\emptybox}{\fbox{\phantom{\checkmark}}}
 \newcommand{\tick}[1]{\ifkey{\color{keyred}\fbox{#1}}\else\fbox{\phantom{#1}}\fi}
 \tikzset{blk/.style={draw,thick,minimum width=1.5cm,minimum height=0.75cm,align=center,font=\small}}
 \begin{document}
@@ -188,10 +189,10 @@ The sensor reading is trace \bl[0.5cm]{b}. Extra lag makes $\zeta$ \bl[1.4cm]{sm
 \begin{center}\renewcommand{\arraystretch}{1.35}
 \begin{tabular}{|p{8.4cm}|c|c|c|}\hline
  & P & PI & Lag added \\\hline
-Leaves an offset after a load step & \tick{\checkmark} & & \\\hline
-Offset is exactly zero after a set-point step & & \tick{\checkmark} & \\\hline
-Closed loop is second order & & \tick{\checkmark} & \tick{\checkmark} \\\hline
-Offset changes (compared with no lag) \klab{\ (none)} & & & \\\hline
+Leaves an offset after a load step & \tick{\checkmark} & \emptybox & \emptybox \\\hline
+Offset is exactly zero after a set-point step & \emptybox & \tick{\checkmark} & \emptybox \\\hline
+Closed loop is second order & \emptybox & \tick{\checkmark} & \tick{\checkmark} \\\hline
+Offset changes (compared with no lag) \klab{\ (none)} & \emptybox & \emptybox & \emptybox \\\hline
 \end{tabular}\end{center}
 
 \textbf{Q10. Exam style.} After a step in the inlet temperature the response rises smoothly with no oscillation and settles at $0.6\ ^\circ$C, not back at zero. Circle one: \mk{1}
