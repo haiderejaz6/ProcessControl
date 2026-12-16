@@ -159,6 +159,8 @@ def lecture_cards():
         else:
             P = L["python"][0]
             parts.append(actions(P["folder"], P["base"]))
+            if P.get("explainer"):
+                parts.append(explainer_button(P))
             parts.append(f'            <p class="card-meta card-note">'
                          f'{companion_note(P)}</p>')
         if L.get("res"):

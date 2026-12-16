@@ -197,7 +197,8 @@ LEC_10 = dict(folder="L10-stability-routh",
               base="PSE-823_Lec-10_Stability-and-Routh",
               deriv="PSE-823_Lec-10_Derivations",
               label="Stability and the Routh test",
-              desc="Pole maps across Kc; Routh array in code; ultimate gain")
+              desc="Pole maps across Kc; Routh array in code; ultimate gain",
+              explainer="explainers/L10_Stability_Tuning_explainer.html")
 LEC_11 = dict(folder="L11-advanced-strategies",
               base="PSE-823_Lec-11_Advanced-Control-Strategies",
               deriv="PSE-823_Lec-11_Derivations",
