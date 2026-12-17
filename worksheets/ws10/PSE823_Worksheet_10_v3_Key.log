@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.17)  17 DEC 2026 11:35
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.17)  17 DEC 2026 11:42
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -6,8 +6,8 @@ entering extended mode
 (./PSE823_Worksheet_10_v3.tex
 (/usr/share/texlive/texmf-dist/tex/latex/extsizes/extarticle.cls
 Document Class: extarticle 1996/10/08 v1.0 Non Standard LaTeX document class
-(/usr/share/texlive/texmf-dist/tex/latex/base/size10.clo
-File: size10.clo 2023/05/17 v1.4n Standard LaTeX file (size option)
+(/usr/share/texlive/texmf-dist/tex/latex/extsizes/size9.clo
+File: size9.clo 1999/11/11 v1.4a NON-Standard LaTeX file (size option)
 )
 (/usr/share/texlive/texmf-dist/tex/latex/base/exscale.sty
 Package: exscale 2018/09/24 v2.1i Standard LaTeX package exscale
@@ -805,22 +805,22 @@ LaTeX Font Info:    ... okay on input line 5.
 * layoutoffset:(h,v)=(0.0pt,0.0pt)
 * modes: 
 * h-part:(L,W,R)=(36.98857pt, 523.53073pt, 36.98857pt)
-* v-part:(T,H,B)=(39.83385pt, 751.15277pt, 54.06023pt)
+* v-part:(T,H,B)=(34.1433pt, 765.37915pt, 45.5244pt)
 * \paperwidth=597.50787pt
 * \paperheight=845.04684pt
 * \textwidth=523.53073pt
-* \textheight=751.15277pt
+* \textheight=765.37915pt
 * \oddsidemargin=-35.28142pt
 * \evensidemargin=-35.28142pt
-* \topmargin=-56.81723pt
+* \topmargin=-62.50778pt
 * \headheight=13.0pt
 * \headsep=11.38109pt
-* \topskip=10.0pt
-* \footskip=25.60747pt
-* \marginparwidth=57.0pt
-* \marginparsep=11.0pt
+* \topskip=9.0pt
+* \footskip=19.91692pt
+* \marginparwidth=65.0pt
+* \marginparsep=10.0pt
 * \columnsep=10.0pt
-* \skip\footins=9.0pt plus 4.0pt minus 2.0pt
+* \skip\footins=8.0pt plus 4.0pt minus 2.0pt
 * \hoffset=0.0pt
 * \voffset=0.0pt
 * \mag=1000
@@ -894,32 +894,32 @@ File: ts1bch.fd 2004/10/18 font definitions for TS1/bch.
 File: plots/q1.pdf Graphic file (type pdf)
 <use plots/q1.pdf>
 Package pdftex.def Info: plots/q1.pdf  used on input line 11.
-(pdftex.def)             Requested size: 511.01157pt x 141.95477pt.
+(pdftex.def)             Requested size: 327.04741pt x 90.85114pt.
 <plots/q4.pdf, id=42, 267.39899pt x 144.54pt>
 File: plots/q4.pdf Graphic file (type pdf)
 <use plots/q4.pdf>
 Package pdftex.def Info: plots/q4.pdf  used on input line 71.
-(pdftex.def)             Requested size: 250.39847pt x 135.35371pt.
- [1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texlive/texmf
--dist/fonts/enc/dvips/base/8r.enc}
-
- <./plots/q1.pdf>]
-<plots/q5.pdf, id=86, 267.39899pt x 108.405pt>
+(pdftex.def)             Requested size: 160.25502pt x 86.6254pt.
+<plots/q5.pdf, id=43, 267.39899pt x 108.405pt>
 File: plots/q5.pdf Graphic file (type pdf)
 <use plots/q5.pdf>
 Package pdftex.def Info: plots/q5.pdf  used on input line 86.
-(pdftex.def)             Requested size: 250.39847pt x 101.51529pt.
-<plots/q6.pdf, id=87, 281.85298pt x 112.0185pt>
+(pdftex.def)             Requested size: 160.25502pt x 64.96906pt.
+ [1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texlive/texmf
+-dist/fonts/enc/dvips/base/8r.enc}
+
+ <./plots/q1.pdf> <./plots/q4.pdf>]
+<plots/q6.pdf, id=112, 281.85298pt x 112.0185pt>
 File: plots/q6.pdf Graphic file (type pdf)
 <use plots/q6.pdf>
 Package pdftex.def Info: plots/q6.pdf  used on input line 101.
-(pdftex.def)             Requested size: 250.39847pt x 99.52007pt.
-<plots/q9.pdf, id=88, 267.39899pt x 101.17801pt>
+(pdftex.def)             Requested size: 160.25502pt x 63.69223pt.
+<plots/q9.pdf, id=113, 267.39899pt x 101.17801pt>
 File: plots/q9.pdf Graphic file (type pdf)
 <use plots/q9.pdf>
 Package pdftex.def Info: plots/q9.pdf  used on input line 127.
-(pdftex.def)             Requested size: 244.9783pt x 92.69583pt.
- [2 <./plots/q4.pdf> <./plots/q5.pdf> <./plots/q6.pdf>] [3 <./plots/q9.pdf>]
+(pdftex.def)             Requested size: 156.78612pt x 59.32552pt.
+ [2 <./plots/q5.pdf> <./plots/q6.pdf> <./plots/q9.pdf>]
 
 enddocument/afterlastpage: lastpage setting LastPage.
 (./PSE823_Worksheet_10_v3_Key.aux)
@@ -929,29 +929,27 @@ L3 programming layer <2024-01-22>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 24822 strings out of 476106
- 522596 string characters out of 5793932
- 1955975 words of memory out of 5000000
- 46269 multiletter control sequences out of 15000+600000
- 609575 words of font info for 155 fonts, out of 8000000 for 9000
+ 24790 strings out of 476106
+ 522175 string characters out of 5793932
+ 1959975 words of memory out of 5000000
+ 46242 multiletter control sequences out of 15000+600000
+ 611330 words of font info for 146 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
  111i,14n,113p,1038b,1048s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/bitstrea/charter/bchb8a.pfb></usr/
 share/texlive/texmf-dist/fonts/type1/bitstrea/charter/bchr8a.pfb></usr/share/te
 xlive/texmf-dist/fonts/type1/bitstrea/charter/bchri8a.pfb></usr/share/texlive/t
-exmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texlive/texmf-di
-st/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/font
-s/type1/public/amsfonts/cm/cmmi9.pfb></usr/share/texlive/texmf-dist/fonts/type1
-/public/amsfonts/cm/cmr6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
-amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts
-/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9
-.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></
-usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/sha
-re/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb>
-Output written on PSE823_Worksheet_10_v3_Key.pdf (3 pages, 200684 bytes).
+exmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/share/texlive/texmf-di
+st/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texlive/texmf-dist/font
+s/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1
+/public/amsfonts/cm/cmr5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
+amsfonts/cm/cmr6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts
+/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy
+6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb>
+Output written on PSE823_Worksheet_10_v3_Key.pdf (2 pages, 182605 bytes).
 PDF statistics:
- 250 PDF objects out of 1000 (max. 8388607)
- 92 compressed objects within 1 object stream
+ 237 PDF objects out of 1000 (max. 8388607)
+ 84 compressed objects within 1 object stream
  0 named destinations out of 1000 (max. 500000)
- 54454 words of extra memory for PDF output out of 61914 (max. 10000000)
+ 59574 words of extra memory for PDF output out of 61914 (max. 10000000)
 

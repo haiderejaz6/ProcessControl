@@ -1,10 +1,10 @@
 import re,sys
-def conv(src,dst,blurb,marks,jobbase):
+def conv(src,dst,blurb,marks,jobbase,sc=64):
     s=open(src).read()
     head,body=s.split(r'\begin{document}',1)
     body=body.rsplit(r'\end{document}',1)[0]
     wsnum=re.search(r'\\def\\WSNUM\{.*?\}\\def\\WSTOPIC\{.*?\}',head).group(0)
-    fig=re.search(r'\\newcommand\{\\fig\}.*',head).group(0)
+    fig=r'\newcommand{\fig}[2][\linewidth]{\par\vspace{-2pt}\centerline{\includegraphics[width=\dimexpr#1*%d/100\relax]{plots/#2.pdf}}\vspace{-2pt}}'%sc
     # wsheader call (balanced braces)
     i=body.index(r'\wsheader{'); j=i+len(r'\wsheader')
     args=[]
@@ -48,7 +48,7 @@ def conv(src,dst,blurb,marks,jobbase):
             else:
                 out.append('\\begin{qbox}\n'+t+'\n\\end{qbox}')
     doc='\n'.join(out)
-    pre=r'''\documentclass[10pt,a4paper]{extarticle}
+    pre=r'''\documentclass[9pt,a4paper]{extarticle}
 %s
 \input{wsstyle}
 %s
@@ -60,4 +60,4 @@ def conv(src,dst,blurb,marks,jobbase):
 conv('ws10/PSE823_Worksheet_10_v2.tex','ws10/PSE823_Worksheet_10_v3.tex',
  r'\textbf{Part B} is a four-mark self-check: do it in the last 8 minutes, then mark yourself against the key.',10,'')
 conv('ws11/PSE823_Worksheet_11_v3.tex','ws11/PSE823_Worksheet_11_v4.tex',
- r'\textbf{Part B} is a self-check: do it at home or in any spare minutes (about 10 minutes), then mark yourself against the key.',6,'')
+ r'\textbf{Part B} is a self-check: do it at home or in any spare minutes (about 10 minutes), then mark yourself against the key.',6,'',50)

@@ -1,6 +1,6 @@
 % Shared Quiz-3 style for PSE-823 class worksheets (charter, dotted question frames,
 % banner rows, marks boxes, ruled answer lines). Included by each worksheet with \input.
-\usepackage[a4paper, top=14mm, bottom=19mm, left=13mm, right=13mm, headheight=13pt, headsep=4mm, footskip=9mm]{geometry}
+\usepackage[a4paper, top=12mm, bottom=16mm, left=13mm, right=13mm, headheight=13pt, headsep=4mm, footskip=7mm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{charter}
 \usepackage{courier}
@@ -36,9 +36,9 @@
 \newlength{\qframelw}\setlength{\qframelw}{0.55pt}
 \tikzset{qframe/.style={draw=black!80, line width=\qframelw, dash pattern=on 0pt off 1.5pt, line cap=round}}
 \tcbset{qbx/.style={enhanced, breakable, colback=white, colframe=white, boxrule=0pt, arc=0pt,
-  left=2.2mm, right=2.2mm, top=1.6mm, bottom=1.6mm, boxsep=0pt, before skip=3pt, after skip=3pt,
+  left=2.2mm, right=2.2mm, top=1.2mm, bottom=1.2mm, boxsep=0pt, before skip=2pt, after skip=2pt,
   borderline={\qframelw}{0pt}{black!80, dash pattern=on 0pt off 1.5pt, line cap=round},
-  fontupper=\small}}
+  fontupper=\footnotesize}}
 \newtcolorbox{qbox}{qbx}
 \newtcolorbox{qcell}{qbx, breakable=false, before skip=0pt, after skip=0pt, box align=top}
 \newenvironment{qpair}{\par\vspace{3pt}\noindent\begin{tcbraster}[raster columns=2, raster column skip=3mm,
@@ -87,7 +87,7 @@
   {\Large\bfseries PSE-823 Advanced Process Dynamics and Control}\\[1pt]{\large Class Worksheet \WSNUM\ \textbullet\ Fall 2026\ifkey\ \textbullet\ Answer Key\fi}
 \end{center}
 \vspace{-2pt}
-{\renewcommand{\arraystretch}{1.3}
+{\renewcommand{\arraystretch}{1.15}
 \begin{tabularx}{\linewidth}{|l X|l p{32mm}|}
   \hline
   \textbf{Full Name:} & & \textbf{Reg \#:} & \\ \hline
@@ -95,7 +95,7 @@
 \end{tabularx}}
 \par\vspace{3pt}
 \noindent\begin{tikzpicture}
-\node[qframe, inner sep=2.4mm, text width=\dimexpr\linewidth-4.8mm-\qframelw\relax, font=\footnotesize] {%
+\node[qframe, inner sep=1.8mm, text width=\dimexpr\linewidth-3.6mm-\qframelw\relax, font=\scriptsize] {%
 \textbf{Instructions}\ (lecture time: #1; self-check marks: #4, \textbf{not collected})
 \begin{multicols}{2}
 \begin{itemize}[leftmargin=1.1em, nosep, topsep=1pt]

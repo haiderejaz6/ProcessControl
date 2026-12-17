@@ -1,7 +1,7 @@
-\documentclass[10pt,a4paper]{extarticle}
+\documentclass[9pt,a4paper]{extarticle}
 \def\WSNUM{11}\def\WSTOPIC{Advanced control and MPC}
 \input{wsstyle}
-\newcommand{\fig}[2][\linewidth]{\includegraphics[width=#1]{plots/#2.pdf}}
+\newcommand{\fig}[2][\linewidth]{\par\vspace{-2pt}\centerline{\includegraphics[width=\dimexpr#1*50/100\relax]{plots/#2.pdf}}\vspace{-2pt}}
 \begin{document}
 \wsheader{about 100 min}{\textbf{Part B} is a self-check: do it at home or in any spare minutes (about 10 minutes), then mark yourself against the key.}{Source: Coughanowr \& LeBlanc, Ch.~17 (Q1 to Q6); C.\,L.\ Smith, \textit{Advanced Process Control}, Sec.~8.3, reactor example, Table 8.3 (Q7 to Q11); Lec 11 concept explainer. For Q7 to Q11: coolant flow $F$ in lb/min, temperature $T$ in $^\circ$F, sampling every 15 min, nominal $F=108.8$, $T=150$, step coefficients $s(k)=c(k)/(-20)$, $N=13$. Dotted lines on plots are targets. Model error convention: measured minus model, added to the prediction.}{6}
 \partbar{PART A: Follow along}{11 questions, one mark each | Q1 to Q6 Part A of the lecture, Q7 to Q11 Part B}{11}
