@@ -1,0 +1,112 @@
+% Shared Quiz-3 style for PSE-823 class worksheets (charter, dotted question frames,
+% banner rows, marks boxes, ruled answer lines). Included by each worksheet with \input.
+\usepackage[a4paper, top=14mm, bottom=19mm, left=13mm, right=13mm, headheight=13pt, headsep=4mm, footskip=9mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{charter}
+\usepackage{courier}
+\usepackage{amsmath, amssymb, microtype}
+\usepackage{array, tabularx, multicol}
+\usepackage{fancyhdr, lastpage}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[most]{tcolorbox}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{graphicx}
+
+\newif\ifkey
+\ifdefined\showkey \keytrue \else \keyfalse \fi
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=*}
+\renewcommand{\arraystretch}{1.25}
+
+% header / footer (as Quiz 3)
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small (PSE-823) Advanced Process Dynamics and Control}
+\rhead{\small Class Worksheet \WSNUM\ (Fall 2026)\ifkey\ --- \textbf{ANSWER KEY}\fi}
+\lfoot{\small Instructor: Dr.\ Haider Ejaz \makebox[3.6cm]{\dotfill}}
+\cfoot{\small \thepage/\pageref{LastPage}}
+\rfoot{\small Topics: Lec \WSNUM, \WSTOPIC}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% dotted frame
+\newlength{\qframelw}\setlength{\qframelw}{0.55pt}
+\tikzset{qframe/.style={draw=black!80, line width=\qframelw, dash pattern=on 0pt off 1.5pt, line cap=round}}
+\tcbset{qbx/.style={enhanced, breakable, colback=white, colframe=white, boxrule=0pt, arc=0pt,
+  left=2.2mm, right=2.2mm, top=1.6mm, bottom=1.6mm, boxsep=0pt, before skip=3pt, after skip=3pt,
+  borderline={\qframelw}{0pt}{black!80, dash pattern=on 0pt off 1.5pt, line cap=round},
+  fontupper=\small}}
+\newtcolorbox{qbox}{qbx}
+\newtcolorbox{qcell}{qbx, breakable=false, before skip=0pt, after skip=0pt, box align=top}
+\newenvironment{qpair}{\par\vspace{3pt}\noindent\begin{tcbraster}[raster columns=2, raster column skip=3mm,
+  raster equal height=rows, raster before skip=0pt, raster after skip=0pt, raster force size=false]}
+ {\end{tcbraster}\par\vspace{3pt}}
+
+% marks box: self-mark square next to the question (as the examiner box in the quiz)
+\newcommand{\gb}[1]{\fbox{\rule{0pt}{4.2mm}\hspace{7mm}}\,{\footnotesize/#1}}
+\newcommand{\mk}[1]{\hfill\raisebox{-1.2mm}{\gb{#1}}}
+
+% answers: bold in the key, blank in the student paper
+\newcommand{\ans}[1]{\ifkey\textbf{#1}\fi}
+\newlength{\blw}
+\newcommand{\bl}[2][2.4cm]{\ifkey\settowidth{\blw}{#2}\ifdim\blw>#1\underline{\textbf{#2}}\else\underline{\makebox[#1][c]{\textbf{#2}}}\fi\else\underline{\hspace{#1}}\fi}
+\newcommand{\klab}[1]{\ifkey\textbf{#1}\fi}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\tick}[1]{\ifkey\fbox{\textbf{#1}}\else\fbox{\phantom{#1}}\fi}
+
+% ruled answer lines (pitch 6.5 mm); the key prints the answer in the same space
+\newlength{\ap}\setlength{\ap}{6.5mm}
+\newlength{\abh}
+\newcommand{\abox}[2]{\par\vspace{1pt}\setlength{\abh}{#1}\ifdim\abh<\ap\setlength{\abh}{\ap}\fi
+  \ifkey\noindent\begin{minipage}[t]{\linewidth}\rule{0pt}{\abh}\footnotesize\textbf{#2}\end{minipage}
+  \else\vbox to\abh{\xleaders\vbox to\ap{\vfil\hbox to\linewidth{\color{black!45}\leaders\hrule height .3pt\hfill}}\vfil}\fi\par}
+
+% code listing (B/W as in the quiz)
+\lstdefinestyle{exam}{basicstyle=\ttfamily\footnotesize, keywordstyle=\bfseries, numbers=left,
+  numberstyle=\scriptsize\ttfamily, numbersep=5pt, frame=leftline, framerule=0.8pt, framesep=4pt,
+  rulecolor=\color{black!40}, xleftmargin=14pt, aboveskip=2pt, belowskip=2pt, columns=fullflexible,
+  keepspaces=true, upquote=true, showstringspaces=false}
+\lstset{style=exam}
+
+% block diagram styles
+\tikzset{blk/.style={draw,thick,minimum width=1.7cm,minimum height=0.8cm,align=center,font=\small},
+ sumj/.style={draw,thick,circle,minimum size=0.45cm,inner sep=0pt},
+ sig/.style={-{Stealth[length=2mm]},thick}}
+
+% banner for a part (as \startsection in the quiz); #1 title, #2 tag, #3 part total
+\newcommand{\partbar}[3]{\par\vspace{5pt}\noindent\rule{\linewidth}{1pt}\par\vspace{2pt}\noindent
+  {\large\bfseries #1}\hfill{\small\textbf{Part total}\ \fbox{\rule{0pt}{4.6mm}\hspace{12mm}}\,/#3}\par\vspace{1pt}{\footnotesize\itshape #2}\par\vspace{1pt}}
+
+% title block + instructions frame (as Quiz 3); args: lecture time, how-to text for Part B, source note, self-check marks
+\newcommand{\wsheader}[4]{%
+\begin{center}
+  {\bfseries SCHOOL OF CHEMICAL \& MATERIALS ENGINEERING\\ NATIONAL UNIVERSITY OF SCIENCES \& TECHNOLOGY, ISLAMABAD}\\[1pt]
+  {\Large\bfseries PSE-823 Advanced Process Dynamics and Control}\\[1pt]{\large Class Worksheet \WSNUM\ \textbullet\ Fall 2026\ifkey\ \textbullet\ Answer Key\fi}
+\end{center}
+\vspace{-2pt}
+{\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{|l X|l p{32mm}|}
+  \hline
+  \textbf{Full Name:} & & \textbf{Reg \#:} & \\ \hline
+  \textbf{Program / Class:} & & \textbf{Date:} & \\ \hline
+\end{tabularx}}
+\par\vspace{3pt}
+\noindent\begin{tikzpicture}
+\node[qframe, inner sep=2.4mm, text width=\dimexpr\linewidth-4.8mm-\qframelw\relax, font=\footnotesize] {%
+\textbf{Instructions}\ (lecture time: #1; self-check marks: #4, \textbf{not collected})
+\begin{multicols}{2}
+\begin{itemize}[leftmargin=1.1em, nosep, topsep=1pt]
+ \item Keep this sheet open during the lecture. In \textbf{Part A} answer each question when the slide says ``Go to worksheet'', in pen, with the screen in front of you.
+ \item #2
+ \item Every question uses a plot or a diagram: read it, circle it, tick it. Each question sits in its own dotted box; write on the ruled lines.
+ \columnbreak
+ \item The small box beside each question is for your own mark; mark yourself against the key. Nothing is collected.
+ \item #3
+\end{itemize}
+\end{multicols}};
+\end{tikzpicture}
+\par\vspace{2pt}
+}

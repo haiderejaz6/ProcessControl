@@ -1,0 +1,138 @@
+\documentclass[10pt,a4paper]{extarticle}
+\def\WSNUM{11}\def\WSTOPIC{Advanced control and MPC}
+\input{wsstyle}
+\newcommand{\fig}[2][\linewidth]{\includegraphics[width=#1]{plots/#2.pdf}}
+\begin{document}
+\wsheader{about 100 min}{\textbf{Part B} is a self-check: do it at home or in any spare minutes (about 10 minutes), then mark yourself against the key.}{Source: Coughanowr \& LeBlanc, Ch.~17 (Q1 to Q6); C.\,L.\ Smith, \textit{Advanced Process Control}, Sec.~8.3, reactor example, Table 8.3 (Q7 to Q11); Lec 11 concept explainer. For Q7 to Q11: coolant flow $F$ in lb/min, temperature $T$ in $^\circ$F, sampling every 15 min, nominal $F=108.8$, $T=150$, step coefficients $s(k)=c(k)/(-20)$, $N=13$. Dotted lines on plots are targets. Model error convention: measured minus model, added to the prediction.}{6}
+\partbar{PART A: Follow along}{11 questions, one mark each | Q1 to Q6 Part A of the lecture, Q7 to Q11 Part B}{11}
+\begin{qpair}
+\begin{qcell}
+\textbf{Q1. Cascade or not?} Load step of 4 on the kettle (Sec.~17.1). Traces: no control, one PI loop, cascade. \mk{1}
+
+\fig{q1}
+
+No control: \bl[0.5cm]{B}, single PI: \bl[0.5cm]{C}, cascade: \bl[0.5cm]{A}. Peak of single PI $\approx$ \bl[0.9cm]{1.8}, of cascade $\approx$ \bl[0.9cm]{0.4}: about \bl[0.8cm]{4} times smaller.
+\end{qcell}
+\begin{qcell}
+\textbf{Q2. Slave gain.} Curves A to D are $K_{c2}=1,3,10,30$ in some order. \mk{1}
+
+\fig{q2}
+
+$K_{c2}=1$ is curve \bl[0.5cm]{C}; $K_{c2}=30$ is curve \bl[0.5cm]{B}. Larger $K_{c2}$ gives a \bl[1.6cm]{smaller} peak because \abox{0.6cm}{the fast inner loop removes the load before it reaches the kettle.}
+\end{qcell}
+\end{qpair}
+\begin{qpair}
+\begin{qcell}
+\textbf{Q3. Feedforward.} Same load $C_i$ (step of 10). Traces: feedback only, $G_f=-G_1$, $G_f=-1$. \mk{1}
+
+\fig{q3}
+
+Feedback only: \bl[0.5cm]{B}. Ideal $G_f=-G_1$: \bl[0.5cm]{C}. $G_f=-1$: \bl[0.5cm]{A}. Right steady-state gain but the wrong \bl[1.6cm]{dynamics} gives a dip of about \bl[0.9cm]{$-2.7$}, worse than feedback alone.
+\end{qcell}
+\begin{qcell}
+\textbf{Q4. Ratio control.} Desired $Q_B/Q_A=2$ (dotted), $Q_A$ steps by 1. One trace is P only, the other PI. \mk{1}
+
+\fig{q4}
+
+P only: curve \bl[0.5cm]{B}, final ratio \bl[1cm]{0.67}. PI: curve \bl[0.5cm]{A}, final ratio \bl[1cm]{2}. The extra mode that removes the offset is \bl[2cm]{integral}.
+\end{qcell}
+\end{qpair}
+\begin{qpair}
+\begin{qcell}
+\textbf{Q5. Smith predictor.} Lag plus delay 3, same PI. Traces: ordinary loop, Smith with model delay 3, Smith with model delay 3.6. \mk{1}
+
+\fig{q5}
+
+Ordinary loop: \bl[0.5cm]{B}. Smith, exact: \bl[0.5cm]{A}. Smith, wrong delay: \bl[0.5cm]{C}. The Smith traces are first order delayed by \bl[0.8cm]{3}; a 20\% delay error still gives a \bl[1.6cm]{clean} response.
+\end{qcell}
+\begin{qcell}
+\textbf{Q6. IMC.} $G_p=2/(3s+1)$. Curves are $\lambda=0.5,1,2$ in some order. \mk{1}
+
+\fig{q6}
+
+$\lambda=0.5$: curve \bl[0.5cm]{B}; $\lambda=2$: curve \bl[0.5cm]{A}. The time to reach 63\% of the final value is about \bl[1cm]{$\lambda$}: the closed loop is a first-order lag with time constant \bl[0.8cm]{$\lambda$}.
+\end{qcell}
+\end{qpair}
+\begin{qpair}
+\begin{qcell}
+\textbf{Q7. Step test.} The coolant was cut by 20 lb/min at $t=0$; the plot is the temperature rise. \mk{1}
+
+\fig{q7}
+
+Final rise $c(13)=$ \bl[0.9cm]{4.5} F, so $s(13)=$ \bl[1.3cm]{$-0.225$} F per lb/min. It first reaches 90\% of its final rise at about $t=$ \bl[1cm]{120} min. Gain negative because \abox{0.5cm}{less coolant means a hotter reactor.}
+\end{qcell}
+\begin{qcell}
+\textbf{Q8. Superposition.} Flow pulse: $+40$ lb/min for 30 min. Plot: the two steps and their sum. \mk{1}
+
+\fig{q8}
+
+$C(3)=150+40\,s(3)-40\,s(1)=$ \bl[1cm]{147.0}. Read the plot at $t=45$ min: \bl[1cm]{147}. The pulse ends at \bl[1cm]{150} because \abox{0.5cm}{the two steps cancel in the end.}
+\end{qcell}
+\end{qpair}
+\begin{qpair}
+\begin{qcell}
+\textbf{Q9. Square DMC ($R=L=4$).} Set point $+5$ F. Plot is the coolant flow. \mk{1}
+
+\fig{q9}
+
+First move: from 108.8 to about \bl[0.8cm]{9}, a move of \bl[1cm]{$-100$} lb/min, \bl[1cm]{5} times the 20 lb/min of the step test. Next peak flow \bl[0.8cm]{99}. Final flow \bl[0.8cm]{87}. Why is this bad for the valve? \abox{0.4cm}{Big swings every sample.}
+\end{qcell}
+\begin{qcell}
+\textbf{Q10. Order the loop.} Number the six receding-horizon steps 1 to 6. \mk{1}
+
+\begin{tabular}{@{}l@{ }p{0.82\linewidth}@{}}
+\bl[0.5cm]{5} & Apply only the first move to the valve.\\
+\bl[0.5cm]{1} & Measure the temperature.\\
+\bl[0.5cm]{4} & Compute the moves $\Delta u=K\,e$.\\
+\bl[0.5cm]{6} & Wait one sample and repeat.\\
+\bl[0.5cm]{2} & Compute the model error $E$ and correct the prediction.\\
+\bl[0.5cm]{3} & Form the error vector over $R$ samples.\\
+\end{tabular}
+\end{qcell}
+\end{qpair}
+\begin{qbox}
+\begin{minipage}[t]{0.49\linewidth}
+\textbf{Q11. Move suppression $k$.} Curves A, B, C are $k=0.05,\ 0.17,\ 0.5$ in some order ($R=60$, $L=2$, 1-min samples). \mk{1}
+
+\fig{q11}
+
+Largest $k$: \bl[0.5cm]{A}; smallest $k$: \bl[0.5cm]{B}. First moves: A \bl[1cm]{$-19$}, B \bl[1cm]{$-68$}, C \bl[1cm]{$-27$}. All end near \bl[0.8cm]{87} lb/min.
+\end{minipage}
+\end{qbox}
+\partbar{PART B: Check yourself}{6 questions, one mark each | self-marked, not collected}{6}
+\begin{qbox}
+\textbf{Q12. Feedforward gain.} $G_1=2/(5s+1)$ (disturbance path), process $G_p=1$. \mk{1}
+
+(a) Ideal feedforward $G_f=$ \bl[3cm]{$-2/(5s+1)$}. (b) If the gain is only 80\% of ideal, the steady-state effect of a unit disturbance that feedback must still remove is \bl[1cm]{0.4}, and for a step of 10 it is \bl[1cm]{4}.
+\end{qbox}
+\begin{qbox}
+\textbf{Q13. Cascade inner loop.} Slave $K_{c2}=4$ around $1/(s+1)^2$. \mk{1}
+
+(a) Slave transfer function: \bl[4.2cm]{$\dfrac{4}{s^2+2s+5}$}. (b) Standard form $\dfrac{K}{\tau^2s^2+2\zeta\tau s+1}$: $K=$ \bl[1cm]{0.8}, $\tau=$ \bl[1.1cm]{0.447}, $\zeta=$ \bl[1.1cm]{0.447}.
+\end{qbox}
+\begin{qbox}
+\textbf{Q14. Smith predictor.} \mk{1}
+
+(a) Where does $e^{-\theta s}$ appear in $C/R$? \abox{0.7cm}{Only as a factor on the outside: $C/R=\dfrac{G_cG_m}{1+G_cG_m}\,e^{-\theta s}$. The delay is not in the characteristic equation.}
+(b) So why can the controller gain be higher than with an ordinary loop? \abox{0.7cm}{The loop is stable as if there were no delay, so the delay no longer limits the gain.}
+\end{qbox}
+\begin{qbox}
+\textbf{Q15. Ratio.} $K_r=2$, proportional $K_c=3$, unit meters and valve. \mk{1}
+
+$\dfrac{Q_B}{Q_A}=\dfrac{K_rK_c}{1+K_c}=$ \bl[1cm]{1.5}. The $K_c$ needed for 1.9 is \bl[1cm]{19}; instead add \bl[2cm]{integral} action to reach exactly 2.
+\end{qbox}
+\begin{qbox}
+\textbf{Q16. Superposition.} Moves: $+30$ lb/min at $k=0$ and $-10$ lb/min at $k=1$. Use $s(2)=-0.095$, $s(3)=-0.125$. \mk{1}
+
+$C(3)=150+30\,s(3)-10\,s(2)=$ \bl[1.6cm]{147.2}. Check: \abox{0.5cm}{$150-3.75+0.95=147.2$ F.}
+\end{qbox}
+\begin{qbox}
+\textbf{Q17. One move.} $L=1$, $R=3$, $A=[s(1),s(2),s(3)]^T=[-0.05,-0.095,-0.125]^T$, $e=[5,5,5]^T$. \mk{1}
+
+$A^TA=$ \bl[1.6cm]{0.02715}, $A^Te=$ \bl[1.4cm]{$-1.35$}, so $\Delta u=$ \bl[1.4cm]{$-49.7$} lb/min.
+\end{qbox}
+\begin{qbox}
+\vspace{2pt}
+\end{qbox}
+\begin{center}\textit{--- End of worksheet. Mark yourself with the key, then write your score: \underline{\hspace{1.2cm}}/17 ---}\end{center}
+\end{document}
